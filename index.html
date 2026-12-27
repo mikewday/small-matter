@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Small Matter mockup</title>
-<meta name="claude:search" content="An interactive chemistry sandbox about atoms and molecules. Heat or cool a drop of water, drop in salt and watch it dissolve, seal it to see pressure build and burst, magnify down to a molecule and then to the atom with electrons orbiting and being shared, and build molecules from single atoms and keep a collection of them. Pond-style look with teal and pink molecules over underwater, frost and ember backgrounds. Also known as a molecule simulator or water simulation.">
+<meta name="claude:search" content="An interactive chemistry sandbox about atoms and molecules. Heat or cool a drop of water, drop in salt and watch it dissolve, drop in oil and see why it will not mix, boil it and follow the steam into the room, seal it to see pressure build and burst, magnify down to a molecule and then to the atom with electrons orbiting and being shared, and build molecules from single atoms and keep a collection of them. Pond-style look with teal and pink molecules over underwater, frost and ember backgrounds. Also known as a molecule simulator or water simulation.">
 <style>
 :root{color-scheme:dark;--bg:#05090c;--panel:rgba(10,20,25,.9);--line:rgba(140,200,200,.18);--ink:#e0efed;--dim:#93b0ad;--acc:#7fe0c8;--gold:#ffd27a}
 *{box-sizing:border-box;min-width:0}
@@ -26,7 +26,7 @@ header h1{font-size:16px;line-height:1.15;margin:0;font-weight:650}header h1 sma
 .tabs{display:flex;gap:6px;margin-left:auto}
 </style>
 <header>
-  <h1>Small Matter<small>Mockup 4</small></h1>
+  <h1>Small Matter<small>Mockup 5</small></h1>
   <div class="tabs"><button id="tDrop" class="on">The drop</button><button id="tBuild">Build</button><button id="tour">Tour</button></div>
 </header>
 <style>
@@ -44,21 +44,19 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 #colB{position:absolute;right:12px;top:10px;background:var(--panel);border-radius:22px;border-color:var(--gold);color:var(--gold)}.why{display:flex;flex-wrap:wrap;gap:0 14px}.why details[open]{flex:1 1 100%}
 #bt{position:absolute;left:12px;top:10px;display:flex;gap:6px}#bt button{background:var(--panel);border-radius:22px}#bt button.on{background:#17403f}
 #card{max-height:calc(100% - 76px);overflow-y:auto}#card details p{padding-bottom:4px}
-#lid{position:absolute;left:12px;top:64px;display:flex;gap:5px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:3px}#lid button{min-height:38px;border-color:transparent;padding:0 11px}#lid button.on{border-color:var(--acc)}#sizeB{color:var(--gold)}
 #toast{position:absolute;left:50%;top:114px;transform:translateX(-50%);background:var(--panel);border:1px solid var(--gold);border-radius:20px;padding:7px 16px;font-size:14px;opacity:0;transition:opacity .4s;pointer-events:none;width:max-content;max-width:90%;text-align:center}
 #toast.show{opacity:1}
 #tourBox{position:absolute;right:12px;bottom:12px;width:min(350px,calc(100% - 24px));background:#0d2227;border:1px solid var(--acc);border-radius:13px;padding:13px 16px;z-index:3}
 #tourBox h3{margin:0 0 4px;font-size:16px}#tourBox p{margin:0 0 11px}#tourBox div{display:flex;gap:8px;align-items:center}#tourBox div span{color:var(--dim);font-size:13px;margin-right:auto}
-@media(min-width:1001px){#lid{top:122px}#key{left:24px;top:182px;transform:none}#ruler{left:24px;right:auto;top:72px;text-align:left}#ruler b{margin-left:0}}
+@media(min-width:1001px){#key{left:24px;top:118px;transform:none}#ruler{left:24px;right:auto;top:72px;text-align:left}#ruler b{margin-left:0}}
 @media(min-width:1001px) and (min-height:560px){#card{width:332px;font-size:15px}#card h2{font-size:18px}#card details{font-size:14.5px}#tourBox{width:380px}}
-@media(max-height:479px){#lid{top:48px}#lid button{min-height:32px;padding:0 8px;font-size:13px}body.lidon #card{max-height:calc(100% - 100px)}#wrap header{padding:3px 12px}header h1 small{display:none}button{min-height:38px}#card{width:290px;bottom:6px;padding:7px 12px;max-height:calc(100% - 64px)}#levels{top:6px}#levels button{min-height:32px}#ruler{left:auto}#wrap #fDrop{flex-wrap:nowrap}#wrap footer{padding-block:5px}#wrap .heat{flex:1 1 240px}#wrap .row{flex:0 1 auto}#key{left:auto;right:10px;top:44px;transform:none}#tourBox{width:300px;left:auto;right:8px;bottom:8px}}
-@media(max-width:760px){#tourBox{bottom:12px;left:12px;width:auto}body.touring #card{display:none}#card{padding:9px 13px}#levels button{padding:0 11px}}
+@media(max-height:479px){#wrap header{padding:3px 12px}header h1 small{display:none}button{min-height:38px}#card{width:290px;bottom:6px;padding:7px 12px;max-height:calc(100% - 64px)}#levels{top:6px}#levels button{min-height:32px}#ruler{left:auto}#wrap #fDrop{flex-wrap:nowrap}#wrap footer{padding-block:5px}#wrap .heat{flex:1 1 240px}#wrap .row{flex:0 1 auto}.trk span:last-child{display:none}#key{left:auto;right:10px;top:44px;transform:none}#tourBox{width:300px;left:auto;right:8px;bottom:8px}}
+@media(max-width:760px){#tourBox{bottom:12px;left:12px;width:auto}body.touring #card{display:none}#card{padding:9px 13px}#levels button{padding:0 9px}#ruler{top:12px;right:12px}}
 </style>
 <main id="stage">
   <canvas id="cv" aria-label="Water molecules moving. Tap one to look closer."></canvas>
-  <div id="levels"><button data-l="1" class="on">Drop</button><i>›</i><button data-l="2">Molecule</button><i>›</i><button data-l="3">Atom</button></div>
+  <div id="levels"><button data-l="0">Room</button><i>›</i><button data-l="1" class="on">Drop</button><i>›</i><button data-l="2">Molecule</button><i>›</i><button data-l="3">Atom</button></div>
   <div id="bt"><button id="bq" hidden aria-pressed="false">+ and −</button><button id="bl" hidden class="on" aria-pressed="true">Labels</button></div>
-  <div id="lid" hidden><button data-m="1">Sliding lid</button><button data-m="2">Locked lid</button><button id="sizeB">Real sizes</button></div>
   <button id="colB" hidden>Collection</button>
   <div id="ruler"><b id="rb"></b><span id="rt"></span></div>
   <div id="key" hidden><i style="background:#4f9dff"></i>− side<i style="background:#ff8a4a"></i>+ side</div>
@@ -82,7 +80,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 </style>
 <footer id="fDrop">
   <div class="heat"><output id="tOut" for="temp">22 °C</output><div class="trk"><input type="range" id="temp" min="-80" max="160" value="22" aria-label="Temperature"><span style="left:0;transform:none">−273</span><span style="left:34.5%">0</span><span style="left:74%">100</span><span style="left:auto;right:0;transform:none">300</span></div></div>
-  <div class="row"><button id="saltB">Drop in salt</button><button id="lidB" aria-pressed="false">Lid</button><button id="chB" aria-pressed="false">+ and −</button><button id="lbB" class="on" aria-pressed="true">Labels</button><button id="pauseB">Pause</button><button id="resetB">Start over</button></div>
+  <div class="row"><button id="saltB">Salt</button><button id="oilB">Oil</button><button id="stirB">Stir</button><button id="lidB" aria-pressed="false">Lock lid</button><button id="chB" aria-pressed="false">+ and −</button><button id="lbB" class="on" aria-pressed="true">Labels</button><button id="pauseB">Pause</button><button id="resetB">Start over</button></div>
 </footer>
 <footer id="fBuild" hidden><div class="row" id="tray"></div><div class="row" id="acts"></div></footer>
 </div>
