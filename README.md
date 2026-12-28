@@ -9,6 +9,8 @@ Status: mockup 11 (December 2026).
 - `index.html`: the page and its styles
 - `sim.js`: the drop. Water, ions, ice, salt, oil, the lid, pressure, steam and the press line that gathers a gas
 - `fluid.js`: turns any built molecule into something the space can be filled with
+- `places.js`: air pressure on Everest, Mars and elsewhere, and the melting and boiling points there
+- `keep.js`: saving your work to a file on your own device and opening it again
 - `build.js`: the build bench. Bonds, burning, and how atoms and electrons are drawn
 - `molecules.js`: the 28 molecules in the collection
 - `why.js`: the "Why do they move?" walkthrough

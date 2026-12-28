@@ -13,7 +13,7 @@
   function Bench(w, h) { this.w = w; this.h = h; this.at = []; this.id = 1; this.hot = 0; this.t = 0; this.flash = []; this.on = {}; }
   var P = Bench.prototype;
   P.add = function (el, x, y) { var a = { id: this.id++, el: el, x: x, y: y, vx: 0, vy: 0, need: EL[el].need, b: [], ion: 0, born: this.t }; this.at.push(a); return a; };
-  P.can = function (a, b) { if (!a.need || !b.need) return false; for (var i = 0; i < a.b.length; i++) if (a.b[i].o === b) return false;
+  P.can = function (a, b) { if (!a.need || !b.need) return false; if (a.not === b.id && b.not === a.id) { if (!a.drag && !b.drag || a.wait > this.t) return false; } for (var i = 0; i < a.b.length; i++) if (a.b[i].o === b) return false;
     if (this.hot > 0 && (a.goal || b.goal)) return a.goal === b.goal && (a.pure || a.el !== b.el);
     if ((a.el === 'Na' || b.el === 'Na') && !/^(O|Cl)$/.test(a.el === 'Na' ? b.el : a.el)) return false; return true; };
   P.len = function (a, b) { return a.el === 'Na' ? 0.62 + EL[b.el].r + 0.3 : b.el === 'Na' ? 0.62 + EL[a.el].r + 0.3 : EL[a.el].r + EL[b.el].r; };
@@ -21,7 +21,14 @@
     a.b.push({ o: b, n: ord, ionic: ionic, L: L, t: this.t }); b.b.push({ o: a, n: ord, ionic: ionic, L: L, t: this.t }); a.need -= ord; b.need -= ord;
     if (ionic) { (a.el === 'Na' ? a : b).ion++; (a.el === 'Na' ? b : a).ion--; }
     this.flash.push({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, t: this.t, big: this.hot > 0 }); var g = this.group(a); if (this.on.bond) this.on.bond(g, a, b); };
+  P.join = function (a, b, n) { var io = a.el === 'Na' || b.el === 'Na', L = this.len(a, b), t = this.t - 9; a.b.push({ o: b, n: n, ionic: io, L: L, t: t }); b.b.push({ o: a, n: n, ionic: io, L: L, t: t }); a.need -= n; b.need -= n; if (io) { (a.el === 'Na' ? a : b).ion++; (a.el === 'Na' ? b : a).ion--; } };
   P.cut = function (a, B) { var b = B.o; a.b = a.b.filter(function (q) { return q.o !== b; }); b.b = b.b.filter(function (q) { return q.o !== a; }); a.need += B.n; b.need += B.n; if (B.ionic) { (a.el === 'Na' ? a : b).ion--; (a.el === 'Na' ? b : a).ion++; } };
+  // the joined pair whose meeting point is nearest this spot
+  P.joint = function (x, y, reach) { var best = null, d = reach; this.at.forEach(function (a) { a.b.forEach(function (B) { var b = B.o; if (b.id < a.id) return; var u = (a.el === 'Na' ? 0.77 : b.el === 'Na' ? EL[a.el].r + 0.15 : EL[a.el].r) / B.L, q = Math.hypot(a.x + (b.x - a.x) * u - x, a.y + (b.y - a.y) * u - y); if (q < d) { d = q; best = { a: a, B: B }; } }); }); return best; };
+  P.joints = function (g) { var o = []; g.forEach(function (a) { a.b.forEach(function (B) { var b = B.o; if (b.id < a.id) return; var u = (a.el === 'Na' ? 0.77 : b.el === 'Na' ? EL[a.el].r + 0.15 : EL[a.el].r) / B.L; o.push([a.x + (b.x - a.x) * u, a.y + (b.y - a.y) * u]); }); }); return o; };
+  // pull one bond apart. The two sides drift away and stay apart until one is dragged back.
+  P.unjoin = function (a, B) { var b = B.o, t = this.t, dx = b.x - a.x, dy = b.y - a.y, l = Math.hypot(dx, dy) || 1; this.cut(a, B); a.not = b.id; b.not = a.id; var A = this.group(a), C = this.group(b); if (A.indexOf(b) >= 0) return;
+    A.forEach(function (q) { q.vx -= dx / l * 5; q.vy -= dy / l * 5; q.wait = t + 1; }); C.forEach(function (q) { q.vx += dx / l * 5; q.vy += dy / l * 5; q.wait = t + 1; }); };
   P.group = function (a) { var s = [a], i, j; for (i = 0; i < s.length; i++) for (j = 0; j < s[i].b.length; j++) if (s.indexOf(s[i].b[j].o) < 0) s.push(s[i].b[j].o); return s; };
   P.key = function (g) { var c = {}; g.forEach(function (a) { c[a.el] = (c[a.el] || 0) + 1; }); return Object.keys(c).sort().map(function (k) { return k + (c[k] > 1 ? c[k] : ''); }).join(''); };
   // how lopsided the sharing is: minus where electrons spend more time, plus where they spend less
