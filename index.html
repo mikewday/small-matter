@@ -26,7 +26,7 @@ header h1{font-size:16px;line-height:1.15;margin:0;font-weight:650}header h1 sma
 .tabs{display:flex;gap:6px;margin-left:auto}
 </style>
 <header>
-  <h1>Small Matter<small>Mockup 26</small></h1>
+  <h1>Small Matter<small>Mockup 27</small></h1>
   <div class="tabs"><button id="colB">Collection</button><button id="tryB">Classroom</button><button id="keepB">Save</button></div>
 </header>
 <style>
@@ -34,7 +34,7 @@ header h1{font-size:16px;line-height:1.15;margin:0;font-weight:650}header h1 sma
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
 #levels{position:absolute;left:12px;top:10px;display:flex;align-items:center;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:3px}
 #levels button{border:0;border-radius:18px;min-height:38px;padding:0 13px}#levels i{color:var(--dim);font-style:normal}
-#ruler{position:absolute;right:14px;top:14px;text-align:right;font-size:13px;color:var(--dim)}#ruler b{display:block;height:6px;border:1px solid var(--dim);border-top:0;margin:0 0 3px auto}
+#ev{position:absolute;left:12px;top:62px;display:flex;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:3px;z-index:1}#ev button{border:0;border-radius:16px;min-height:38px;padding:0 13px}#ruler{position:absolute;right:14px;top:14px;text-align:right;font-size:13px;color:var(--dim)}#ruler b{display:block;height:6px;border:1px solid var(--dim);border-top:0;margin:0 0 3px auto}
 #key{position:absolute;left:50%;top:74px;transform:translateX(-50%);display:flex;align-items:center;gap:7px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:4px 13px;font-size:13.5px;white-space:nowrap;pointer-events:none}#key i{width:12px;height:12px;border-radius:50%}#key i+i,#key i:nth-of-type(2){margin-left:8px}
 #card{position:absolute;left:12px;bottom:12px;width:min(330px,calc(100% - 24px));background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:11px 14px;font-size:14px}
 #card h2{margin:0 0 3px;font-size:16px;font-weight:650;display:flex;justify-content:space-between;gap:8px}#card h2 span{color:var(--acc);font-weight:500}
@@ -49,7 +49,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 #wb{position:absolute;left:0;top:0;display:flex;gap:7px;z-index:3}#wb[hidden]{display:none}body.watching #ctl{display:none!important}#wb button{width:86px;padding:0;background:#0d2227}#wb button:disabled{opacity:.4}#wHold{border-color:var(--gold)!important;color:var(--gold)}
 #tourBox{position:absolute;right:12px;bottom:12px;width:min(350px,calc(100% - 24px));background:#0d2227;border:1px solid var(--acc);border-radius:13px;padding:13px 16px;z-index:3}
 #tourBox h3{margin:0 0 4px;font-size:16px}#tourBox p{margin:0 0 11px}#tourBox div{display:flex;gap:8px;align-items:center}#tourBox div span{color:var(--dim);font-size:13px;margin-right:auto}
-@media(min-width:1001px){#key{left:24px;top:118px;transform:none}#ruler{left:24px;right:auto;top:72px;text-align:left}#ruler b{margin-left:0}}
+@media(min-width:1001px){#ev{left:362px;top:12px}#key{left:24px;top:118px;transform:none}#ruler{left:24px;right:auto;top:72px;text-align:left}#ruler b{margin-left:0}}
 @media(min-width:1001px) and (min-height:560px){#card{width:332px;font-size:15px}#card h2{font-size:18px}#card details{font-size:14.5px}#tourBox{width:380px}}
 @media(max-height:479px){#wrap header{padding:3px 12px}header h1 small{display:none}button{min-height:38px}#card{width:290px;bottom:6px;padding:7px 12px;max-height:calc(100% - 64px)}#levels{top:6px}#levels button{min-height:32px}#ruler{left:auto}#wrap #fDrop{flex-wrap:nowrap}#wrap footer{padding-block:5px}#wrap .heat{flex:1 1 240px}#wrap .row{flex:0 1 auto}.trk span:last-child{display:none}#key{left:auto;right:10px;top:44px;transform:none}#tourBox{width:300px;left:auto;right:8px;bottom:8px}}
 @media(max-width:760px){#tourBox{bottom:12px;left:12px;width:auto}body.touring #card,body.watching #card{display:none}#card{padding:9px 13px}#levels button{padding:0 9px}#ruler{top:12px;right:12px}}
@@ -57,6 +57,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 <main id="stage">
   <canvas id="cv" aria-label="Water molecules moving. Tap one to look closer."></canvas>
   <div id="levels"><button data-l="0">Chamber</button><i>›</i><button data-l="1" class="on">Group</button><i>›</i><button data-l="2">Molecule</button><i>›</i><button data-l="3">Atom</button></div>
+  <div id="ev" hidden role="group" aria-label="How to show electrons"><button>Rings</button><button>Both</button><button>Cloud</button></div>
   <div id="ruler"><b id="rb"></b><span id="rt"></span></div>
   <div id="key" hidden><i style="background:#4f9dff"></i>negative (−) side<i style="background:#ff8a4a"></i>positive (+) side</div>
   <button id="ctl" aria-controls="fDrop"></button>
@@ -108,7 +109,7 @@ body.asking #pressB.main,body.asking #pressB.on{background:none;border-color:var
 #sdN div{display:grid;grid-template-columns:1fr auto;gap:0 8px;font-size:15px;margin-bottom:7px}#sdN i{grid-column:1/-1;height:6px;border-radius:3px;background:rgba(160,220,225,.13)}#sdN u{display:block;height:100%;border-radius:3px;background:var(--acc);transition:width .4s}#sdN b{font-variant-numeric:tabular-nums}
 #sdR{display:flex;flex-direction:column;gap:5px}#sdR button{text-align:left;min-height:38px;padding:0 11px;font-size:14.5px;display:flex;align-items:center;background:#0d2227}#sdR small{margin-left:auto;color:var(--dim)}#sdF{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}#sdF span{border:1px dashed var(--line);border-radius:9px;padding:5px 9px;font-size:14px;color:var(--dim)}#sdF .ok{border:1px solid var(--acc);color:var(--ink);background:rgba(127,224,200,.13)}
 .wide #mnC .mg{gap:6px}.wide #mnC .mg button{flex:1 1 115px;min-height:42px;font-size:14px;padding:0 8px}.wide #tourBox{right:316px}
-@media(max-height:479px){#qA.col{gap:5px!important}#qA.col button{min-height:32px!important;padding:3px 12px!important}#qT{margin-bottom:6px!important}#qBox{padding:6px 12px 8px!important}}@keyframes glow{50%{box-shadow:0 0 0 7px rgba(255,210,122,.28)}}.glow{animation:glow 1.3s infinite;border-radius:10px;box-shadow:0 0 0 2px var(--gold)}
+@media(max-height:479px){#ev{left:auto;right:10px;top:6px}#ev button{min-height:32px}#qA.col{gap:5px!important}#qA.col button{min-height:32px!important;padding:3px 12px!important}#qT{margin-bottom:6px!important}#qBox{padding:6px 12px 8px!important}}@keyframes glow{50%{box-shadow:0 0 0 7px rgba(255,210,122,.28)}}.glow{animation:glow 1.3s infinite;border-radius:10px;box-shadow:0 0 0 2px var(--gold)}
 #card h3{margin:9px 0 2px;font-size:13px;font-weight:600;color:var(--dim)}#card details .nums{margin:7px 0 0}#main button{flex:1 0 auto}@media(min-width:761px){#main button{min-width:104px}}
 </style>
 <dialog id="menu" aria-label="More things to do"><div class="dh"><h2>More</h2><button id="mnX">Close</button></div>
@@ -142,7 +143,7 @@ body.asking #pressB.main,body.asking #pressB.on{background:none;border-color:var
 <dialog id="where" aria-label="Choose where this is happening"><h2>Where is this happening?</h2><p id="plP"></p><div id="plL"></div><div class="tr"><span></span><button id="plX">Close</button></div></dialog>
 <style>
 #keep{border:1px solid var(--line);border-radius:18px;background:#0a1b20;color:var(--ink);width:min(460px,calc(100vw - 20px));max-width:none;padding:18px}#keep::backdrop{background:rgba(2,8,11,.78)}#keep h2{margin:0;font-size:20px}#keep p{margin:6px 0 12px;color:#c6dad7}#keep label{display:block;font-size:14px;color:var(--dim)}#keep input[type=text]{display:block;width:100%;box-sizing:border-box;margin:5px 0 12px;padding:11px 12px;font:inherit;font-size:16px;border-radius:11px;border:1px solid var(--line);background:#061317;color:var(--ink)}#keep .two{display:flex;gap:9px;flex-wrap:wrap}#kpM{min-height:1.4em;color:var(--gold)!important}
-@media(max-width:430px){#wrap>header{gap:6px;padding-inline:10px}.tabs{gap:5px!important}.tabs button{padding-inline:10px!important}}
+@media(max-width:430px){.cn{display:none}#wrap>header{gap:6px;padding-inline:10px}.tabs{gap:5px!important}.tabs button{padding-inline:10px!important}}
 </style>
 <style>
 #cH{cursor:pointer;align-items:center}#cH b{flex:1}#cF{border:0;background:none;padding:0;width:44px;min-height:36px;margin:-7px -10px -7px -4px;flex:none;display:grid;place-items:center}
@@ -166,6 +167,7 @@ body.asking #pressB.main,body.asking #pressB.on{background:none;border-color:var
 <dialog id="trade" aria-label="How sodium and chlorine trade an electron"><canvas id="trV"></canvas><h2 id="trT"></h2><p id="trP"></p><div class="count"><div id="trNa"></div><div id="trCl"></div></div><div class="tr"><span id="trC"></span><button id="trX">Close</button><button id="trB">Back</button><button id="trN" class="main">Next</button></div></dialog>
 <script src="sim.js"></script>
 <script src="build.js"></script>
+<script src="cloud.js"></script>
 <script src="molecules.js"></script>
 <script src="fluid.js"></script>
 <script src="mix.js"></script>

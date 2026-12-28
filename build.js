@@ -90,19 +90,21 @@
     if (r < 1.1) { dot(c, x, y, Math.max(2, R), '#ff9a86', al); } else { c.globalAlpha = al; for (i = N - 1; i >= 0; i--) { var g = i * 2.39996, q = R * Math.sqrt((i + 0.5) / N), pr = Math.floor((i + 1) * E.p / N) > Math.floor(i * E.p / N); if (N === 1) q = 0; c.fillStyle = pr ? '#ff9a86' : '#8ea6b4'; c.beginPath(); c.arc(x + q * Math.cos(g), y + q * Math.sin(g), r, 0, TAU); c.fill(); c.strokeStyle = 'rgba(5,14,18,.5)'; c.lineWidth = 0.7; c.stroke(); } }
     return R; }
   function ring(c, x, y, r, al, col) { c.globalAlpha = al; c.strokeStyle = col || 'rgba(160,220,225,.55)'; c.lineWidth = 1; c.beginPath(); c.arc(x, y, r, 0, TAU); c.stroke(); }
+  // how electrons are shown: rings with dots, clouds, or both
+  var view = { ring: 1, dot: 1, cloud: 0 };
   // one atom's own electrons. used: how many of its outer electrons are in shared pairs; ion: +1 lost one, -1 (or -2) gained
   function atom(c, x, y, z, el, used, ion, t, al, seed) {
     var E = EL[el], i, er = Math.max(2.2, Math.min(6.5, z * 0.046)), s = seed || 0; al = al === undefined ? 1 : al;
-    var lost = ion > 0; c.globalAlpha = al * 0.1; c.fillStyle = E.col; c.beginPath(); c.arc(x, y, (lost ? 0.62 : E.r) * z, 0, TAU); c.fill();
+    var lost = ion > 0, va = view.ring, vd = view.dot; if (view.cloud > 0.01 && root.Cloud) root.Cloud.own(c, x, y, z, el, lost ? 0 : Math.max(0, E.val - used + Math.max(0, -ion)), Math.max(0, -ion), t, al * view.cloud); c.globalAlpha = al * 0.1; c.globalAlpha *= va; c.fillStyle = E.col; c.beginPath(); c.arc(x, y, (lost ? 0.62 : E.r) * z, 0, TAU); c.fill();
     var R = nucleus(c, x, y, z, el, al);
-    E.inn.forEach(function (S, q) { ring(c, x, y, S[0] * z, al * 0.7); for (i = 0; i < S[1]; i++) { var g = i / S[1] * TAU + t * (1.5 - q * 0.45) + s; dot(c, x + S[0] * z * Math.cos(g), y + S[0] * z * Math.sin(g), er, OWN, al * 0.85); } });
-    if (lost) { c.setLineDash([3, 7]); ring(c, x, y, E.r * z, al * 0.75, EL[el].col); c.setLineDash([]); }   // the shell it emptied
-    if (!lost) { ring(c, x, y, E.r * z, al); var own = E.val - used, extra = -Math.min(0, ion), seats = E.seats - 2 * used, tot = Math.max(seats, 1);
+    E.inn.forEach(function (S, q) { ring(c, x, y, S[0] * z, al * 0.7 * va); for (i = 0; i < S[1]; i++) { var g = i / S[1] * TAU + t * (1.5 - q * 0.45) + s; dot(c, x + S[0] * z * Math.cos(g), y + S[0] * z * Math.sin(g), er, OWN, al * 0.85 * vd); } });
+    if (lost) { c.setLineDash([3, 7]); ring(c, x, y, E.r * z, al * 0.75 * Math.max(0.5, va), EL[el].col); c.setLineDash([]); }   // the shell it emptied
+    if (!lost) { ring(c, x, y, E.r * z, al * va); var own = E.val - used, extra = -Math.min(0, ion), seats = E.seats - 2 * used, tot = Math.max(seats, 1);
       for (i = 0; i < seats; i++) { // lone electrons travel in pairs; empty seats are hollow
         var pr = Math.floor(i / 2), np = Math.ceil(tot / 2), g2 = (tot === 1 ? 0 : pr / np * TAU + (i % 2 ? 0.17 : -0.17) * Math.min(1, 0.62 / E.r)) + t * 0.62 + s, ex = x + E.r * z * Math.cos(g2), ey = y + E.r * z * Math.sin(g2);
         // one electron per pair first, then the second ones
         var rank = i % 2 ? np + (i - 1) / 2 : i / 2;
-        if (rank < own) dot(c, ex, ey, er, OWN, al); else if (rank < own + extra) dot(c, ex, ey, er * 1.15, SHARE, al);
+        if (rank < own) dot(c, ex, ey, er, OWN, al * vd); else if (rank < own + extra) dot(c, ex, ey, er * 1.15, SHARE, al * vd);
         else { c.globalAlpha = al * (0.6 + 0.3 * Math.sin(t * 3)); c.strokeStyle = '#ffd27a'; c.lineWidth = 1.4; c.setLineDash([3, 3]); c.beginPath(); c.arc(ex, ey, er * 1.35, 0, TAU); c.stroke(); c.setLineDash([]); } } }
     c.globalAlpha = 1; return R; }
   // where one outer electron (or empty seat) sits right now
@@ -110,10 +112,10 @@
   // a shared pair: each electron loops one atom, crosses where the shells touch, loops the other, and comes back
   function shared(c, ax, ay, bx, by, elA, elB, pairs, z, t, al, seed) {
     var A = EL[elA], B = EL[elB]; if (A.en < B.en) return shared(c, bx, by, ax, ay, elB, elA, pairs, z, t, al, seed);
-    var th = Math.atan2(by - ay, bx - ax), d = Math.hypot(bx - ax, by - ay), k = d / (A.r + B.r), ra = A.r * k, rb = B.r * k, uneven = A.en - B.en > 0.5, f = uneven ? 0.68 : 0.5, la = uneven ? 2 : 1, per = uneven ? 7.2 : 2.4 + 5.2 * A.r, er = Math.max(2.5, Math.min(7.5, z * 0.052)), i, j;
+    var th = Math.atan2(by - ay, bx - ax), d = Math.hypot(bx - ax, by - ay), k = d / (A.r + B.r), ra = A.r * k, rb = B.r * k, uneven = A.en - B.en > 0.5, f = uneven ? 0.68 : 0.5, la = uneven ? 2 : 1, per = uneven ? 7.2 : 2.4 + 5.2 * A.r, er = Math.max(2.5, Math.min(7.5, z * 0.052)), i, j; if (view.cloud > 0.01 && root.Cloud) root.Cloud.pair(c, ax, ay, bx, by, elA, elB, pairs, z, t, al * view.cloud); al *= view.dot; if (al < 0.01) return;
     var at = function (p) { p = p - Math.floor(p); if (p < f) { var g = th + TAU * la * p / f; return [ax + ra * Math.cos(g), ay + ra * Math.sin(g)]; } g = th + Math.PI - TAU * (p - f) / (1 - f); return [bx + rb * Math.cos(g), by + rb * Math.sin(g)]; };
     for (i = 0; i < pairs * 2; i++) { var p = t / per + i / (pairs * 2) + (seed || 0); c.strokeStyle = SHARE; c.lineCap = 'round';
       for (j = 0; j < 7; j++) { var q0 = at(p - j * 0.012), q1 = at(p - (j + 1) * 0.012); c.globalAlpha = al * 0.5 * (1 - j / 7); c.lineWidth = er * (1 - j / 9); c.beginPath(); c.moveTo(q0[0], q0[1]); c.lineTo(q1[0], q1[1]); c.stroke(); }
       var q = at(p); dot(c, q[0], q[1], er, SHARE, al); } c.globalAlpha = 1; }
-  root.Bench = Bench; root.EL = EL; root.Draw = { atom: atom, shared: shared, dot: dot, seat: seat };
+  root.Bench = Bench; root.EL = EL; root.Draw = { view: view, atom: atom, shared: shared, dot: dot, seat: seat };
 })(typeof window === 'undefined' ? module.exports : window);
