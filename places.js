@@ -22,6 +22,7 @@
   function points(m, pl) {
     var r = function (v) { return pl.k === 'sea' ? v : Math.round(v); };
     if (!m || m.k === 'H2O') return { tm: pl.w <= 0 ? pl.w : 0, tb: pl.w, sub: pl.w <= 0, crit: !!pl.crit };
+    if (m.piece) return { tm: m.tm, tb: m.tb, sub: false, crit: false };
     if (m.tb > 5000) return { tm: m.tm, tb: m.tb, sub: false, crit: false };
     var c = CR[m.k], K = 273.15, tb0 = m.tb + K, A, tp = c && c[2] !== undefined, tm = m.tm, T;
     if (pl.k === 'sea') return { tm: m.tm, tb: m.tb, sub: m.tm === m.tb, crit: false };

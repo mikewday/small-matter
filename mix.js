@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Michael Day. All rights reserved. Built with Claude (Anthropic).
 (function (root) {
   'use strict';
-  var node = typeof window === 'undefined', Sim = node ? require('./sim.js').Sim : root.Sim, SMC = node ? require('./sim.js').SMC : root.SMC, SLOPE = SMC.SLOPE, FLY = 14, KC = 190, MAX = 400;
+  var node = typeof window === 'undefined', Sim = node ? require('./sim.js').Sim : root.Sim, SMC = node ? require('./sim.js').SMC : root.SMC, SLOPE = SMC.SLOPE, FLY = 14, KC = 190, MAX = 720;
   // how heavy the liquid or solid is next to water, and which ones mix with water (measured, common knowledge in any handbook)
   var DENS = { H2: 0.07, O2: 1.14, N2: 0.81, CO2: 1.56, CO: 0.79, NO: 1.27, Cl2: 1.56, H2O: 1, H2O2: 1.45, H3N: 0.68, H4N2: 1.02, CH4: 0.42, C2H2: 0.61, C2H4: 0.57, C2H6: 0.54, C3H8: 0.58, CH4O: 0.79, C2H6O: 0.79, CH2O: 0.82, C2H4O2: 1.05, CH4N2O: 1.32, CHN: 0.69, CCl3H: 1.49, ClNa: 2.16, ClH: 1.19, HNaO: 2.13, Na2O: 2.27 };
   var WET = { H2O: 1, H2O2: 1, H3N: 1, H4N2: 1, CH4O: 1, C2H6O: 1, CH2O: 1, C2H4O2: 1, CH4N2O: 1, CHN: 1, ClH: 1 }, SALT = { ClNa: 1, HNaO: 1, Na2O: 1 }, BOTH = { CH4O: 1, C2H6O: 1, C2H4O2: 1 };
@@ -81,5 +81,5 @@
   var tuned = {}; function tune(F) { if (tuned[F.k] === undefined) { var s = new Sim(43, 61.6, 0, 5), m = F.m, a = F.tm, b = F.tb, sub = F.sub; if (m.tm !== undefined) { F.tm = m.tm; F.tb = m.tb; } else { F.tm = 0; F.tb = 100; } F.sub = F.tm === F.tb; s.pour(F, F.sub ? F.tm - 30 : F.tb > 5000 ? F.tm + 20 : (F.tm + F.tb) / 2); tuned[F.k] = F.f; F.tm = a; F.tb = b; F.sub = sub; } F.f = tuned[F.k]; return F; }
   // how many of each to use for a recipe such as 2 to 1: as many as fit the holding area as a liquid, up to 150 in all
   function amounts(list, w, h) { var tot = 0, area = 0; list.forEach(function (q) { tot += q.parts; area += q.parts * q.F.hx * q.F.hy; }); var N = Math.min(150, 0.55 * w * h / (area / tot)); var g = []; list.forEach(function (q) { if (!q.wet) return; var B = g.filter(function (b) { return !q.solid && !b.solid && b.k.every(function (z) { return alike(z, q.F.k); }); })[0]; if (!B) g.push(B = { k: [], p: 0, x: 0, y: 0, solid: q.solid }); B.k.push(q.F.k); B.p += q.parts; B.x = Math.max(B.x, q.F.hx); B.y = Math.max(B.y, q.F.hy); }); var tall = 0; g.forEach(function (B) { tall += B.p / tot * B.y * 1.06 / Math.floor((w - 2) / (B.x * 1.03)); }); if (tall) N = Math.min(N, (h * 0.86 - g.length * 6) / tall); var o = list.map(function (q) { return Math.max(1, Math.round(q.parts / tot * N)); }); return o; }
-  root.amountsFor = amounts; root.Mix = Mix; root.tuneFluid = tune; root.alikeMix = alike;
+  Mix.DENS = DENS; Mix.alike = alike; root.amountsFor = amounts; root.Mix = Mix; root.tuneFluid = tune; root.alikeMix = alike;
 })(typeof window === 'undefined' ? module.exports : window);

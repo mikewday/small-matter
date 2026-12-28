@@ -26,7 +26,7 @@ header h1{font-size:16px;line-height:1.15;margin:0;font-weight:650}header h1 sma
 .tabs{display:flex;gap:6px;margin-left:auto}
 </style>
 <header>
-  <h1>Small Matter<small>Mockup 13</small></h1>
+  <h1>Small Matter<small>Mockup 14</small></h1>
   <div class="tabs"><button id="colB">Collection</button><button id="tour">Tour</button><button id="keepB">Save</button></div>
 </header>
 <style>
@@ -74,11 +74,11 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 .row{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none}.row button{flex:none}
 .el{padding:0 11px;display:flex;align-items:center;gap:8px}.el i,.dots i{width:26px;height:26px;border-radius:50%;font:700 13px/26px system-ui,sans-serif;color:#06181e;text-align:center;flex:none}
 @media(max-width:760px){.el{flex-direction:column;gap:1px;padding:4px 0;width:58px;font-size:13px;border-color:transparent}#tray{gap:3px}}
-#sparkB{border-color:var(--gold);color:var(--gold)}
+#spB{border-color:var(--gold);color:var(--gold)}
 </style>
 <footer id="fDrop">
-  <div class="heat"><output id="tOut" for="temp">22 °C</output><div class="trk"><input type="range" id="temp" min="-80" max="160" value="22" aria-label="Temperature"></div></div>
-  <div class="row"><button id="moreB">Build more</button><button id="fillB">Change the mix</button><button id="whereB">Where: Sea level</button><button id="pressB" class="main" hidden>Push together</button><button id="saltB" aria-pressed="false">Salt</button><button id="oilB" aria-pressed="false">Oil</button><button id="stirB">Stir</button><button id="lidB" aria-pressed="false">Lock lid</button><button id="chB" aria-pressed="false">+ and −</button><button id="lbB" class="on" aria-pressed="true">Labels</button><button id="pauseB">Pause</button><button id="resetB">Start over</button></div>
+  <div class="heat"><output id="tOut" for="temp">22 °C</output><div class="trk"><input type="range" id="temp" min="-80" max="160" step="0.5" value="22" aria-label="Temperature"></div></div>
+  <div class="row"><button id="moreB">Build more</button><button id="fillB">Change the mix</button><button id="whereB">Where: Sea level</button><button id="pressB" class="main" hidden>Push together</button><button id="saltB" aria-pressed="false">Salt</button><button id="oilB" aria-pressed="false">Oil</button><button id="spB" aria-pressed="false" hidden>Spark</button><button id="stirB">Stir</button><button id="lidB" aria-pressed="false">Lock lid</button><button id="chB" aria-pressed="false">+ and −</button><button id="lbB" class="on" aria-pressed="true">Labels</button><button id="pauseB">Pause</button><button id="resetB">Start over</button></div>
 </footer>
 <footer id="fBuild" hidden><div class="row" id="tray"></div><div class="row" id="acts"></div></footer>
 </div>
@@ -124,7 +124,7 @@ article.no{background:none;border-style:dashed;border-color:rgba(140,200,200,.32
 #fiG{display:block!important}.pr{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}.pr>i{flex:0 0 74px;font-style:normal;font-weight:650;color:var(--acc);font-size:16px}.pr>div:nth-child(2){flex:1;min-width:0}.pr>div:nth-child(2) b,.pr>div:nth-child(2) span{display:block}.pr>div:nth-child(2) b{font-size:16px}
 #fiG .pm{display:flex;align-items:center;gap:4px}#fiG .pm button{width:44px;min-height:44px;height:44px;padding:0;display:block;font-size:22px;line-height:1;border-radius:12px}#fiG .pm b{min-width:26px;text-align:center;font-size:19px}#fiG button:disabled{opacity:.35}
 #fill h3{margin:14px 0 7px;font-size:15px;font-weight:600;color:var(--dim)}.chips{display:flex;flex-wrap:wrap;gap:7px}#fiW{color:var(--gold)!important;margin:8px 0 0!important}#fiW:empty{display:none}#fill{width:min(560px,calc(100vw - 20px))!important}#fill .tr{position:sticky;bottom:-18px;background:#0a1b20;padding:12px 0 6px;margin-top:8px;display:flex;gap:8px;justify-content:flex-end}#fiGo:disabled{opacity:.4}
-#moreB{border-color:var(--gold);color:var(--gold)}#fillB{border-color:var(--line)!important;color:var(--ink)!important}
+#spB.on{background:#4a3510}#moreB{border-color:var(--gold);color:var(--gold)}#fillB{border-color:var(--line)!important;color:var(--ink)!important}
 @media(max-width:430px){#levels button{padding:0 7px!important;font-size:14.5px}#levels{left:8px!important;gap:0!important}}
 </style>
 <dialog id="fill" aria-label="Fill the chamber"><h2>Fill the chamber</h2><p id="fiP"></p><div id="fiG"></div><p id="fiW" role="status"></p><h3 id="fiAt">Also add something you have found</h3><div class="chips" id="fiA"></div><h3>Or start with something ready-made</h3><div class="chips" id="fiR"><button data-r="water">Water</button><button data-r="ice">Ice</button><button data-r="salt">Salt in water</button><button data-r="oil">Oil and water</button></div><div class="tr"><button id="fiX">Close</button><button id="fiGo" class="main">Fill</button></div></dialog>
@@ -137,6 +137,7 @@ article.no{background:none;border-style:dashed;border-color:rgba(140,200,200,.32
 <script src="fluid.js"></script>
 <script src="mix.js"></script>
 <script src="places.js"></script>
+<script src="react.js"></script>
 <script src="app.js"></script>
 <script src="why.js"></script>
 <script src="keep.js"></script>
