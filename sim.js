@@ -7,7 +7,7 @@
 (function (root) {
   'use strict';
   var WATER = 0, NA = 1, CL = 2, OIL = 3, MAX = 320, OH = 0.96, HALF = 52.25 * Math.PI / 180, D = 2.8;
-  var MASS = [18, 23, 35, 45], INERT = [5, 5, 5, 190], ROOM = 12, FLY = 14, KC = 190, QH = 0.42, QO = -0.84, QI = 0.75, RC = 8, SOFT = 0.35;
+  var MASS = [18, 23, 35, 45], INERT = [5, 5, 5, 190], ROOM = 12, FLY = 14, SLOPE = 0.36, KC = 190, QH = 0.42, QO = -0.84, QI = 0.75, RC = 8, SOFT = 0.35;
   // contact distances and stickiness for each pair of kinds
   var SIG = [[3.0, 2.45, 3.25], [2.45, 3.4, 2.65], [3.25, 2.65, 4.0]], EPS = [[0.7, 0.4, 0.4], [0.4, 0.3, 0.3], [0.4, 0.3, 0.3]];
 
@@ -45,6 +45,8 @@
   P.block = function (j, x, y, d) { if (!this.k[j]) return false; if (this.k[j] !== OIL) return Math.hypot(this.x[j] - x, this.y[j] - y) < d; for (var q = 0; q < 6; q++) { var p = this.chain(j, q); if (Math.hypot(this.x[j] + p[0] - x, this.y[j] + p[1] - y) < d + 0.5) return true; } return false; };
   P.home = function (i) { return this.y[i] > 0 && this.x[i] >= 0 && this.x[i] <= this.w; };
   P.away = function () { for (var i = 0, c = 0; i < this.n; i++) if (!this.home(i)) c++; return c; };
+  // the floor of the room slopes down on both sides to the rim of the glass
+  P.floor = function (x) { return x < 0 ? x * SLOPE : x > this.w ? (this.w - x) * SLOPE : 0; };
   P.room = function () { return { x0: this.w / 2 - this.w * ROOM / 2, x1: this.w / 2 + this.w * ROOM / 2, y0: this.h - this.h * ROOM, y1: this.h }; };
   // salt lowers the freezing point: 1.86 C per mole of particles in a kilogram of liquid water, down to -21 C
   P.freezeAt = function () { var c = this.count(), liq = Math.max(8, c.water - c.ice); return Math.max(-21, -1.86 * (c.loose / liq) * 55.5); };
@@ -89,7 +91,7 @@
       fx[S[0]] += m * ux; fy[S[0]] += m * uy; fx[S[1]] -= m * ux; fy[S[1]] -= m * uy; }
     for (i = 0; i < n; i++) {
       if (this.site[i] >= 0) { var st = this.sites[this.site[i]], gx = st.x - x[i], gy = st.y - y[i], gl = Math.sqrt(gx * gx + gy * gy), gm = Math.min(1, 1.2 / (gl || 1)) * 11, da = Math.atan2(Math.sin(st.a - a[i]), Math.cos(st.a - a[i]));
-        fx[i] += gm * gx; fy[i] += gm * gy; fa[i] += 9 * da; } else if (this.home(i)) fy[i] += k[i] === OIL ? (this.stir > 0 ? 0.9 : nw[i] > 3 ? -0.55 : 0.5) : (this.T > 98 && this.lid !== 2 ? k[i] ? 0.5 : nw[i] < 4 ? -0.16 : 0 : 0.09 * (this.cr[i] ? 9 : k[i] ? 12 : 1));
+        fx[i] += gm * gx; fy[i] += gm * gy; fa[i] += 9 * da; } else if (this.home(i)) fy[i] += k[i] === OIL ? (this.stir > 0 ? 0.9 : nw[i] > 3 ? -0.55 : 0.5) : (this.T > 98 && this.lid !== 2 ? k[i] ? 0.5 : nw[i] < 4 ? -0.16 : 0 : (this.refill > 0 ? 0.7 : 0.09) * (this.cr[i] ? 9 : k[i] ? 12 : 1));
       if (!this.home(i)) continue;
       if (this.stir > 0) { var cy = this.h * 0.66, sx = (x[i] - this.w / 2) / this.w, sy = (y[i] - cy) / this.h, wob = Math.sin(this.stir * 0.35); fx[i] += (-sy * 7 + Math.sin(y[i] * 0.5 + this.stir) * 1.3) * wob; fy[i] += (sx * 7 + Math.cos(x[i] * 0.5 + this.stir) * 1.3) * wob; }
       if (this.stir > 12 && k[i] === OIL) { var h1 = (this.id[i] * 0.618) % 1, h2 = (this.id[i] * 0.755) % 1; fx[i] += Math.max(-5, Math.min(5, 0.8 * (this.w * (0.12 + 0.76 * h2) - x[i]))); fy[i] += Math.max(-7, Math.min(7, 0.8 * (this.h * (0.42 + 0.5 * h1) - y[i]))); }
@@ -101,17 +103,20 @@
       if (this.boost > 0.02 && !k[i]) { fy[i] -= this.boost * (0.4 + 1.2 * ((this.id[i] * 0.618) % 1)); fx[i] += this.boost * 0.5 * (((this.id[i] * 0.755) % 1) - 0.5); }
     }
   };
-  P.lead = function (i, dt) { var f = (this.id[i] * 0.618) % 1, tx = this.w * (0.15 + 0.7 * ((this.id[i] * 0.755) % 1)), x = this.x[i], y = this.y[i], v = (5 + 7 * f) * dt, side = x < -1 || x > this.w + 1, dx, dy;
-    if (side && y > -6) { dx = 0; dy = -1; } else if (Math.abs(x - tx) > 2) { dx = tx - x; dy = -9 - y; var l = Math.hypot(dx, dy) || 1; dx /= l; dy /= l; } else { dx = 0; dy = 1; v = Math.min(v, 0.5); }
-    this.x[i] += dx * v; this.y[i] += dy * v; this.vx[i] = dx * 0.4; this.vy[i] = dy * 0.4; this.va[i] = 0; };
+  // cooled steam falls, settles on the slope as dew, and runs downhill into the glass
+  P.lead = function (i, dt) { var f = (this.id[i] * 0.618) % 1, f2 = (this.id[i] * 0.755) % 1, x = this.x[i], y = this.y[i], left = x < this.w / 2, tx = this.w * (left ? 0.08 + 0.4 * f2 : 0.92 - 0.4 * f2), rest = this.floor(x) - 1.6 - 3.2 * Math.floor(f * 2.6), dx = 0, dy = 0, over = x > 1.5 && x < this.w - 1.5;
+    if (y < rest - 0.5) { dy = Math.min(rest - y, (9 + 6 * f) * dt); if (!over) dx = 0.12 * dy * Math.sin(y * 0.05 + f * 6); }
+    else if (Math.abs(x - tx) > 1 && !(over && f2 > 0.8)) { dx = Math.sign(tx - x) * (3.6 + 2.6 * f2) * dt; if (Math.abs(dx) > Math.abs(tx - x)) dx = tx - x; dy = this.floor(x + dx) - this.floor(x); if (over) dy += 0.12; }
+    else dy = 0.45;
+    this.x[i] += dx; this.y[i] += dy; this.vx[i] = Math.max(-0.4, Math.min(0.4, dx)); this.vy[i] = Math.max(0, Math.min(0.4, dy)); this.va[i] = 0; };
   P.step = function (dt) {
     dt = dt || 0.11; if (!this.steps) this.forces(); var n = this.n, i, kt = this.kT(this.T), gm = this.T > 100 ? 0.02 : 0.06, c1 = Math.exp(-gm * dt * 2), c2 = Math.sqrt(1 - c1 * c1), cap = 1.6;
     for (i = 0; i < n; i++) { var m = MASS[this.k[i]]; this.vx[i] += this.fx[i] * dt / m / 2; this.vy[i] += this.fy[i] * dt / m / 2; this.va[i] += this.fa[i] * dt / INERT[this.k[i]] / 2;
       var hot = this.T > 98 && this.lid !== 2, wasIn = this.home(i), G = hot && !this.k[i] && this.nw[i] === 0 && this.boost < 1.2 ? FLY : wasIn ? 1 : 2.5;
-      if (!wasIn && (!hot || this.k[i])) { this.lead(i, dt); continue; }
+      if (!wasIn && (!hot || this.k[i])) { if (!hot) this.refill = 45; this.lead(i, dt); continue; }
       var ox = this.x[i], oy = this.y[i]; this.x[i] += this.vx[i] * dt * G; this.y[i] += this.vy[i] * dt * G; this.a[i] += this.va[i] * dt * Math.min(G, 3); this.fly = G;
       if (G > 1) { if (wasIn) { if (this.y[i] > 0 && (this.x[i] < 0 || this.x[i] > this.w)) { this.x[i] = ox; this.vx[i] *= -1; } if (this.y[i] > this.h) { this.y[i] = oy; this.vy[i] *= -1; } }
-        else { if (this.home(i) && oy > 0) { this.x[i] = ox; this.vx[i] *= -1; } var R = this.R || (this.R = this.room()); if (this.x[i] < R.x0 || this.x[i] > R.x1) { this.x[i] = ox; this.vx[i] *= -1; } if (this.y[i] < R.y0 || this.y[i] > R.y1) { this.y[i] = oy; this.vy[i] *= -1; } } } }
+        else { var out = this.x[i] < 0 || this.x[i] > this.w; if (out && this.y[i] > this.floor(this.x[i]) - 1.2) { var nx = (this.x[i] < 0 ? 1 : -1) * SLOPE, nl = Math.sqrt(1 + nx * nx), px = nx / nl, py = -1 / nl, vn = this.vx[i] * px + this.vy[i] * py; if (vn < 0) { this.vx[i] -= 2 * vn * px; this.vy[i] -= 2 * vn * py; } this.x[i] = ox; this.y[i] = Math.min(oy, this.floor(ox) - 1.3); } var R = this.R || (this.R = this.room()); if (this.x[i] < R.x0 || this.x[i] > R.x1) { this.x[i] = ox; this.vx[i] *= -1; } if (this.y[i] < R.y0 || this.y[i] > R.y1) { this.y[i] = oy; this.vy[i] *= -1; } } } }
     this.forces();
     var hot2 = this.T > 98 && this.lid !== 2, base = kt;
     for (i = 0; i < n; i++) { m = MASS[this.k[i]]; kt = this.k[i] === OIL ? Math.min(base, 0.8) : base; var s = c2 * Math.sqrt(kt / m);
@@ -124,6 +129,7 @@
     // about one molecule at a time should be in the glass once steam fills the room: if none is, turn the nearest one towards it
     this.look = (this.look || 0) + dt; if (hot2 && this.look > 3) { this.look = 0; var inN = 0, bi = -1, bd = 1e9, mid = this.w / 2; for (i = 0; i < n; i++) { if (this.k[i]) continue; if (this.home(i)) { inN++; continue; } var ax = this.w * (0.15 + 0.7 * this.r()) - this.x[i], ay = 3 - this.y[i], dd = Math.hypot(ax, ay); if (this.y[i] < -5 && Math.abs(this.x[i] - mid) < -this.y[i] * 2 && dd < bd) { bd = dd; bi = i; } }
       if (inN < 1 && bi >= 0) { var sp2 = Math.hypot(this.vx[bi], this.vy[bi]), tx2 = this.w * (0.2 + 0.6 * this.r()) - this.x[bi], ty2 = 3 - this.y[bi], tl = Math.hypot(tx2, ty2); this.vx[bi] = sp2 * tx2 / tl; this.vy[bi] = sp2 * ty2 / tl; } }
+    if (this.refill > 0) this.refill -= dt;
     if (this.stir > 0) this.stir -= dt; this.boost *= Math.exp(-dt * 0.04);
     this.steps++; this.clock = (this.clock || 0) + dt; if (this.clock > 0.88) { this.clock = 0; this.phase(); }
   };
@@ -140,6 +146,8 @@
     if (this.T < -268) return;   // no heat left: nothing hops, melts or dissolves
     var i, j, n = this.n, Tf = this.freezeAt(), T = this.T, ice = [], self = this; this.Tf = Tf;
     for (i = 0; i < n; i++) if (this.site[i] >= 0) ice.push(i);
+    // a seed crystal that nothing has joined lets go and tries another spot
+    if (ice.length && ice.length < 4 && this.r() < 0.03) { for (i = 0; i < ice.length; i++) { this.sites[this.site[ice[i]]].who = -1; this.site[ice[i]] = -1; } ice = []; }
     if (T < Tf - 0.5) {
       if (!ice.length) { var cx = this.w / 2, best = -1, bd = 1e9, my = 0, c = 0; for (i = 0; i < n; i++) if (!this.k[i]) { my += this.y[i]; c++; } my = this.h - 3.5;
         for (i = 0; i < n; i++) if (!this.k[i]) { var q = Math.hypot(this.x[i] - cx, this.y[i] - my) + (this.nw[i] < 3 ? 50 : 0); for (j = 0; j < n; j++) if (this.block(j, this.x[i], this.y[i], 6)) q += 30; if (!this.home(i)) q += 900; if (q < bd) { bd = q; best = i; } }
@@ -174,5 +182,5 @@
     for (j = 0; j < rows; j++) for (i = 0; i < cols; i++) { var q = this.add((i + j) & 1 ? CL : NA, x0 + i * a, y0 + j * a, 0); this.cr[q] = c; this.vx[q] = 0; this.vy[q] = 0.9; idx.push(q); }
     for (i = 0; i < idx.length; i++) for (j = i + 1; j < idx.length; j++) { var L = Math.hypot(this.x[idx[i]] - this.x[idx[j]], this.y[idx[i]] - this.y[idx[j]]); if (L < a * 1.5) self.springs.push([idx[i], idx[j], L]); }
     return true; };
-  root.Sim = Sim; root.SMC = { OH: OH, HALF: HALF, WATER: WATER, NA: NA, CL: CL, OIL: OIL, CH: CH, ROOM: ROOM };
+  root.Sim = Sim; root.SMC = { OH: OH, HALF: HALF, WATER: WATER, NA: NA, CL: CL, OIL: OIL, CH: CH, ROOM: ROOM, SLOPE: SLOPE };
 })(typeof window === 'undefined' ? module.exports : window);
