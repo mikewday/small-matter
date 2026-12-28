@@ -2,7 +2,7 @@
 
 An interactive look at atoms and molecules. Heat, freeze and seal a drop of water, follow the steam into the room, dissolve salt, see why oil will not mix, zoom from the drop to a molecule to an atom, and build molecules from single atoms.
 
-Status: mockup 5 (December 2026).
+Status: mockup 6 (December 2026).
 
 ## Files
 
@@ -10,6 +10,7 @@ Status: mockup 5 (December 2026).
 - `sim.js`: the drop. Water, ions, ice, salt, oil, the lid, pressure and steam in the room
 - `build.js`: the build bench. Bonds, burning, and how atoms and electrons are drawn
 - `molecules.js`: the 28 molecules in the collection
+- `why.js`: the "Why do they move?" walkthrough
 - `app.js`: camera, magnifier, info cards, tour and dialogs
 
 Open `index.html` in a browser to run it. There is nothing to install.
