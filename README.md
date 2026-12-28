@@ -1,13 +1,14 @@
 # Small Matter
 
-An interactive look at atoms and molecules. Heat, freeze and seal a drop of water, follow the steam into the room, dissolve salt, see why oil will not mix, zoom from the drop to a molecule to an atom, and build molecules from single atoms.
+An interactive look at atoms and molecules. Heat, freeze and seal a drop of water, follow the steam into the open space, push it back together, fill the space with any molecule you have built, dissolve salt, see why oil will not mix, zoom from the drop to a molecule to an atom, and build molecules from single atoms.
 
-Status: mockup 10 (December 2026).
+Status: mockup 11 (December 2026).
 
 ## Files
 
 - `index.html`: the page and its styles
-- `sim.js`: the drop. Water, ions, ice, salt, oil, the lid, pressure and steam in the room
+- `sim.js`: the drop. Water, ions, ice, salt, oil, the lid, pressure, steam and the press line that gathers a gas
+- `fluid.js`: turns any built molecule into something the space can be filled with
 - `build.js`: the build bench. Bonds, burning, and how atoms and electrons are drawn
 - `molecules.js`: the 28 molecules in the collection
 - `why.js`: the "Why do they move?" walkthrough
@@ -18,7 +19,7 @@ Open `index.html` in a browser to run it. There is nothing to install.
 ## What is simulated and what is guided
 
 - Attraction between + and − parts, contact and heat motion are calculated in a flat slice.
-- The ice pattern, how fast salt spreads and oil floats, the temperature scale, the lid blast and the run back down into the glass are guided.
-- The room and pressure figures shown are measured values for real water.
+- The ice pattern, how fast salt spreads and oil floats, the temperature scale, and the lid blast are guided. For molecules other than water, measured melting and boiling points are given to the simulation, which tunes how tightly they stick to match.
+- The space and pressure figures shown are measured values for real water.
 
 Copyright (c) 2026 Michael Day. All rights reserved. Built with Claude (Anthropic). See `LICENSE`.
