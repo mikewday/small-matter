@@ -41,5 +41,5 @@
     { k: 'ClHO', f: 'HOCl', n: 'Hypochlorous acid', b: 'O Cl H;0-1,0-2', c: 'It keeps swimming pools clean.', t: 'The germ killer in a chlorinated pool. Your white blood cells make it too.' },
     { k: 'Na2O', tm: 1132, tb: 1950, note: 'Its boiling point is an estimate, because it starts to break down first.', f: 'Na₂O', n: 'Sodium oxide', b: 'O Na Na;0-1,0-2', c: 'Two sodiums each give one electron away.', t: 'An ingredient in glass.' } ];
   root.MOLS = M.filter(function (m) { return m.k; }); root.SHELF = M; root.NAMES = {}; root.MOLS.forEach(function (m) { root.NAMES[m.k] = m; });
-  root.EXTRA = { HO: ['OH', 'Hydroxyl', 'One seat is still empty, so this piece grabs almost anything nearby. Add one more hydrogen.'], Cl2O: ['Cl₂O', 'Dichlorine monoxide', 'An unstable gas. Real, but not something to keep around.'] };
+  root.EXTRA = { HO: ['OH', 'Hydroxyl', 'One seat is still empty, so this piece reacts with almost anything nearby. Add one more hydrogen.'], Cl2O: ['Cl₂O', 'Dichlorine monoxide', 'An unstable gas. Real, but not something to keep around.'] };
 })(typeof window === 'undefined' ? module.exports : window);
