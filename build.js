@@ -87,7 +87,7 @@
   var OWN = '#cfeeff', SHARE = '#ffd27a', TAU = 6.28318;
   function dot(c, x, y, r, col, al) { c.globalAlpha = al * 0.22; c.fillStyle = col; c.beginPath(); c.arc(x, y, r * 2.3, 0, TAU); c.fill(); c.globalAlpha = al; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); }
   function nucleus(c, x, y, z, el, al) { var E = EL[el], N = E.p + E.n, R = 0.05 * z * Math.cbrt(N) * (N === 1 ? 1.5 : 1), r = N === 1 ? R : R / Math.sqrt(N) * 1.25, i;
-    if (r < 1.1) { dot(c, x, y, Math.max(2, R), '#ff9a86', al); } else { c.globalAlpha = al; for (i = N - 1; i >= 0; i--) { var g = i * 2.39996, q = R * Math.sqrt((i + 0.5) / N), pr = Math.floor((i + 1) * E.p / N) > Math.floor(i * E.p / N); if (N === 1) q = 0; c.fillStyle = pr ? '#ff9a86' : '#8ea6b4'; c.beginPath(); c.arc(x + q * Math.cos(g), y + q * Math.sin(g), r, 0, TAU); c.fill(); c.strokeStyle = 'rgba(5,14,18,.5)'; c.lineWidth = 0.7; c.stroke(); } }
+    if (r < 1.1) { dot(c, x, y, Math.max(2, R), '#ff8a3d', al); } else { c.globalAlpha = al; for (i = N - 1; i >= 0; i--) { var g = i * 2.39996, q = R * Math.sqrt((i + 0.5) / N), pr = Math.floor((i + 1) * E.p / N) > Math.floor(i * E.p / N); if (N === 1) q = 0; c.fillStyle = pr ? '#ff8a3d' : '#8ea6b4'; c.beginPath(); c.arc(x + q * Math.cos(g), y + q * Math.sin(g), r, 0, TAU); c.fill(); c.strokeStyle = 'rgba(5,14,18,.5)'; c.lineWidth = 0.7; c.stroke(); } }
     return R; }
   function ring(c, x, y, r, al, col) { c.globalAlpha = al; c.strokeStyle = col || 'rgba(160,220,225,.55)'; c.lineWidth = 1; c.beginPath(); c.arc(x, y, r, 0, TAU); c.stroke(); }
   // how electrons are shown: rings with dots, clouds, or both
@@ -105,7 +105,7 @@
         // one electron per pair first, then the second ones
         var rank = i % 2 ? np + (i - 1) / 2 : i / 2;
         if (rank < own) dot(c, ex, ey, er, OWN, al * vd); else if (rank < own + extra) dot(c, ex, ey, er * 1.15, SHARE, al * vd);
-        else { c.globalAlpha = al * (0.6 + 0.3 * Math.sin(t * 3)); c.strokeStyle = '#ffd27a'; c.lineWidth = 1.4; c.setLineDash([3, 3]); c.beginPath(); c.arc(ex, ey, er * 1.35, 0, TAU); c.stroke(); c.setLineDash([]); } } }
+        else { c.globalAlpha = al * (0.6 + 0.3 * Math.sin(t * 3)); c.strokeStyle = '#ffd27a'; c.lineWidth = Math.max(1.6, er * 0.38); c.beginPath(); c.arc(ex, ey, er * 1.35, 0, TAU); c.stroke(); c.setLineDash([]); } } }
     c.globalAlpha = 1; return R; }
   // where one outer electron (or empty seat) sits right now
   function seat(x, y, z, el, i, t, seed) { var E = EL[el], n = E.seats, g = (n === 1 ? 0 : Math.floor(i / 2) / Math.ceil(n / 2) * TAU + (i % 2 ? 0.17 : -0.17) * Math.min(1, 0.62 / E.r)) + t * 0.62 + (seed || 0); return [x + E.r * z * Math.cos(g), y + E.r * z * Math.sin(g)]; }
