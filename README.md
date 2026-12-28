@@ -7,7 +7,7 @@ Status: mockup 11 (December 2026).
 ## Files
 
 - `index.html`: the page and its styles
-- `sim.js`: the drop. Water, ions, ice, salt, oil, the lid, pressure, steam and the press line that gathers a gas
+- `sim.js`: the drop. Water, ions, ice, salt, oil, the lid, pressure, steam and the sliding lid
 - `fluid.js`: turns any built molecule into something the space can be filled with
 - `mix.js`: several kinds of molecule sharing the chamber, each melting and boiling at its own temperature
 - `react.js`: reactions, worked out from measured bond strengths and heats of formation: burning, splitting and joining

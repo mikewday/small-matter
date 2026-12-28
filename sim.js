@@ -36,11 +36,11 @@
   // degrees C -> strength of the random heat motion
   Object.defineProperty(P, 'tv', { get: function () { return this.mol ? this.toWater(this.T) : this.bp === undefined ? this.T : this.thin(this.T); } });
   // closed off: the lid is locked on, or the press has come down close to the top of the space
-  Object.defineProperty(P, 'shut', { get: function () { return this.lid === 2 || !!(this.press && this.press.go > 0 && this.press.y > -45); } });
+  Object.defineProperty(P, 'shut', { get: function () { var p = this.press; return this.lid === 2 || !!(p && p.go > 0 && p.y > -45 && (p.mode !== 'free' || p.dense)); } });
   // water somewhere other than sea level: below its boiling point it moves as usual, above that it is gas
   P.thin = function (T) { var b = this.bp; return T >= b ? 106 + T - b : T <= 95 ? T : 95 + (T - 95) / (b - 95) * 2; };
   // change how hard the surroundings push: new melting and boiling points, and a new size for the space a gas spreads into
-  P.setAir = function (q, gap) { if (this.mol) { this.mol.tm = q.tm; this.mol.tb = q.tb; this.mol.sub = q.sub; } else this.bp = q.sea ? undefined : q.tb; this.rt = Math.max(1.9, Math.min(ROOM, gap)); };
+  P.setAir = function (q, gap) { if (this.mol) { this.mol.tm = q.tm; this.mol.tb = q.tb; this.mol.sub = q.sub; } else this.bp = q.sea ? undefined : q.tb; this.rt = ROOM; };
   P.resizeRoom = function (dt) { var was = this.rf, k = this.rf = Math.abs(this.rt - was) < 0.02 ? this.rt : was + (this.rt - was) * Math.min(1, dt * 0.09), g = k / was, m = this.w / 2, i, x, y; this.R = this.room();
     for (i = 0; i < this.n; i++) if (!this.home(i)) { x = m + (this.x[i] - m) * g; y = this.h + (this.y[i] - this.h) * g; x = Math.max(this.R.x0 + 1, Math.min(this.R.x1 - 1, x)); this.x[i] = x; this.y[i] = Math.max(this.R.y0 + 1, Math.min(y, this.floor(x) - 1.3)); } };
   P.toWater = function (T) { var m = this.mol; return T >= m.tb ? 100 + (T - m.tb) + 6 : T <= m.tm ? (T + 273.2) / (m.tm + 273.2) * 270 - 270 - 3 : 1 + (T - m.tm) / (m.tb - m.tm) * 95; };
@@ -71,11 +71,26 @@
     this.springs = this.springs.filter(function (S) { return S[0] !== i && S[1] !== i; }); this.springs.forEach(function (S) { if (S[0] === L) S[0] = i; if (S[1] === L) S[1] = i; }); this.site[L] = -1; this.cr[L] = 0; this.rel[L] = 0; this.hb.length = 0; };
   // the lid is gone: a release wave runs down through the water and each layer flies out as the wave reaches it
   P.burst = function (p) { this.lid = 0; this.front = this.lidY; this.force = Math.max(0.6, Math.min(2.2, 0.5 + Math.log(p) * 0.38)); this.rel.fill(0); };
-  // the press: a flat line comes down from the ceiling. With the sloped floor it closes in on the space at the bottom and knocks everything ahead of it.
-  P.pressDown = function () { var c = this.count(), need = this.mol ? this.n * this.mol.hx * this.mol.hy * 1.1 : c.water * 10.2 + (c.loose + c.held) * 10 + c.oil * 42; this.R = this.R || this.room(); this.press = { y: this.R.y0, go: 1, to: Math.max(1, this.h - need / this.w * LIDK - 3), hold: 0 }; };
-  P.pressStep = function (dt) { var p = this.press, i, left = p.to - p.y; if (p.go > 0) { var v = Math.min(15, Math.max(1.1, (left > 60 ? 15 : 1.1 + left * 0.1))); p.v = v; p.y = Math.min(p.to, p.y + v * dt); if (p.y >= p.to) { p.v = 0; p.hold += dt; if (p.hold > 22) { if (this.tv > 98 && !this.mol) { for (i = 0; i < this.n; i++) if (!this.home(i)) { this.x[i] = Math.max(2, Math.min(this.w - 2, this.x[i])); this.y[i] = Math.max(p.y + 2, this.y[i]); this.vx[i] = 0; this.vy[i] = 0.2; } this.lid = 2; this.lidY = p.y; this.hits = []; this.press = null; return; } p.go = -1; } } }
-    else { p.y -= Math.min(30, 2 + (p.to - p.y) * 0.25) * dt; if (p.y < this.R.y0) { this.press = null; return; } return; }
-    for (i = 0; i < this.n; i++) { if (this.y[i] < p.y + 1.6) { this.y[i] = p.y + 1.6; if (this.vy[i] < 0) this.vy[i] = Math.min(0.9, -this.vy[i] + 0.15); if (this.y[i] > -0.5) this.x[i] = Math.max(1.7, Math.min(this.w - 1.7, this.x[i])); }
+  // The lid slides like a piston. Outside air pushes it down; molecules flying underneath push it up. It comes to rest where the two match.
+  // modes: free (slides by itself), held (someone is dragging it), lock (can't move), up (going back to its parking place at the top)
+  P.airP = 1;
+  P.dropLid = function (mode) { this.R = this.R || this.room(); if (!this.press) this.press = { y: this.R.y0, v: 0, go: 1, mode: 'free', yt: this.R.y0, inn: 1, hand: this.R.y0 }; this.press.go = 1; this.press.mode = mode || 'free'; return this.press; };
+  P.raiseLid = function () { if (this.press) { this.press.mode = 'up'; this.press.go = -1; } };
+  P.areaAt = function (y) { if (y >= 0) return this.w * (this.h - y); var d = -y, half = (this.R.x1 - this.R.x0 - this.w) / 2, m = half * SLOPE, A = this.w * this.h; return d < m ? A + this.w * d + d * d / SLOPE : A + this.w * m + m * m / SLOPE + (this.R.x1 - this.R.x0) * (d - m); };
+  P.depthFor = function (A) { var a = this.R.y0, b = this.h, m, k; for (k = 0; k < 26; k++) { m = (a + b) / 2; if (this.areaAt(m) > A) a = m; else b = m; } return (a + b) / 2; };
+  // the temperature (K) of a molecule that is flying and so holds the lid up, or 0 for one that clings to its neighbors
+  P.lifts = function (i) { return !this.k[i] && this.tv > 98 ? this.T + 273 : 0; };
+  P.bulk = function (i) { return this.mol && !this.k[i] ? this.mol.hx * this.mol.hy * 1.1 : [10.2, 10, 10, 42][this.k[i]]; };
+  P.boilK = function () { return (this.mol ? this.mol.tb : this.bp === undefined ? 100 : this.bp) + 273; }; P.kindAt = function () { return 0; };
+  P.capStep = function (dt) { var p = this.press, i, R = this.R = this.R || this.room(), full = this.areaAt(R.y0), C = 0.42 * full / (150 * 295), gas = {}, tk = {}, liq = 0, all = 0, need = 0, sum = 0, q;
+    if (p.go < 0) { p.y -= Math.min(30, 3 + (this.h - p.y) * 0.2) * dt; if (p.y < R.y0) this.press = null; return; }
+    for (i = 0; i < this.n; i++) { var L = this.lifts(i), b = this.bulk(i); all += b; if (L) { q = this.kindAt(i); gas[q] = (gas[q] || 0) + L; tk[q] = this.boilK(i); sum += L; need += b; } else liq += b; }
+    p.sum = p.sum === undefined ? sum : p.sum + (sum - p.sum) * Math.min(1, dt * 0.25); var low = Math.max(1, this.h - all / this.w - 5), air = Math.max(1e-6, this.airP), want = liq * 1.02 + this.w * 3 + C * p.sum / air;
+    p.dense = sum > 0 && C * sum / air < need * 1.7; p.gas = sum > 0; p.liq = liq > 0; p.over = want / full; p.yt = Math.max(R.y0, Math.min(low, this.depthFor(want)));
+    // how hard they push: the gas law, but a substance that can still turn liquid never pushes harder than its own steam would
+    var left = Math.max(this.w * 1.5, this.areaAt(p.y) - liq), inn = 0; for (q in gas) { var one = C * gas[q] / left; inn += p.y > -45 && this.shut ? Math.min(one, Math.exp(11.5 * (1 - tk[q] / (this.T + 273)))) : one; } p.inn = Math.max(p.mode === 'lock' ? air : 0, inn);
+    var old = p.y; if (p.mode === 'held') { var to = Math.max(R.y0, Math.min(low, p.hand)); p.y += Math.max(-40 * dt, Math.min(24 * dt, to - p.y)); } else if (p.mode === 'free') { var d = p.yt - p.y, vv = Math.max(-26, Math.min(15, d * 0.13)); p.v += (vv - p.v) * Math.min(1, dt * 0.6); p.y = Math.max(R.y0, Math.min(low, p.y + p.v * dt)); } p.v2 = (p.y - old) / dt;
+    for (i = 0; i < this.n; i++) { if (this.y[i] < p.y + 1.6) { this.y[i] = p.y + 1.6; if (this.vy[i] < 0) { this.vy[i] = Math.min(1.5, -this.vy[i] + 0.05); if (p.mode !== 'up') this.hit(this.x[i], p.y, i); } if (this.y[i] > -0.5) this.x[i] = Math.max(1.7, Math.min(this.w - 1.7, this.x[i])); }
       if (this.y[i] < 0.5 && (this.x[i] < 1.5 || this.x[i] > this.w - 1.5)) { var fl = this.floor(this.x[i]) - 1.2; if (this.y[i] > fl) { var xin = (this.y[i] + 1.2) / SLOPE; if (this.x[i] < this.w / 2) { this.x[i] = Math.min(2, xin); this.vx[i] = Math.abs(this.vx[i]) + 0.05; } else { this.x[i] = Math.max(this.w - 2, this.w - xin); this.vx[i] = -Math.abs(this.vx[i]) - 0.05; } } } } };
   P.setLid = function (m) { this.lid = m; this.hits = []; var c = this.count(); this.lidY = m ? Math.max(0, this.h - (c.water * 10.2 + (c.loose + c.held) * 10 + c.oil * 42) / this.w * LIDK - 2) : 0; };
   // oil against anything: carbons attract weakly and bump, but there is no charge for water to hold
@@ -179,7 +194,7 @@
     if (this.stir > 0) this.stir -= dt; if (this.front >= 0) { this.front += 16 * dt; for (i = 0; i < n; i++) if (!this.k[i] && !this.rel[i] && this.home(i) && this.y[i] < this.front) { var u1 = this.r(), sp3 = 0.42 + 0.5 * u1; this.rel[i] = 9; this.vx[i] = ((this.x[i] / this.w - 0.5) * 1.5 + (this.r() - 0.5) * 0.9) * sp3; this.vy[i] = -sp3; } if (this.front > this.h * 2) this.front = -1; }
     for (i = 0; i < n; i++) if (this.rel[i] > 0) this.rel[i] = Math.max(0, this.rel[i] - dt);
     if (this.rf !== this.rt) this.resizeRoom(dt);
-    if (this.press) this.pressStep(dt);
+    if (this.press) this.capStep(dt);
     if (this.lid === 2) for (i = 0; i < this.n; i++) { if (this.x[i] < 1.2) { this.x[i] = 1.2; this.vx[i] = Math.abs(this.vx[i]) * 0.5; } else if (this.x[i] > this.w - 1.2) { this.x[i] = this.w - 1.2; this.vx[i] = -Math.abs(this.vx[i]) * 0.5; } if (this.y[i] < this.lidY + 1.2) { this.y[i] = this.lidY + 1.2; this.vy[i] = Math.abs(this.vy[i]) * 0.5; } }
     this.steps++; this.clock = (this.clock || 0) + dt; if (this.clock > 0.88) { this.clock = 0; this.phase(); }
   };
