@@ -26,8 +26,8 @@ header h1{font-size:16px;line-height:1.15;margin:0;font-weight:650}header h1 sma
 .tabs{display:flex;gap:6px;margin-left:auto}
 </style>
 <header>
-  <h1>Small Matter<small>Mockup 25</small></h1>
-  <div class="tabs"><button id="colB">Collection</button><button id="tour">Tour</button><button id="keepB">Save</button></div>
+  <h1>Small Matter<small>Mockup 26</small></h1>
+  <div class="tabs"><button id="colB">Collection</button><button id="tryB">Classroom</button><button id="keepB">Save</button></div>
 </header>
 <style>
 #stage{position:relative;flex:1;min-height:0;overflow:hidden}
@@ -60,9 +60,11 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
   <div id="ruler"><b id="rb"></b><span id="rt"></span></div>
   <div id="key" hidden><i style="background:#4f9dff"></i>negative (−) side<i style="background:#ff8a4a"></i>positive (+) side</div>
   <button id="ctl" aria-controls="fDrop"></button>
-  <div id="card"><h2 id="cH"><b id="cT" style="font-weight:650">Liquid water</b><span id="cS"></span><button id="cF"></button></h2><p id="cP"></p><div class="nums" id="cN"></div><div class="why"><details id="cD"><summary>What’s really going on</summary><p id="cR"></p></details><button id="cW">Why do they move?</button></div><div class="acts" id="cA"></div></div>
+  <div id="card"><h2 id="cH"><b id="cT" style="font-weight:650">Liquid water</b><span id="cS"></span><button id="cF"></button></h2><p id="cP"></p><details id="cD"><summary>Tell me more</summary><p id="cQ"></p><div class="nums" id="cN"></div><h3>What’s real, and what’s simplified</h3><p id="cR"></p><button id="cW">Why do they move?</button></details><div class="acts" id="cA"></div></div>
   <div id="toast" role="status"></div>
   <div id="wb" hidden role="group" aria-label="Magnifying glass"><button id="wBack">‹ Back</button><button id="wHold">Pause</button><button id="wNext">Close</button></div>
+  <div id="qBox" hidden role="group" aria-label="Question"><div><span id="qN"></span><button id="qX">Skip</button></div><h3 id="qT"></h3><p id="qP" role="status"></p><div id="qA"></div></div>
+  <aside id="side" aria-label="What is in the chamber, and tools"><div id="sdA"><h3>In the chamber now</h3><div id="sdN"></div><h3>Reactions you have seen</h3><p id="sdE">Tap the chamber to follow something up close. Each reaction you see is kept here so you can watch it again.</p><div id="sdR"></div></div><div id="sdB" hidden><h3>Molecules to find</h3><p>Build one, or let a reaction make it, and it lights up.</p><div id="sdF"></div></div><div id="sdT"></div></aside>
   <div id="tourBox" hidden><h3 id="toT"></h3><p id="toP"></p><div><span id="toN"></span><button id="toX">Close</button><button id="toG" class="main">Next</button></div></div>
 </main>
 <style>
@@ -81,7 +83,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 </style>
 <footer id="fDrop">
   <div class="heat"><output id="tOut" for="temp">22 °C</output><div class="trk"><input type="range" id="temp" min="-80" max="160" step="0.5" value="22" aria-label="Temperature"></div></div>
-  <div class="row"><button id="moreB">Build more</button><button id="pressB" hidden>Lower lid</button><button id="lidB" aria-pressed="false" hidden>Lock lid</button><button id="spB" aria-pressed="false" hidden>Spark</button><button id="whereB">Where: Sea level</button><button id="fillB">Change the mix</button><button id="saltB" aria-pressed="false">Salt</button><button id="oilB" aria-pressed="false">Oil</button><button id="stirB">Stir</button><button id="chB" aria-pressed="false">+ and −</button><button id="lbB" class="on" aria-pressed="true">Labels</button><button id="pauseB">Pause</button><button id="resetB">Start over</button></div>
+  <div class="row" id="main"><button id="moreB">Build</button><button id="pressB" hidden>Lower lid</button><button id="spB" aria-pressed="false" hidden>Spark</button><button id="playB" class="main" hidden>Play</button><button id="menuB" aria-haspopup="dialog">More</button></div>
 </footer>
 <footer id="fBuild" hidden><div class="row" id="tray"></div><div class="row" id="acts"></div></footer>
 </div>
@@ -94,6 +96,26 @@ article{background:#0d2227;border:1px solid var(--line);border-radius:14px;paddi
 article div:not(.dots){display:flex;justify-content:space-between;gap:8px;font-size:17px}article span{color:var(--acc)}article p{margin:0;color:#c6dad7}article button{margin-top:auto;align-self:start}
 article.no{background:none;border-style:dashed;border-color:rgba(140,200,200,.32)}article.no b{color:var(--dim);font-weight:600}.dots{display:flex;flex-wrap:wrap;gap:5px;padding:4px 0}.dots i{font-style:normal;opacity:.85}
 </style>
+<style>
+
+#menu,#qD{border:1px solid var(--line);border-radius:18px;background:#0a1b20;color:var(--ink);width:min(460px,calc(100vw - 20px));max-width:none;max-height:calc(100dvh - 20px);padding:16px 18px;overflow-y:auto}#menu::backdrop,#qD::backdrop{background:rgba(2,8,11,.7)}#menu h2,#qD h2{margin:0;font-size:20px;flex:1}.dh{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+#menu h3{margin:14px 0 7px;font-size:14px;font-weight:600;color:var(--dim)}.mg{display:flex;flex-wrap:wrap;gap:8px}.mg button{flex:1 1 130px;font-size:15px;min-height:48px;border-color:var(--line)!important;color:var(--ink)!important}.mg button.on{border-color:var(--acc)!important}
+#qD p{margin:0 0 12px;color:#c6dad7}#qL{display:flex;flex-direction:column;gap:7px;margin-bottom:12px}#qL button{white-space:normal;text-align:left;display:flex;gap:11px;align-items:center;min-height:50px;padding:7px 12px;font-size:15px;background:#0d2227}#qL i{flex:0 0 26px;height:26px;border-radius:50%;background:#1b3a41;font:650 13px/26px system-ui,sans-serif;text-align:center}#qL .ok i{background:var(--acc);color:#06161a}
+#qBox{position:absolute;left:12px;bottom:12px;width:min(334px,calc(100% - 24px));background:#0d2227;border:1px solid var(--gold);border-radius:14px;padding:11px 15px 14px;z-index:3}#qBox>div:first-child{display:flex;align-items:center;margin:-4px -8px 0 0}#qN{flex:1;color:var(--gold);font-size:14px;font-weight:650}#qX{border:0;min-height:40px;padding:0 8px;color:var(--dim)}
+#qT{margin:0 0 10px;font-size:18px;line-height:1.3;font-weight:650}#qP{margin:-2px 0 12px;font-size:16px;color:#d6e6e3}#qA{display:flex;gap:8px;flex-wrap:wrap}#qA:empty{display:none}#qA button{flex:1;font-size:15px;min-height:46px;white-space:normal}#qA.col{flex-direction:column}#qA.col button{text-align:left;padding:8px 14px}#qBox.do{padding-bottom:6px}#qBox.do #qT{font-size:16.5px}#qBox.do #qA:not(:empty){padding-bottom:8px}#qBox.end #qT{font-size:15px;font-weight:500;color:var(--dim);margin-bottom:8px}
+body.asking #card{display:none}body.asking #ctl{display:none!important}body.asking footer .row{display:flex!important}@media(max-width:760px){body.watching #qBox{display:none}}@media(max-height:479px){#qBox{width:300px;bottom:6px;max-height:calc(100% - 12px);overflow-y:auto}#qT{font-size:16px}#qP{font-size:14.5px}#qA button{min-height:38px}}
+body.asking #pressB.main,body.asking #pressB.on{background:none;border-color:var(--line);color:var(--ink);font-weight:400}@media(max-width:760px){#qBox{width:auto;right:12px}#main{flex:1 1 100%}}#side{display:none}.wide #side{display:block;position:absolute;right:12px;top:12px;bottom:12px;width:292px;overflow-y:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:2px 15px 14px;z-index:1}.wide #menuB{display:none}#side h3,.wide #mnC h3{margin:14px 0 6px;font-size:14px;font-weight:600;color:var(--dim)}#side p{margin:0;font-size:14px;color:#b7cdc9}
+#sdN div{display:grid;grid-template-columns:1fr auto;gap:0 8px;font-size:15px;margin-bottom:7px}#sdN i{grid-column:1/-1;height:6px;border-radius:3px;background:rgba(160,220,225,.13)}#sdN u{display:block;height:100%;border-radius:3px;background:var(--acc);transition:width .4s}#sdN b{font-variant-numeric:tabular-nums}
+#sdR{display:flex;flex-direction:column;gap:5px}#sdR button{text-align:left;min-height:38px;padding:0 11px;font-size:14.5px;display:flex;align-items:center;background:#0d2227}#sdR small{margin-left:auto;color:var(--dim)}#sdF{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}#sdF span{border:1px dashed var(--line);border-radius:9px;padding:5px 9px;font-size:14px;color:var(--dim)}#sdF .ok{border:1px solid var(--acc);color:var(--ink);background:rgba(127,224,200,.13)}
+.wide #mnC .mg{gap:6px}.wide #mnC .mg button{flex:1 1 115px;min-height:42px;font-size:14px;padding:0 8px}.wide #tourBox{right:316px}
+@media(max-height:479px){#qA.col{gap:5px!important}#qA.col button{min-height:32px!important;padding:3px 12px!important}#qT{margin-bottom:6px!important}#qBox{padding:6px 12px 8px!important}}@keyframes glow{50%{box-shadow:0 0 0 7px rgba(255,210,122,.28)}}.glow{animation:glow 1.3s infinite;border-radius:10px;box-shadow:0 0 0 2px var(--gold)}
+#card h3{margin:9px 0 2px;font-size:13px;font-weight:600;color:var(--dim)}#card details .nums{margin:7px 0 0}#main button{flex:1 0 auto}@media(min-width:761px){#main button{min-width:104px}}
+</style>
+<dialog id="menu" aria-label="More things to do"><div class="dh"><h2>More</h2><button id="mnX">Close</button></div>
+<div id="mnC"><h3>What’s inside</h3><div class="mg"><button id="fillB">Change the mix</button><button id="saltB" aria-pressed="false">Salt</button><button id="oilB" aria-pressed="false">Oil</button><button id="stirB">Stir</button></div>
+<h3>The chamber</h3><div class="mg"><button id="whereB">Where: Sea level</button><button id="lidB" aria-pressed="false" hidden>Lock lid</button><button id="pauseB">Pause</button><button id="resetB">Start over</button></div>
+<h3>What you see</h3><div class="mg"><button id="chB" aria-pressed="false">+ and −</button><button id="lbB" class="on" aria-pressed="true">Labels</button></div></div></dialog>
+<dialog id="qD" aria-label="Classroom"><div class="dh"><h2>Classroom</h2><span id="qK" style="color:var(--gold);font-size:14px"></span><button id="qC">Close</button></div><p>Ten short experiments. Guess what will happen, try it, then see why. Leave any time to go back to playing.</p><div id="qL"></div><button id="tour">Show me around</button></dialog>
 <dialog id="col" aria-label="Your collection"><header><h2>Collection</h2><span id="colN"></span><button id="colX">Close</button></header><div class="bar"><i id="colF"></i></div><div id="colG"></div></dialog>
 <style>
 #trade,#why{border:1px solid var(--line);border-radius:18px;background:#0a1b20;color:var(--ink);width:min(720px,calc(100vw - 20px));max-width:none;max-height:calc(100dvh - 20px);padding:16px 18px;overflow-y:auto}#trade::backdrop,#why::backdrop{background:rgba(2,8,11,.78)}
@@ -152,5 +174,6 @@ article.no{background:none;border-style:dashed;border-color:rgba(140,200,200,.32
 <script src="app.js"></script>
 <script src="why.js"></script>
 <script src="keep.js"></script>
+<script src="quests.js"></script>
 </body>
 </html>

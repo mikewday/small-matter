@@ -2,7 +2,7 @@
 
 An interactive look at atoms and molecules. Heat, freeze and seal a drop of water, follow the steam into the open space, push it back together, fill the space with any molecule you have built, dissolve salt, see why oil will not mix, zoom from the drop to a molecule to an atom, and build molecules from single atoms.
 
-Status: mockup 11 (December 2026).
+Status: mockup 26 (December 2026). The main area is a playground for free play. The Classroom holds ten short guided experiments.
 
 ## Files
 
@@ -16,7 +16,8 @@ Status: mockup 11 (December 2026).
 - `build.js`: the build bench. Bonds, burning, and how atoms and electrons are drawn
 - `molecules.js`: the 28 molecules in the collection
 - `why.js`: the "Why do they move?" walkthrough
-- `app.js`: camera, magnifier, info cards, tour and dialogs
+- `quests.js`: the Classroom, and the tools and live panel on large screens
+- `app.js`: camera, magnifying glass, info cards, tour and dialogs
 
 Open `index.html` in a browser to run it. There is nothing to install.
 
