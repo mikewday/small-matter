@@ -26,8 +26,8 @@ header h1{font-size:16px;line-height:1.15;margin:0;font-weight:650}header h1 sma
 .tabs{display:flex;gap:6px;margin-left:auto}
 </style>
 <header>
-  <h1>Small Matter<small>Mockup 12</small></h1>
-  <div class="tabs"><button id="tDrop" class="on">The drop</button><button id="tBuild">Build</button><button id="tour">Tour</button><button id="keepB">Save</button></div>
+  <h1>Small Matter<small>Mockup 13</small></h1>
+  <div class="tabs"><button id="colB">Collection</button><button id="tour">Tour</button><button id="keepB">Save</button></div>
 </header>
 <style>
 #stage{position:relative;flex:1;min-height:0;overflow:hidden}
@@ -41,7 +41,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 #card p{margin:0;color:#c6dad7}#card .nums{display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:6px;font-size:13px;color:var(--dim)}#card .nums b{color:var(--ink);font-weight:600}
 #card details{margin-top:4px;font-size:13.5px}#card summary{cursor:pointer;color:var(--acc);padding:6px 0;list-style:none}#card summary::before{content:'▸ '}#card details[open] summary::before{content:'▾ '}
 #card #cW{border:0;padding:0;min-height:32px;color:var(--gold);font-size:13.5px}#card .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-#colB{position:absolute;right:12px;top:10px;background:var(--panel);border-radius:22px;border-color:var(--gold);color:var(--gold)}.why{display:flex;flex-wrap:wrap;gap:0 14px}.why details[open]{flex:1 1 100%}
+#colB{border-color:var(--gold);color:var(--gold)}.why{display:flex;flex-wrap:wrap;gap:0 14px}.why details[open]{flex:1 1 100%}
 #bt{position:absolute;left:12px;top:10px;display:flex;gap:6px}#bt button{background:var(--panel);border-radius:22px}#bt button.on{background:#17403f}
 #card{max-height:calc(100% - 76px);overflow-y:auto}#card details p{padding-bottom:4px}
 #toast{position:absolute;left:50%;top:114px;transform:translateX(-50%);background:var(--panel);border:1px solid var(--gold);border-radius:20px;padding:7px 16px;font-size:14px;opacity:0;transition:opacity .4s;pointer-events:none;width:max-content;max-width:90%;text-align:center}
@@ -55,9 +55,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 </style>
 <main id="stage">
   <canvas id="cv" aria-label="Water molecules moving. Tap one to look closer."></canvas>
-  <div id="levels"><button data-l="0">Space</button><i>›</i><button data-l="1" class="on">Drop</button><i>›</i><button data-l="2">Molecule</button><i>›</i><button data-l="3">Atom</button></div>
-  <div id="bt"><button id="bq" hidden aria-pressed="false">+ and −</button><button id="bl" hidden class="on" aria-pressed="true">Labels</button></div>
-  <button id="colB" hidden>Collection</button>
+  <div id="levels"><button data-l="0">Chamber</button><i>›</i><button data-l="1" class="on">Group</button><i>›</i><button data-l="2">Molecule</button><i>›</i><button data-l="3">Atom</button></div>
   <div id="ruler"><b id="rb"></b><span id="rt"></span></div>
   <div id="key" hidden><i style="background:#4f9dff"></i>− side<i style="background:#ff8a4a"></i>+ side</div>
   <div id="card"><h2><b id="cT" style="font-weight:650">Liquid water</b><span id="cS"></span></h2><p id="cP"></p><div class="nums" id="cN"></div><div class="why"><details id="cD"><summary>What’s really going on</summary><p id="cR"></p></details><button id="cW">Why do they move?</button></div><div class="acts" id="cA"></div></div>
@@ -80,7 +78,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 </style>
 <footer id="fDrop">
   <div class="heat"><output id="tOut" for="temp">22 °C</output><div class="trk"><input type="range" id="temp" min="-80" max="160" value="22" aria-label="Temperature"></div></div>
-  <div class="row"><button id="fillB">Fill: Water</button><button id="whereB">Where: Sea level</button><button id="pressB" class="main" hidden>Push together</button><button id="saltB" aria-pressed="false">Salt</button><button id="oilB" aria-pressed="false">Oil</button><button id="stirB">Stir</button><button id="lidB" aria-pressed="false">Lock lid</button><button id="chB" aria-pressed="false">+ and −</button><button id="lbB" class="on" aria-pressed="true">Labels</button><button id="pauseB">Pause</button><button id="resetB">Start over</button></div>
+  <div class="row"><button id="moreB">Build more</button><button id="fillB">Change the mix</button><button id="whereB">Where: Sea level</button><button id="pressB" class="main" hidden>Push together</button><button id="saltB" aria-pressed="false">Salt</button><button id="oilB" aria-pressed="false">Oil</button><button id="stirB">Stir</button><button id="lidB" aria-pressed="false">Lock lid</button><button id="chB" aria-pressed="false">+ and −</button><button id="lbB" class="on" aria-pressed="true">Labels</button><button id="pauseB">Pause</button><button id="resetB">Start over</button></div>
 </footer>
 <footer id="fBuild" hidden><div class="row" id="tray"></div><div class="row" id="acts"></div></footer>
 </div>
@@ -122,7 +120,14 @@ article.no{background:none;border-style:dashed;border-color:rgba(140,200,200,.32
 @media(max-width:430px){#wrap>header{gap:6px;padding-inline:10px}.tabs{gap:5px!important}.tabs button{padding-inline:10px!important}}
 </style>
 <dialog id="keep" aria-label="Save or open your work"><h2>Keep your work</h2><p>Save a file to this device. Open it later, here or on another computer, to pick up where you stopped. It holds your collection, your build area, and what fills the space, where it is and how hot. There is no account, and nothing is sent anywhere.</p><label>Name for the file<input type="text" id="kpI" maxlength="40" placeholder="small-matter" autocomplete="off"></label><div class="two"><button id="kpS" class="main">Save a file</button><button id="kpO">Open a file</button><button id="kpX">Close</button></div><input type="file" id="kpF" accept=".json,application/json" hidden><p id="kpM" role="status"></p></dialog>
-<dialog id="fill" aria-label="Choose what fills the space"><h2>Fill the space with…</h2><p id="fiP"></p><div id="fiG"></div><div class="tr"><button id="fiB" class="main">Build something new</button><button id="fiX">Close</button></div></dialog>
+<style>
+#fiG{display:block!important}.pr{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}.pr>i{flex:0 0 74px;font-style:normal;font-weight:650;color:var(--acc);font-size:16px}.pr>div:nth-child(2){flex:1;min-width:0}.pr>div:nth-child(2) b,.pr>div:nth-child(2) span{display:block}.pr>div:nth-child(2) b{font-size:16px}
+#fiG .pm{display:flex;align-items:center;gap:4px}#fiG .pm button{width:44px;min-height:44px;height:44px;padding:0;display:block;font-size:22px;line-height:1;border-radius:12px}#fiG .pm b{min-width:26px;text-align:center;font-size:19px}#fiG button:disabled{opacity:.35}
+#fill h3{margin:14px 0 7px;font-size:15px;font-weight:600;color:var(--dim)}.chips{display:flex;flex-wrap:wrap;gap:7px}#fiW{color:var(--gold)!important;margin:8px 0 0!important}#fiW:empty{display:none}#fill{width:min(560px,calc(100vw - 20px))!important}#fill .tr{position:sticky;bottom:-18px;background:#0a1b20;padding:12px 0 6px;margin-top:8px;display:flex;gap:8px;justify-content:flex-end}#fiGo:disabled{opacity:.4}
+#moreB{border-color:var(--gold);color:var(--gold)}#fillB{border-color:var(--line)!important;color:var(--ink)!important}
+@media(max-width:430px){#levels button{padding:0 7px!important;font-size:14.5px}#levels{left:8px!important;gap:0!important}}
+</style>
+<dialog id="fill" aria-label="Fill the chamber"><h2>Fill the chamber</h2><p id="fiP"></p><div id="fiG"></div><p id="fiW" role="status"></p><h3 id="fiAt">Also add something you have found</h3><div class="chips" id="fiA"></div><h3>Or start with something ready-made</h3><div class="chips" id="fiR"><button data-r="water">Water</button><button data-r="ice">Ice</button><button data-r="salt">Salt in water</button><button data-r="oil">Oil and water</button></div><div class="tr"><button id="fiX">Close</button><button id="fiGo" class="main">Fill</button></div></dialog>
 <dialog id="hold" aria-label="What could hold this pressure"><h2 id="hoT"></h2><div id="hoL"></div><p id="hoP"></p><small>The white line is the pressure right now. Bars show about how much each container can take, and each step to the right multiplies the pressure. This compares pressure alone: great heat weakens most of these too. Never try it at home.</small><div class="tr"><span></span><button id="hoX" class="main">Close</button></div></dialog>
 <dialog id="why" aria-label="Why molecules move"><canvas id="whV"></canvas><h2 id="whT"></h2><p id="whP"></p><div class="tr"><span id="whC"></span><button id="whX">Close</button><button id="whB">Back</button><button id="whN" class="main">Next</button></div></dialog>
 <dialog id="trade" aria-label="How sodium and chlorine trade an electron"><canvas id="trV"></canvas><h2 id="trT"></h2><p id="trP"></p><div class="count"><div id="trNa"></div><div id="trCl"></div></div><div class="tr"><span id="trC"></span><button id="trX">Close</button><button id="trB">Back</button><button id="trN" class="main">Next</button></div></dialog>
@@ -130,6 +135,7 @@ article.no{background:none;border-style:dashed;border-color:rgba(140,200,200,.32
 <script src="build.js"></script>
 <script src="molecules.js"></script>
 <script src="fluid.js"></script>
+<script src="mix.js"></script>
 <script src="places.js"></script>
 <script src="app.js"></script>
 <script src="why.js"></script>

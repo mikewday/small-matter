@@ -66,12 +66,14 @@
   P.step = function (dt) {
     var A = this.at, n = A.length, i, j, k; this.t += dt; this.hot = Math.max(0, this.hot - dt); if (!this.hot) for (i = 0; i < n; i++) A[i].goal = 0; else if (!A.some(function (a) { return a.goal && a.need; })) this.hot = Math.min(this.hot, 0.6); this.settle();
     for (i = 0; i < n; i++) { A[i].fx = this.quiet ? 0 : (Math.random() - 0.5) * 9; A[i].fy = this.quiet ? 0 : (Math.random() - 0.5) * 9; }
+    // atoms in the build area hold still and join only when someone brings them together
+    for (i = 0; i < n; i++) if (A[i].drag) A[i].held = this.t + 1.2;
     var push = function (a, b, dx, dy, f) { a.fx -= f * dx; a.fy -= f * dy; b.fx += f * dx; b.fy += f * dy; };
     for (i = 0; i < n; i++) for (j = i + 1; j < n; j++) { var a = A[i], b = A[j], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 0.01, B = null, mid = null;
       for (k = 0; k < a.b.length; k++) { if (a.b[k].o === b) B = a.b[k]; for (var q = 0; q < b.b.length; q++) if (a.b[k].o === b.b[q].o) mid = a.b[k].o; }
       if (B) { push(a, b, dx / d, dy / d, -120 * (d - B.L)); continue; }
       if (mid) { var l1 = this.len(a, mid), l2 = this.len(b, mid), want = Math.sqrt(l1 * l1 + l2 * l2 - 2 * l1 * l2 * Math.cos(this.angle(mid) / 57.2958)); if (d < want || mid.b.length < 3) push(a, b, dx / d, dy / d, -60 * (d - want)); continue; }
-      var L = this.len(a, b), can = this.can(a, b) && !(a.wait > this.t) && !(b.wait > this.t);
+      var L = this.len(a, b), can = this.can(a, b) && !(a.wait > this.t) && !(b.wait > this.t) && (this.hot > 0 || a.held > this.t || b.held > this.t);
       if (can) { if (d < L * 1.3) { this.bond(a, b); continue; } var hg = this.hot > 0 && a.goal, reach = hg ? 40 : (a.el === b.el ? 1.5 : 1.9); if (d < reach) push(a, b, dx / d, dy / d, -(hg ? 26 : 11)); }
       else { var R = (EL[a.el].r + EL[b.el].r) * 1.25 + 0.25; if (d < R * 0.97 && (this.open(a, b) || this.open(b, a))) continue; if (d < R) push(a, b, dx / d, dy / d, (this.hot > 0 ? 9 : 45) * (R - d)); } }
     var c = Math.exp(-(this.hot > 0 ? 1.2 : 2.4) * dt);
