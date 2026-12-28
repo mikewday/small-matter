@@ -7,7 +7,7 @@
 (function (root) {
   'use strict';
   var WATER = 0, NA = 1, CL = 2, OIL = 3, MAX = 320, OH = 0.96, HALF = 52.25 * Math.PI / 180, D = 2.8;
-  var MASS = [18, 23, 35, 45], INERT = [5, 5, 5, 190], ROOM = 12, FLY = 14, SLOPE = 0.36, KC = 190, QH = 0.42, QO = -0.84, QI = 0.75, RC = 8, SOFT = 0.35;
+  var MASS = [18, 23, 35, 45], INERT = [5, 5, 5, 190], ROOM = 12, FLY = 14, SLOPE = 0.36, LIDK = 0.94, KC = 190, QH = 0.42, QO = -0.84, QI = 0.75, RC = 8, SOFT = 0.35;
   // contact distances and stickiness for each pair of kinds
   var SIG = [[3.0, 2.45, 3.25], [2.45, 3.4, 2.65], [3.25, 2.65, 4.0]], EPS = [[0.7, 0.4, 0.4], [0.4, 0.3, 0.3], [0.4, 0.3, 0.3]];
 
@@ -53,7 +53,7 @@
 
   P.hit = function (x, y, i) { var H = this.hits, c = this.clock2 || 0; if (H.length && H[H.length - 1].i === i && c - H[H.length - 1].t < 2) return; for (var j = Math.max(0, H.length - 12); j < H.length; j++) if (H[j].i === i && c - H[j].t < 2) return; H.push({ x: x, y: y, i: i, t: c }); if (H.length > 90) H.shift(); };
   P.top = function () { var a = []; for (var i = 0; i < this.n; i++) if (this.nw[i] > 2 && this.home(i)) a.push(this.y[i]); a.sort(function (p, q) { return p - q; }); return a.length ? a[Math.floor(a.length * 0.01)] : this.h / 2; };
-  P.setLid = function (m) { this.lid = m; this.hits = []; this.lidY = m ? Math.max(0, this.top() - 5.2) : 0; };
+  P.setLid = function (m) { this.lid = m; this.hits = []; var c = this.count(); this.lidY = m ? Math.max(0, this.h - (c.water * 10.2 + (c.loose + c.held) * 10 + c.oil * 42) / this.w * LIDK - 2) : 0; };
   // oil against anything: carbons attract weakly and bump, but there is no charge for water to hold
   P.oily = function (i, j) { var a = this.k[i] === OIL ? 6 : 1, b = this.k[j] === OIL ? 6 : 1, both = a + b === 12, sg = both ? 3.7 : 3.45, ep = both ? 0.42 : 0.12, p, q, dx = this.x[j] - this.x[i], dy = this.y[j] - this.y[i], O = [0, 0];
     for (p = 0; p < a; p++) { var A = a > 1 ? this.chain(i, p) : O; for (q = 0; q < b; q++) { var B = b > 1 ? this.chain(j, q) : O, ex = dx + B[0] - A[0], ey = dy + B[1] - A[1], r2 = ex * ex + ey * ey; if (r2 > sg * sg * 5) continue; var u = sg * sg / Math.max(r2, sg * sg * 0.6); u = u * u * u; var f = -24 * ep * (2 * u * u - u) / Math.max(r2, 2), X = f * ex, Y = f * ey;
@@ -156,8 +156,8 @@
         for (i = 0; i < ice.length; i++) { var nb = this.sites[this.site[ice[i]]].nb; for (j = 0; j < nb.length; j++) { var s = nb[j]; if (seen[s] || this.sites[s].who >= 0) continue; seen[s] = 1; if (this.r() > rate) continue; this.fill(s); } } }
       this.heal(ice);
       // strays squeezed inside the nearly finished crystal work their way out to the nearest open edge
-      if (ice.length > 0.8 * this.count().water) for (i = 0; i < n; i++) { if (this.k[i] || this.site[i] >= 0 || this.nw[i] < 3 || this.r() > 0.12) continue; var bs = -1, bq = 1e9;
-        for (j = 0; j < this.sites.length; j++) { var Q = this.sites[j]; if (Q.who >= 0 || !Q.nb.some(function (z) { return self.sites[z].who >= 0; })) continue; var dq = Math.hypot(Q.x - this.x[i], Q.y - this.y[i]), clear = true; if (dq >= bq) continue; for (var e = 0; e < n; e++) if (this.block(e, Q.x, Q.y, 2.8)) { clear = false; break; } if (clear) { bq = dq; bs = j; } }
+      if (ice.length > (this.lid === 2 ? 0.8 : 0.6) * this.count().water) for (i = 0; i < n; i++) { if (this.k[i] || this.site[i] >= 0 || this.nw[i] < 3 || this.r() > 0.12) continue; var bs = -1, bq = 1e9;
+        for (j = 0; j < this.sites.length; j++) { var Q = this.sites[j]; if (Q.who >= 0 || (this.lid === 2 && Q.y < this.lidY + 1.6) || !Q.nb.some(function (z) { return self.sites[z].who >= 0; })) continue; var dq = Math.hypot(Q.x - this.x[i], Q.y - this.y[i]), clear = true; if (dq >= bq) continue; for (var e = 0; e < n; e++) if (this.block(e, Q.x, Q.y, 2.8)) { clear = false; break; } if (clear) { bq = dq; bs = j; } }
         if (bs >= 0) { this.sites[bs].who = i; this.site[i] = bs; } }
     } else if (T > Tf + 0.5 && ice.length) { var mr = Math.min(0.35, 0.012 + (T - Tf) * 0.004);
       for (i = 0; i < ice.length; i++) { var st = this.sites[this.site[ice[i]]], c3 = 0; for (j = 0; j < st.nb.length; j++) if (this.sites[st.nb[j]].who >= 0) c3++;
@@ -174,7 +174,7 @@
       for (j = 0; j < S[i].nb.length; j++) { var a = S[i].nb[j]; if (S[a].who >= 0) { c++; if (S[a].y < S[i].y - 0.5) up.push(a); } for (q = 0; q < S[a].nb.length; q++) { var b = S[a].nb[q]; if (b !== i && S[b].who >= 0 && S[b].y < S[i].y - 0.5) up.push(b); } }
       if (!up.length || this.r() > 0.22) continue; var ion = false; for (j = 0; j < this.n; j++) if (this.block(j, S[i].x, S[i].y, 2.6)) ion = true; if (ion) continue;
       var from = up[Math.floor(this.r() * up.length)], w = S[from].who; S[from].who = -1; S[i].who = w; this.site[w] = i; } };
-  P.fill = function (s) { var S = this.sites[s], b = -1, bd = 3.6, i, d; for (i = 0; i < this.n; i++) { if (this.k[i]) { if (this.block(i, S.x, S.y, 2.6)) return; continue; } if (this.site[i] >= 0 || this.nw[i] < 2) continue; d = Math.hypot(this.x[i] - S.x, this.y[i] - S.y); if (d < bd) { bd = d; b = i; } }
+  P.fill = function (s) { if (this.lid === 2 && this.sites[s].y < this.lidY + 1.6) return; var S = this.sites[s], b = -1, bd = 3.6, i, d; for (i = 0; i < this.n; i++) { if (this.k[i]) { if (this.block(i, S.x, S.y, 2.6)) return; continue; } if (this.site[i] >= 0 || this.nw[i] < 2) continue; d = Math.hypot(this.x[i] - S.x, this.y[i] - S.y); if (d < bd) { bd = d; b = i; } }
     if (b >= 0) { S.who = b; this.site[b] = s; } };
   P.salt = function (cols, rows) {
     if (this.n + cols * rows > MAX || this.count().na > 20) return false; var c = ++this.nCr, a = 2.8, x0 = this.w / 2 - (cols - 1) * a / 2 + (this.r() - 0.5) * this.w * 0.3, idx = [], i, j, self = this, y0 = 3;

@@ -2,7 +2,7 @@
 
 An interactive look at atoms and molecules. Heat, freeze and seal a drop of water, follow the steam into the room, dissolve salt, see why oil will not mix, zoom from the drop to a molecule to an atom, and build molecules from single atoms.
 
-Status: mockup 7 (December 2026).
+Status: mockup 8 (December 2026).
 
 ## Files
 
