@@ -4,10 +4,11 @@
 // electron feels its nucleus). A shared pair is the two atoms' waves added together, then squared, leaning toward the atom that pulls harder.
 (function (root) {
   'use strict';
-  var A0 = 0.529, EL = root.EL, Z0 = { H: 1, C: 6, N: 7, O: 8, Na: 11, Cl: 17 };
-  // Slater's rules: how much of the nucleus an outer electron feels, and which shell it is in
-  function slater(el) { var Z = Z0[el], n = Z < 3 ? 1 : Z < 11 ? 2 : 3, v = n === 1 ? Z : n === 2 ? Z - 2 : Z - 10, s = n === 1 ? 0.3 * (v - 1) : n === 2 ? 0.35 * (v - 1) + 0.85 * 2 : 0.35 * (v - 1) + 0.85 * 8 + 2; return { n: n, z: (Z - s) / n / A0 }; }
-  function core(el) { var Z = Z0[el], L = []; if (Z > 2) L.push({ n: 1, z: (Z - 0.3) / A0, c: 2 }); if (Z > 10) L.push({ n: 2, z: (Z - 4.15) / 2 / A0, c: 8 }); return L; }
+  var A0 = 0.529, EL = root.EL, N4 = 3.7;
+  // Slater's rules: how much of the nucleus an outer electron feels, and which shell it is in. Electrons in its own shell block 0.35 each,
+  // those one shell in block 0.85, and deeper ones block fully. (The fourth shell counts as 3.7, which is part of the rules.)
+  function slater(el) { var E = EL[el], I = E.inn, n = I.length + 1, s = (n === 1 ? 0.3 : 0.35) * (E.val - 1); I.forEach(function (S, q) { s += S[1] * (q === I.length - 1 ? 0.85 : 1); }); return { n: n, z: (E.p - s) / (n > 3 ? N4 : n) / A0 }; }
+  function core(el) { var E = EL[el], Z = E.p, I = E.inn; return I.map(function (S, q) { var s = (q ? 0.35 : 0.3) * (Math.min(S[1], 8) - 1); for (var k = 0; k < q; k++) s += I[k][1] * (k === q - 1 ? 0.85 : 1); return { n: q + 1, z: (Z - s) / (q + 1) / A0, c: S[1] }; }); }
   // the same picture every time: a small seeded random source
   function rnd(s) { return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
   // distance from the nucleus follows r^(2n) e^(-2zr): a gamma distribution
