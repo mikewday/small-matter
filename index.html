@@ -26,7 +26,7 @@ header h1{font-size:16px;line-height:1.15;margin:0;font-weight:650}header h1 sma
 .tabs{display:flex;gap:6px;margin-left:auto}
 </style>
 <header>
-  <h1>Small Matter<small>Mockup 23</small></h1>
+  <h1>Small Matter<small>Mockup 24</small></h1>
   <div class="tabs"><button id="colB">Collection</button><button id="tour">Tour</button><button id="keepB">Save</button></div>
 </header>
 <style>
@@ -46,6 +46,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 #card{max-height:calc(100% - 76px);overflow-y:auto}#card details p{padding-bottom:4px}
 #toast{position:absolute;left:50%;top:114px;transform:translateX(-50%);background:var(--panel);border:1px solid var(--gold);border-radius:20px;padding:7px 16px;font-size:14px;opacity:0;transition:opacity .4s;pointer-events:none;width:max-content;max-width:90%;text-align:center}
 #toast.show{opacity:1}
+#wb{position:absolute;left:0;top:0;display:flex;gap:7px;z-index:3}#wb[hidden]{display:none}#wb button{width:86px;padding:0;background:#0d2227}#wb button:disabled{opacity:.4}#wHold{border-color:var(--gold)!important;color:var(--gold)}
 #tourBox{position:absolute;right:12px;bottom:12px;width:min(350px,calc(100% - 24px));background:#0d2227;border:1px solid var(--acc);border-radius:13px;padding:13px 16px;z-index:3}
 #tourBox h3{margin:0 0 4px;font-size:16px}#tourBox p{margin:0 0 11px}#tourBox div{display:flex;gap:8px;align-items:center}#tourBox div span{color:var(--dim);font-size:13px;margin-right:auto}
 @media(min-width:1001px){#key{left:24px;top:118px;transform:none}#ruler{left:24px;right:auto;top:72px;text-align:left}#ruler b{margin-left:0}}
@@ -61,6 +62,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
   <button id="ctl" aria-controls="fDrop"></button>
   <div id="card"><h2 id="cH"><b id="cT" style="font-weight:650">Liquid water</b><span id="cS"></span><button id="cF"></button></h2><p id="cP"></p><div class="nums" id="cN"></div><div class="why"><details id="cD"><summary>What’s really going on</summary><p id="cR"></p></details><button id="cW">Why do they move?</button></div><div class="acts" id="cA"></div></div>
   <div id="toast" role="status"></div>
+  <div id="wb" hidden role="group" aria-label="Magnifying glass"><button id="wBack">‹ Back</button><button id="wHold">Pause</button><button id="wNext">Close</button></div>
   <div id="tourBox" hidden><h3 id="toT"></h3><p id="toP"></p><div><span id="toN"></span><button id="toX">Close</button><button id="toG" class="main">Next</button></div></div>
 </main>
 <style>
