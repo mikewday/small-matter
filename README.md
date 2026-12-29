@@ -2,7 +2,7 @@
 
 An interactive look at atoms and molecules. Heat, freeze and seal a drop of water, follow the steam into the open space, push it back together, fill the space with any molecule you have built, dissolve salt, see why oil will not mix, zoom from the drop to a molecule to an atom, and build molecules from single atoms.
 
-Status: mockup 47 (December 2026). The main area is a playground for free play. The Classroom holds ten short guided experiments.
+Status: mockup 48 (December 2026). The main area is a playground for free play. The Classroom holds ten short guided experiments.
 
 ## Files
 
@@ -33,3 +33,7 @@ Open `index.html` in a browser to run it. There is nothing to install.
 - The space and pressure figures shown are measured values for real water.
 
 Copyright (c) 2026 Michael Day. All rights reserved. Built with Claude (Anthropic). See `LICENSE`.
+
+## Where the numbers come from
+
+Heats of formation, entropies, melting and boiling points and critical points were compared in December 2026 with NASA's thermodynamic database (through Cantera), the CRC Handbook and Argonne's ATcT tables. How much of a gas comes apart at each temperature was compared with calculated equilibrium at normal pressure. Ignition temperatures vary by a few tens of degrees between sources.
