@@ -136,7 +136,7 @@
     var R = nucleus(c, x, y, z, el, al);
     E.inn.forEach(function (S, q) { ring(c, x, y, S[0] * z, al * 0.7 * va); var ns = S[1] - (q === E.inn.length - 1 ? dug : 0); for (i = 0; i < ns; i++) { var g = i / ns * TAU + t * (1.5 - q * 0.45) + s; dot(c, x + S[0] * z * Math.cos(g), y + S[0] * z * Math.sin(g), er, OWN, al * 0.85 * vd); } });
     if (lost && !sea) { c.setLineDash([3, 7]); ring(c, x, y, E.r * z, al * 0.75 * Math.max(0.5, va), EL[el].col); c.setLineDash([]); }   // the shell it emptied
-    if (!lost) { ring(c, x, y, E.r * z, al * va); var own = left - used, extra = -Math.min(0, ion), seats = E.metal ? left : Math.max(E.seats - 2 * used, 2 * Math.ceil(own / 2)), tot = Math.max(seats, 1);
+    if (!lost) { ring(c, x, y, E.r * z, al * va); var own = left - used, extra = -Math.min(0, ion), seats = E.metal ? Math.max(0, own) : Math.max(E.seats - 2 * used, 2 * Math.ceil(own / 2)), tot = Math.max(seats, 1);
       for (i = 0; i < seats; i++) { // lone electrons travel in pairs; empty seats are hollow
         var pr = Math.floor(i / 2), np = Math.ceil(tot / 2), g2 = (tot === 1 ? 0 : pr / np * TAU + (i % 2 ? 0.17 : -0.17) * Math.min(1, 0.62 / E.r)) + t * 0.62 + s, ex = x + E.r * z * Math.cos(g2), ey = y + E.r * z * Math.sin(g2);
         // one electron per pair first, then the second ones
