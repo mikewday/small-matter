@@ -6,7 +6,7 @@
 // loose, and the temperature scale (lined up by hand so ice, water and steam appear at 0 and 100 C).
 (function (root) {
   'use strict';
-  var WATER = 0, NA = 1, CL = 2, OIL = 3, MAX = 320, OH = 0.96, HALF = 52.25 * Math.PI / 180, D = 2.8;
+  var WATER = 0, NA = 1, CL = 2, OIL = 3, MAX = 540, OH = 0.96, HALF = 52.25 * Math.PI / 180, D = 2.8;
   var MASS = [18, 23, 35, 45], INERT = [5, 5, 5, 190], ROOM = 12, FLY = 14, SLOPE = 0.36, LIDK = 0.94, KC = 190, QH = 0.42, QO = -0.84, QI = 0.75, RC = 8, SOFT = 0.35;
   // contact distances and stickiness for each pair of kinds
   var SIG = [[3.0, 2.45, 3.25], [2.45, 3.4, 2.65], [3.25, 2.65, 4.0]], EPS = [[0.7, 0.4, 0.4], [0.4, 0.3, 0.3], [0.4, 0.3, 0.3]];

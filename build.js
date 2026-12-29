@@ -23,7 +23,7 @@
     Ca: { name: 'Calcium',    p: 20, n: 20, r: 1.14, need: 2, val: 2, seats: 2, inn: [[0.28, 2], [0.52, 8], [0.78, 8]], col: '#f3ead2', en: 1.0, metal: 1 },
     Fe: { name: 'Iron',       p: 26, n: 30, r: 1.05, need: 2, val: 2, seats: 2, inn: [[0.26, 2], [0.48, 8], [0.74, 14]], col: '#e0805a', en: 1.8, metal: 1, more: 1 },
     Cu: { name: 'Copper',     p: 29, n: 34, r: 1.05, need: 2, val: 1, seats: 1, inn: [[0.26, 2], [0.48, 8], [0.74, 18]], col: '#f0955a', en: 1.9, metal: 1 } };
-  var metal = function (a) { return !!EL[a.el].metal; }, core = function (el) { var I = EL[el].inn; return I[I.length - 1][0]; };
+  var metal = function (a) { return !!EL[a.el].metal; }, core = function (el) { var I = EL[el].inn; return I.length ? I[I.length - 1][0] : EL[el].r * 0.4; };
   // metals that melt together into an alloy
   var ALLOY = { AlCu: 1, AlMg: 1, AlFe: 1, KNa: 1, CuMg: 1, AlCa: 1, CaMg: 1 };
   // the most pairs two atoms will share. Atoms in the third row are too big to get close enough for a good double bond, apart from a few cases.
