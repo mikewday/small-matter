@@ -2,7 +2,7 @@
 
 An interactive look at atoms and molecules. Heat, freeze and seal a drop of water, follow the steam into the open space, push it back together, fill the space with any molecule you have built, dissolve salt, see why oil will not mix, zoom from the drop to a molecule to an atom, and build molecules from single atoms.
 
-Status: mockup 43 (December 2026). The main area is a playground for free play. The Classroom holds ten short guided experiments.
+Status: mockup 44 (December 2026). The main area is a playground for free play. The Classroom holds ten short guided experiments.
 
 ## Files
 
