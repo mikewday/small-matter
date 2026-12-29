@@ -33,7 +33,7 @@
   setInterval(() => { if (st !== 'do' || document.hidden) return; const s = (performance.now() - t0) / 1000; if (!ready && Q[at].ok(s)) ready = s; if (!ready) return; const w = M.watch; if (Q[at].slow && s - ready < 40 && (w && (w.hold || !M.seen() || w.ph !== 'seek' && !w.loop) || !w && s - ready < 2.5)) return; finish(); }, 250);
   function label() { $('qK').textContent = done.size + ' of ' + Q.length + ' done'; }
   function list() { $('qL').replaceChildren(...Q.map((q, i) => { const b = btn('', () => { $('qD').close(); ask(i); }), m = document.createElement('i'); m.textContent = done.has(q.k) ? '✓' : i + 1; if (done.has(q.k)) b.className = 'ok'; b.append(m, q.q); return b; })); $('qD').showModal(); $('qD').scrollTop = 0; }
-  $('tryB').onclick = list; $('qX').onclick = stop; $('qC').onclick = () => $('qD').close();
+  $('tryB').onclick = list; $('qM').onclick = e => { const k = e.target.dataset.k; if (!k) return; $('qD').close(); if (k === 'see') $('seeB').click(); else window.showWhy(0, k); }; $('qX').onclick = stop; $('qC').onclick = () => $('qD').close();
   window.TRY = { ask, stop, tell: k => { ev[k] = 1; }, get state() { return [at, st, ready]; }, list: () => [...done], add: L => { L.forEach(k => { if (Q.some(q => q.k === k)) done.add(k); }); label(); }, Q };
   label();
   // the tools: behind More on a small screen, in view on a large one
