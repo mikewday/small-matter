@@ -15,6 +15,7 @@ Status: mockup 42 (December 2026). The main area is a playground for free play. 
 - `keep.js`: saving your work to a file on your own device and opening it again
 - `build.js`: the build bench. Bonds, burning, and how atoms and electrons are drawn
 - `see.js`: the "What's this?" cards, from rings to clouds to bonds
+- `heat.js`: the "Where does the heat come from?" cards
 - `cloud.js`: electron clouds, sampled from Slater orbitals; shared pairs are two orbitals added and squared
 - `molecules.js`: the 66 substances in the collection
 - `why.js`: the "Why do they move?" walkthrough
