@@ -2,7 +2,7 @@
 
 An interactive look at atoms and molecules. Heat, freeze and seal a drop of water, follow the steam into the open space, push it back together, fill the space with any molecule you have built, dissolve salt, see why oil will not mix, zoom from the drop to a molecule to an atom, and build molecules from single atoms.
 
-Status: mockup 45 (December 2026). The main area is a playground for free play. The Classroom holds ten short guided experiments.
+Status: mockup 46 (December 2026). The main area is a playground for free play. The Classroom holds ten short guided experiments.
 
 ## Files
 
@@ -15,6 +15,7 @@ Status: mockup 45 (December 2026). The main area is a playground for free play. 
 - `keep.js`: saving your work to a file on your own device and opening it again
 - `build.js`: the build bench. Bonds, burning, and how atoms and electrons are drawn
 - `see.js`: the "What's this?" cards, from rings to clouds to bonds
+- `log.js`: the reaction collection: what you made, how it started, and every step
 - `heat.js`: the "Where does the heat come from?" cards
 - `cloud.js`: electron clouds, sampled from Slater orbitals; shared pairs are two orbitals added and squared
 - `molecules.js`: the 66 substances in the collection
