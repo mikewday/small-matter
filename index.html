@@ -26,7 +26,7 @@ header h1{font-size:16px;line-height:1.15;margin:0;font-weight:650}header h1 sma
 .tabs{display:flex;gap:6px;margin-left:auto}
 </style>
 <header>
-  <h1>Small Matter<small>Mockup 39</small></h1>
+  <h1>Small Matter<small>Mockup 40</small></h1>
   <div class="tabs"><button id="colB">Collection</button><button id="tryB">Classroom</button><button id="keepB">Save</button></div>
 </header>
 <style>
@@ -34,7 +34,7 @@ header h1{font-size:16px;line-height:1.15;margin:0;font-weight:650}header h1 sma
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
 #levels{position:absolute;left:12px;top:10px;display:flex;align-items:center;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:3px}
 #levels button{border:0;border-radius:18px;min-height:38px;padding:0 13px}#levels i{color:var(--dim);font-style:normal}
-#ev{position:absolute;left:12px;top:62px;display:flex;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:3px;z-index:1}#seeB{position:absolute;left:216px;top:62px;min-height:46px;border-radius:23px;background:var(--panel);padding:0 14px;font-size:14px;z-index:1}#ev button{border:0;border-radius:16px;min-height:38px;padding:0 13px}#ruler{position:absolute;right:14px;top:14px;text-align:right;font-size:13px;color:var(--dim)}#ruler b{display:block;height:6px;border:1px solid var(--dim);border-top:0;margin:0 0 3px auto}
+#ev{position:absolute;left:12px;top:62px;display:flex;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:3px;z-index:1}#seeB{position:absolute;left:216px;top:62px;min-height:46px;border-radius:23px;background:var(--panel);padding:0 14px;font-size:14px;z-index:1}#ev button{border:0;border-radius:16px;min-height:38px;padding:0 13px}#inn{position:absolute;right:12px;top:60px;padding:5px 12px;border-radius:14px;background:var(--panel);border:1px solid var(--line);font-size:14px;line-height:1.25;text-align:right;opacity:0;transition:opacity .4s;pointer-events:none;z-index:1}#inn.on{opacity:1}#inn span{display:block;color:#c6dad7}#inn b{font-size:17px;font-variant-numeric:tabular-nums}#ruler{position:absolute;right:14px;top:14px;text-align:right;font-size:13px;color:var(--dim)}#ruler b{display:block;height:6px;border:1px solid var(--dim);border-top:0;margin:0 0 3px auto}
 #key{position:absolute;left:50%;top:74px;transform:translateX(-50%);display:flex;align-items:center;gap:7px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:4px 13px;font-size:13.5px;white-space:nowrap;pointer-events:none}#key i{width:12px;height:12px;border-radius:50%}#key i+i,#key i:nth-of-type(2){margin-left:8px}
 #card{position:absolute;left:12px;bottom:12px;width:min(330px,calc(100% - 24px));background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:11px 14px;font-size:14px}
 #card h2{margin:0 0 3px;font-size:16px;font-weight:650;display:flex;justify-content:space-between;gap:8px}#card h2 span{color:var(--acc);font-weight:500}
@@ -51,7 +51,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 #tourBox h3{margin:0 0 4px;font-size:16px}#tourBox p{margin:0 0 11px}#tourBox div{display:flex;gap:8px;align-items:center}#tourBox div span{color:var(--dim);font-size:13px;margin-right:auto}
 @media(min-width:1001px){#ev{left:362px;top:12px}#seeB{left:566px;top:12px}#key{left:24px;top:118px;transform:none}#ruler{left:24px;right:auto;top:72px;text-align:left}#ruler b{margin-left:0}}
 @media(min-width:1001px) and (min-height:560px){#card{width:332px;font-size:15px}#card h2{font-size:18px}#card details{font-size:14.5px}#tourBox{width:380px}}
-@media(max-height:479px){#wrap header{padding:3px 12px}header h1 small{display:none}button{min-height:38px}#card{width:290px;bottom:6px;padding:7px 12px;max-height:calc(100% - 64px)}#levels{top:6px}#levels button{min-height:32px}#ruler{left:auto}#wrap #fDrop{flex-wrap:nowrap}#wrap footer{padding-block:5px}#wrap .heat{flex:1 1 240px}#wrap .row{flex:0 1 auto}.trk span:last-child{display:none}#key{left:auto;right:10px;top:44px;transform:none}#tourBox{width:300px;left:auto;right:8px;bottom:8px}}
+@media(min-width:1001px){#inn{left:24px;right:auto;top:156px;text-align:left}}@media(max-height:479px){#inn{position:fixed;left:170px;right:auto;top:7px;padding:4px 12px}#inn span{display:inline;margin-right:8px}#wrap header{padding:3px 12px}header h1 small{display:none}button{min-height:38px}#card{width:290px;bottom:6px;padding:7px 12px;max-height:calc(100% - 64px)}#levels{top:6px}#levels button{min-height:32px}#ruler{left:auto}#wrap #fDrop{flex-wrap:nowrap}#wrap footer{padding-block:5px}#wrap .heat{flex:1 1 240px}#wrap .row{flex:0 1 auto}.trk span:last-child{display:none}#key{left:auto;right:10px;top:44px;transform:none}#tourBox{width:300px;left:auto;right:8px;bottom:8px}}
 @media(max-width:760px){#tourBox{bottom:12px;left:12px;width:auto}body.touring #card,body.watching #card{display:none}#card{padding:9px 13px}#levels button{padding:0 9px}#ruler{top:12px;right:12px}}
 </style>
 <main id="stage">
@@ -59,6 +59,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
   <div id="levels"><button data-l="0">Chamber</button><i>›</i><button data-l="1" class="on">Group</button><i>›</i><button data-l="2">Molecule</button><i>›</i><button data-l="3">Atom</button></div>
   <div id="ev" hidden role="group" aria-label="How to show electrons"><button>Rings</button><button>Both</button><button>Cloud</button></div>
   <button id="seeB" hidden>What’s this?</button>
+  <div id="inn" aria-label="Average temperature inside"><span>Inside now</span><b></b></div>
   <div id="ruler"><b id="rb"></b><span id="rt"></span></div>
   <div id="key" hidden><i style="background:#4f9dff"></i>negative (−) side<i style="background:#ff8a4a"></i>positive (+) side</div>
   <button id="ctl" aria-controls="fDrop"></button>
