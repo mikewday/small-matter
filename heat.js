@@ -1,4 +1,4 @@
-// Small Matter - "Where does the heat come from?": seven short moving pictures that follow one reaction, hydrogen + chlorine, all the way through.
+// Small Matter - "Where does the heat come from?": eight short moving pictures that follow one reaction, hydrogen + chlorine, all the way through.
 // Copyright (c) 2026 Michael Day. All rights reserved. Built with Claude (Anthropic).
 {
 'use strict';
@@ -9,10 +9,11 @@ const T = [
   ['Making a bond gives motion', 'Let two magnets get close and they jump together. Atoms with open seats do the same. They speed up as they snap together, and faster means hotter.'],
   ['Add it up', 'Hydrogen (H₂) and chlorine (Cl₂) trade partners and become hydrogen chloride (HCl). Breaking the old bonds costs 11 blocks of motion. Making the new ones gives back 14. The 3 extra are the heat. A reaction that gives off heat is called exothermic.'],
   ['Now run it backward', 'To turn hydrogen chloride back into hydrogen and chlorine, you pay 14 and get back only 11. The missing 3 come from the motion of everything nearby, so it gets colder. That’s called endothermic. Mix baking soda and vinegar and feel the cup: it turns cold for this reason.'],
-  ['Passing it on', 'A fast molecule hits hard. If it breaks its neighbors’ bonds, they react too, and that makes more fast ones. One becomes two, two become four. That’s how a fire spreads. If the motion gets shared among too many, no hit is hard enough and it fizzles out.'],
+  ['Passing it on', 'A fast molecule hits hard. If it breaks its neighbors’ bonds, they react too, and that makes more fast ones. One becomes two, two become four. That’s how a fire spreads.'],
+  ['When it fizzles out', 'This time, other molecules are in the way that don’t react, like nitrogen (N₂) from the air. Each bump gives away some motion. When the next hydrogen and chlorine finally get hit, it’s too gentle to break their bonds. Water puts out a fire the same way: it soaks up the motion.'],
   ['Why it needs a spark', 'In the dark at room temperature, hydrogen and chlorine can share a room and do nothing. Their hits are too gentle to break the first bond. A spark breaks a few. Those reactions make heat, the heat sets off more, and soon it’s all reacting.']];
 const say = (g, s, w, h, c) => txt(g, s, w / 2, h - 14, 15.5, c || '#cfe6e2', 1), bounce = (v, m) => { v = ((v % (2 * m)) + 2 * m) % (2 * m); return v < m ? v : 2 * m - v; };
-const BALL = { H: 0.62, Cl: 1 };
+const BALL = { H: 0.62, Cl: 1, N: 0.78 };
 // one atom with a halo that shows how fast it is going
 function atom(g, el, x, y, r, u, name) { const q = r * BALL[el]; glow(g, x, y, q * 2.1, heatCol(u), 0.55); put(g, EL[el].col, x, y, q, 1); if (name) txt(g, el, x, y + 0.5, Math.max(9, q * 0.95), '#06181e', 1); }
 function trail(g, x, y, dx, dy, len, u, r) { const l = Math.hypot(dx, dy) || 1, n = Math.ceil(len / (r * 0.45)); for (let i = n; i > 0; i--) glow(g, x - dx / l * i * r * 0.45, y - dy / l * i * r * 0.45, r * (0.5 + 0.7 * (1 - i / n)), heatCol(u), 0.4 * (1 - i / n)); }
@@ -43,6 +44,24 @@ function chain(g, w, h, t) { const u = t % END, r = Math.min(15, h * 0.047), H =
     [-1, 1].forEach((e, n) => { const y0 = y + e * r * 1.2; if (k < 2) { const B = at(k + 1, i * 2 + n), l = Math.hypot(B[0] - x, B[1] - y0); fly(x, y0, B[0] - (B[0] - x) / l * r * 2.7, B[1] - (B[1] - y0) / l * r * 2.7, go, HIT[k + 1], n); } else fly(x, y0, x + w * 0.6, y0 + e * h * 0.12, go, go + 3, n); }); }
   g.restore();
   say(g, u < HIT[0] ? 'one fast one arrives' : u < HIT[0] + SWAP ? 'a hard hit: they react!' : u < HIT[1] + SWAP ? 'now there are 2 fast ones' : u < HIT[2] + SWAP ? 'now 4' : 'now 8, and it keeps growing', w, h, u < HIT[0] ? '' : WARM); }
+// a hydrogen and a chlorine molecule side by side, trading partners as q goes from 0 to 1
+function trade(g, x, y, r, q, v, j) { const link = (x0, y0, x1, y1, k) => { if (k <= 0) return; g.globalAlpha = Math.min(1, k); g.strokeStyle = GOLD; g.lineWidth = Math.max(3, r * 0.3); g.lineCap = 'round'; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); g.globalAlpha = 1; }, P = [-1, 1].map(e => [x - r * (0.85 - 0.17 * q) + j, y + e * r * (0.52 + 0.68 * q), x + r * (0.95 - 0.27 * q) - j, y + e * r * (0.84 + 0.36 * q)]); link(P[0][0], P[0][1], P[1][0], P[1][1], 1 - q * 2.5); link(P[0][2], P[0][3], P[1][2], P[1][3], 1 - q * 2.5); P.forEach(p => link(p[0], p[1], p[2], p[3], q * 2.5 - 1.5)); P.forEach(p => { atom(g, 'H', p[0], p[1], r, v, r > 12); atom(g, 'Cl', p[2], p[3], r, v, r > 12); }); }
+function fizzle(g, w, h, t) { const u = t % 12.5, r = Math.min(15, h * 0.047), H = h - 40, A = [0.2 * w, H / 2], lane = [H * 0.25, H * 0.75], T = 1.7, go = T + SWAP, B1 = 3.4, B2 = 5.3, B3 = 8.2, x1 = 0.41 * w, x2 = 0.6 * w, x3 = 0.86 * w, gap = r * 2.1, col = [1, 0.5, 0.14], mix = (a, b, q) => a + (b - a) * q;
+  // nitrogen that nobody hits, just drifting
+  [[0.33, 0.06], [0.33, 0.94], [0.43, 0.5], [0.76, 0.04], [0.76, 0.96]].forEach((p, i) => pair(g, 'N', 'N', p[0] * w + 3 * Math.sin(u * 0.9 + i * 2), Math.max(r * 1.4, Math.min(H - r * 1.4, p[1] * H)) + 3 * Math.cos(u * 0.8 + i), r, 0, 0.1, u, 0.2, i * 1.3 + u * 0.25));
+  // the first hit, just like the last card
+  if (u < T) { const x = mix(-2 * r, A[0] - r * 2.9, u / T); trail(g, x, A[1], 1, 0, r * 8, 1, r); pair(g, 'H', 'Cl', x, A[1], r, 0, 1, u, 1, u * 3); } else { const d = r * 1.6 * (1 - Math.exp(-(u - T) * 1.4)) + (u - T) * 1.2; pair(g, 'H', 'Cl', A[0] - r * 2.9 - d, A[1], r, 0, 0.12, u, 0.2, T * 3); }
+  if (u < go) { const q = sm(T, go, u); trade(g, A[0], A[1], r, q, 0.1 + 0.9 * q, u > T ? Math.sin(u * 40) * r * 0.1 : 0); }
+  if (u > T && u < T + 1.1) glow(g, A[0], A[1], r * 5, '#fff0c0', 0.55 * Math.sin((u - T) / 1.1 * 3.14));
+  [-1, 1].forEach((e, n) => { const y0 = A[1] + e * r * 1.2, Y = lane[n];
+    // the two nitrogens in this lane: still until bumped, then they carry off their share
+    [[x1, B1, col[1], 0.95, -1.05], [x2, B2, 0.3, 0.7, 1.15]].forEach((N, k) => { const f = Math.max(0, u - N[1]), v = f ? N[2] : 0.1, a = e * -N[4], l = r * 3.1 * (1 - Math.exp(-f * N[3])), slow = v * Math.exp(-f * 0.25), nx = N[0] + Math.cos(a) * l, ny = Math.max(r * 1.5, Math.min(H - r * 1.5, Y + Math.sin(a) * l)); if (f && l < r * 2.7) trail(g, nx, ny, Math.cos(a), Math.sin(a), Math.min(l, r * 3), v, r); pair(g, 'N', 'N', nx, ny, r, 0, slow, u, 0.2 + v, 1.2 + k + e + f * v * 1.6); if (f > 0 && f < 0.5) glow(g, N[0] - gap / 2, Y, r * 2.6, '#fff0c0', 0.45 * (1 - f / 0.5)); });
+    // the pair at the end never gets a hard enough hit
+    const kick = u > B3 ? Math.exp(-(u - B3) * 1.5) : 0; trade(g, x3 + r * 0.35 * (1 - kick) * (u > B3 ? 1 : 0), Y, r, 0, 0.1 + 0.08 * kick, Math.sin(u * 12) * r * 0.08 * kick);
+    if (u < go) return; let x, y, v, dx = 1, dy = 0, len = 0;
+    if (u < B1) { const q = (u - go) / (B1 - go), X = x1 - gap; x = mix(A[0], X, q); y = mix(y0, Y, q); dx = X - A[0]; dy = Y - y0; v = col[0]; len = Math.min(Math.hypot(dx, dy) * q + 2, r * 8); } else if (u < B2) { x = mix(x1 - gap, x2 - gap, (u - B1) / (B2 - B1)); y = Y; v = col[1]; len = Math.min(x - x1 + gap + 2, r * 4); } else if (u < B3) { x = mix(x2 - gap, x3 - r * 2.7, (u - B2) / (B3 - B2)); y = Y; v = col[2]; len = r * 1.5; } else { x = x3 - r * 2.7 - (u - B3) * r * 0.45; y = Y; v = col[2] * 0.8; dx = -1; len = r; }
+    trail(g, x, y, dx, dy, len, v, r); pair(g, 'H', 'Cl', x, y, r, 0, v, u, v, (n ? -1 : 1) * (u < B1 ? (u - go) * 3 : u < B2 ? 3 + (u - B1) * 1.4 : 5.7 + (u - B2) * 0.4)); });
+  say(g, u < T ? 'one fast one arrives' : u < go ? 'a hard hit: they react!' : u < B1 ? '2 fast ones, like before' : u < B2 ? 'nitrogen takes some of the motion' : u < B3 ? 'and more: now they’re slow' : 'too gentle now: it fizzled out', w, h, u < T ? '' : u < B1 ? WARM : u < B2 ? '' : COOL); }
 const D = [
   // two boxes of the same molecules, one slow and one fast
   (g, w, h, dt, t) => { const bw = (w - 14) / 2, bh = h - 44, r = Math.min(13, bh * 0.07); [[0, 0.06, 26, 'cold: slow', COOL], [bw + 14, 0.95, 150, 'hot: fast', WARM]].forEach((B, k) => { g.save(); g.beginPath(); g.roundRect(B[0] + 1, 1, bw - 2, bh - 2, 12); g.fillStyle = k ? 'rgba(255,140,50,.07)' : 'rgba(90,150,255,.08)'; g.fill(); g.clip(); for (let i = 0; i < 6; i++) { const a = i * 2.3 + 0.7, vx = Math.cos(a) * B[2], vy = Math.sin(a) * B[2], mx = bw - 4 * r, my = bh - 4 * r, px = i * 71 + vx * t, py = i * 47 + vy * t, x = B[0] + 2 * r + bounce(px, mx), y = 2 * r + bounce(py, my), sx = Math.floor(px / mx) & 1 ? -1 : 1, sy = Math.floor(py / my) & 1 ? -1 : 1; trail(g, x, y, vx * sx, vy * sy, k ? r * 4.5 : r * 1.2, B[1], r); pair(g, 'H', 'Cl', x, y, r, 0, B[1], t, 0.3 + k * 0.7, a + t * (k ? 2 : 0.3)); } g.restore(); g.strokeStyle = k ? WARM : COOL; g.lineWidth = 2; g.beginPath(); g.roundRect(B[0] + 1, 1, bw - 2, bh - 2, 12); g.stroke(); txt(g, B[3], B[0] + bw / 2, h - 16, 16, B[4], 1); }); },
@@ -53,6 +72,8 @@ const D = [
   (g, w, h, dt, t) => ledger(g, w, h, t, false), (g, w, h, dt, t) => ledger(g, w, h, t, true),
   // one fast one sets off the next pair, and each pair sends out two more
   (g, w, h, dt, t) => chain(g, w, h, t),
+  // the same start, but nitrogen soaks up the motion
+  (g, w, h, dt, t) => fizzle(g, w, h, t),
   // nothing, then a spark, then all of it
   (g, w, h, dt, t) => { const u = t % 11, S = 3.4, cx = w * 0.22, cy = h * 0.4, fade = 1 - sm(10.3, 11, u), front = (u - S) * w * 0.2, on = (x, y) => fade * sm(-20, 40, front - Math.hypot(x - cx, (y - cy) * 0.7)); crowd(g, w, h, t, on, (x, y) => on(x, y) > 0.55); const f = u - S; if (f > -0.05 && f < 0.7) { glow(g, cx, cy, 70, '#fff3c8', 1 - f / 0.7); g.strokeStyle = '#fff6d8'; g.lineWidth = 2.5; g.globalAlpha = Math.max(0, 1 - f / 0.7); g.beginPath(); for (let i = 0; i < 9; i++) { const a = i * 0.698; g.moveTo(cx + 9 * Math.cos(a), cy + 9 * Math.sin(a)); g.lineTo(cx + (22 + 14 * (i % 2)) * Math.cos(a), cy + (22 + 14 * (i % 2)) * Math.sin(a)); } g.stroke(); g.globalAlpha = 1; } say(g, u < S ? 'too gentle: nothing happens' : u < S + 1 ? 'spark!' : u < 7.5 ? 'each one sets off its neighbors' : 'all of it is hydrogen chloride now', w, h, u < S ? COOL : WARM); }];
 window.DECKS.heat = [T, D, 'Where does the heat come from?'];
