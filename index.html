@@ -26,12 +26,12 @@ header h1{font-size:16px;line-height:1.15;margin:0;font-weight:650}header h1 sma
 .tabs{display:flex;gap:6px;margin-left:auto}
 </style>
 <header>
-  <h1>Small Matter<small>Mockup 50</small></h1>
+  <h1>Small Matter<small>Mockup 51</small></h1>
   <div class="tabs"><button id="colB">Collection</button><button id="tryB">Classroom</button><button id="keepB">Save</button></div>
 </header>
 <style>
 #stage{position:relative;flex:1;min-height:0;overflow:hidden}
-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #levels{position:absolute;left:12px;top:10px;display:flex;align-items:center;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:3px}
 #levels button{border:0;border-radius:18px;min-height:38px;padding:0 13px}#levels i{color:var(--dim);font-style:normal}
 #ev{position:absolute;left:12px;top:62px;display:flex;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:3px;z-index:1}#seeB{position:absolute;left:216px;top:62px;min-height:46px;border-radius:23px;background:var(--panel);padding:0 14px;font-size:14px;z-index:1}#ev button{border:0;border-radius:16px;min-height:38px;padding:0 13px}#inn{position:absolute;right:12px;top:60px;padding:5px 12px;border-radius:14px;background:var(--panel);border:1px solid var(--line);font-size:14px;line-height:1.25;text-align:right;opacity:0;transition:opacity .4s;pointer-events:none;z-index:1}#inn.on{opacity:1}#inn span{display:block;color:#c6dad7}#inn b{font-size:17px;font-variant-numeric:tabular-nums}#ruler{position:absolute;right:14px;top:14px;text-align:right;font-size:13px;color:var(--dim)}#ruler b{display:block;height:6px;border:1px solid var(--dim);border-top:0;margin:0 0 3px auto}
