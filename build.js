@@ -98,10 +98,13 @@
     var A = this.at, n = A.length, i, j, k; this.t += dt; this.hot = Math.max(0, this.hot - dt); if (!this.hot) for (i = 0; i < n; i++) A[i].goal = 0; else if (!A.some(function (a) { return a.goal && a.need; })) this.hot = Math.min(this.hot, 0.6); this.settle();
     for (i = 0; i < n; i++) { A[i].fx = this.quiet ? 0 : (Math.random() - 0.5) * 9; A[i].fy = this.quiet ? 0 : (Math.random() - 0.5) * 9; }
     // atoms in the build area hold still and join only when someone brings them together
-    for (i = 0; i < n; i++) if (A[i].drag) A[i].held = this.t + 1.2;
+    for (i = 0; i < n; i++) if (A[i].drag) A[i].held = A[i].drag.fast ? 0 : this.t + 1.2;
+    var touch = null;
     var push = function (a, b, dx, dy, f) { a.fx -= f * dx; a.fy -= f * dy; b.fx += f * dx; b.fy += f * dy; };
     for (i = 0; i < n; i++) for (j = i + 1; j < n; j++) { var a = A[i], b = A[j], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 0.01, B = null, mid = null;
       for (k = 0; k < a.b.length; k++) { if (a.b[k].o === b) B = a.b[k]; for (var q = 0; q < b.b.length; q++) if (a.b[k].o === b.b[q].o) mid = a.b[k].o; }
+      // something thrown has reached something else
+      if (!B && this.meet && (a.fly || b.fly) && a.fly !== b.fly) { if (!touch && d < (EL[a.el].r + EL[b.el].r) * 1.2 + 0.2 && !(a.wait > this.t) && !(b.wait > this.t)) touch = [a, b]; if (d > 1) continue; }
       if (B && B.sea && d > B.L * 1.55) { this.cut(a, B); continue; }
       if (B) { push(a, b, dx / d, dy / d, -120 * (d - B.L)); continue; }
       // metal atoms pack in around each other. Atoms already touching the same neighbor count as one lump and pull together.
@@ -116,7 +119,9 @@
     var c = Math.exp(-(this.hot > 0 ? 1.2 : 2.4) * dt);
     for (i = 0; i < n; i++) { a = A[i]; if (a.drag) { a.fx += 90 * (a.drag.x - a.x) - 8 * a.vx; a.fy += 90 * (a.drag.y - a.y) - 8 * a.vy; }
       var m = a.el === 'H' ? 0.8 : 1.6, pad = 0.9; if (a.x < pad) a.fx += 40 * (pad - a.x); if (a.x > this.w - pad) a.fx -= 40 * (a.x - this.w + pad); if (a.y < pad) a.fy += 40 * (pad - a.y); if (a.y > this.h - pad) a.fy -= 40 * (a.y - this.h + pad);
+      var F = a.fly; if (F) { var rx = (a.vx - F.vx + a.fx * dt / m) * c, ry = (a.vy - F.vy + a.fy * dt / m) * c, rv = Math.hypot(rx, ry); if (rv > 14) { rx *= 14 / rv; ry *= 14 / rv; } a.vx = F.vx + rx; a.vy = F.vy + ry; a.x += a.vx * dt; a.y += a.vy * dt; continue; }
       a.vx = (a.vx + a.fx * dt / m) * c; a.vy = (a.vy + a.fy * dt / m) * c; var v = Math.hypot(a.vx, a.vy); if (v > 14) { a.vx *= 14 / v; a.vy *= 14 / v; } a.x += a.vx * dt; a.y += a.vy * dt; }
+    if (touch) this.meet(touch[0], touch[1]); if (this.glide) this.glide(dt);
     var t = this.t; this.flash = this.flash.filter(function (f) { return t - f.t < 1; });
   };
 
