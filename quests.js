@@ -5,7 +5,7 @@
   const $ = i => document.getElementById(i), M = window.SM, done = new Set();
   try { (JSON.parse(localStorage.getItem('sm-tries')) || []).forEach(k => done.add(k)); } catch (e) {}
   const fill = (list, T) => { M.goPlace('sea', true); M.fillChamber(list.map(q => ({ k: q[0], parts: q[1] })), { T: 22 }); M.setT(T === undefined ? 22 : T); M.setMode('drop'); }, n = k => M.countOf(k);
-  const water = place => { M.fillChamber([{ k: 'H2O', parts: 1 }], { T: 22 }); M.goPlace(place || 'sea', true); M.setT(22); M.setMode('drop'); M.goLevel(1); };
+  const water = place => { M.goPlace(place || 'sea', true); M.fillChamber([{ k: 'H2O', parts: 1 }], { T: 22 }); M.setT(22); M.setMode('drop'); M.goLevel(1); };
   // q: the question, a: choices, r: the right one, set: get the scene ready, d: what to do, glow: the control to use, ok: has it happened yet (s = seconds spent trying), why: the answer
   const Q = [
     { k: 'seats', q: 'How many hydrogens can one oxygen hold?', a: ['One', 'Two', 'Three'], r: 1, set: () => M.freshBench(), d: 'Drag the loose H onto the O and find out.', ok: () => ev.made, why: 'Two. Oxygen has room for two bonds. Once both are used, there is nowhere for a third hydrogen to join.' },
