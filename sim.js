@@ -11,6 +11,9 @@
   // contact distances and stickiness for each pair of kinds
   var SIG = [[3.0, 2.45, 3.25], [2.45, 3.4, 2.65], [3.25, 2.65, 4.0]], EPS = [[0.7, 0.4, 0.4], [0.4, 0.3, 0.3], [0.4, 0.3, 0.3]];
 
+  // the + half of the salt. Each has its own size (contact distances and spacing in the crystal), weight, and the coldest its salt water can get before it all freezes.
+  var CAT = { Na: { m: 23, a: 2.8, low: -21, s: SIG }, K: { m: 39, a: 3.13, low: -10.7, s: [[3.0, 2.8, 3.25], [2.8, 3.9, 3.0], [3.25, 3.0, 4.0]] } };
+
   // a short oil chain: six carbons in a zigzag, stiff, with no + or - side
   var CH = [0, 1, 2, 3, 4, 5].map(function (i) { return [(i - 2.5) * 1.27, i % 2 ? 0.42 : -0.42]; });
   function Sim(w, h, n, seed) {
@@ -27,7 +30,7 @@
   }
   var P = Sim.prototype;
   P.r = function () { this.s = (this.s * 1664525 + 1013904223) >>> 0; return this.s / 4294967296; };
-  P.mass = function (i) { return this.mol && !this.k[i] ? this.mol.mass : MASS[this.k[i]]; }; P.inert = function (i) { return this.mol && !this.k[i] ? this.mol.I : INERT[this.k[i]]; };
+  P.mass = function (i) { return this.mol && !this.k[i] ? this.mol.mass : this.k[i] === NA ? CAT[this.cat].m : MASS[this.k[i]]; }; P.inert = function (i) { return this.mol && !this.k[i] ? this.mol.I : INERT[this.k[i]]; };
   P.g = function () { return (this.r() + this.r() + this.r() + this.r() - 2) * 1.732; };
   P.add = function (kind, x, y, a) {
     if (this.n >= MAX) return -1; var i = this.n++, v = 0.2;
@@ -59,8 +62,8 @@
   // the floor of the room slopes down on both sides to the rim of the glass
   P.floor = function (x) { return x < 0 ? x * SLOPE : x > this.w ? (this.w - x) * SLOPE : 0; };
   P.room = function () { return { x0: this.w / 2 - this.w * this.rf / 2, x1: this.w / 2 + this.w * this.rf / 2, y0: this.h - this.h * this.rf, y1: this.h }; };
-  // salt lowers the freezing point: 1.86 C per mole of particles in a kilogram of liquid water, down to -21 C
-  P.freezeAt = function () { var c = this.count(), liq = Math.max(8, c.water - c.ice); return Math.max(-21, -1.86 * (c.loose / liq) * 55.5); };
+  // salt lowers the freezing point: 1.86 C per mole of particles in a kilogram of liquid water, down to -21 C for table salt
+  P.freezeAt = function () { var c = this.count(), liq = Math.max(8, c.water - c.ice); return Math.max(CAT[this.cat].low, -1.86 * (c.loose / liq) * 55.5); };
 
   P.hit = function (x, y, i) { var H = this.hits, c = this.clock2 || 0; if (H.length && H[H.length - 1].i === i && c - H[H.length - 1].t < 2) return; for (var j = Math.max(0, H.length - 12); j < H.length; j++) if (H[j].i === i && c - H[j].t < 2) return; H.push({ x: x, y: y, i: i, t: c }); if (H.length > 90) H.shift(); };
   P.top = function () { var a = []; for (var i = 0; i < this.n; i++) if (this.nw[i] > 2 && this.home(i)) a.push(this.y[i]); a.sort(function (p, q) { return p - q; }); return a.length ? a[Math.floor(a.length * 0.01)] : this.h / 2; };
@@ -122,7 +125,7 @@
     for (i = 0; i < n; i++) { fx[i] = fy[i] = fa[i] = 0; nw[i] = 0;
       if (k[i] === WATER) for (p = 0; p < 2; p++) { var t = a[i] + (p ? HALF : -HALF); hx[2 * i + p] = OH * Math.cos(t); hy[2 * i + p] = OH * Math.sin(t); } }
     if (this.mol) { this.U = 0; var MS = this.mol.sites, MN = MS.length; for (i = 0; i < n; i++) { var mc = Math.cos(a[i]), mn = Math.sin(a[i]); for (p = 0; p < MN; p++) { this.mx[i * MN + p] = MS[p].x * mc - MS[p].y * mn; this.my[i * MN + p] = MS[p].x * mn + MS[p].y * mc; } } }
-    var s2 = 1 / (RC * RC);
+    var s2 = 1 / (RC * RC), sgs = CAT[this.cat].s;
     for (i = 0; i < n; i++) for (j = i + 1; j < n; j++) {
       var dx = x[j] - x[i], dy = y[j] - y[i], r2 = dx * dx + dy * dy; if (r2 > 196) continue; var ki = k[i], kj = k[j]; if (this.lift && (this.gone(ki) || this.gone(kj))) continue; if (this.free[i] && this.free[j]) { this.bounce(i, j, dx, dy, r2); continue; }
       if (ki === OIL || kj === OIL) { if (r2 < 40) { if (!ki) nw[j]++; if (!kj) nw[i]++; } this.oily(i, j); continue; }
@@ -132,7 +135,7 @@
       if (r2 < 18) { if (wi) nw[j]++; if (wj) nw[i]++; }
       var bothIce = wi && wj && this.site[i] >= 0 && this.site[j] >= 0;
       if (!bothIce && !(this.cr[i] && this.cr[i] === this.cr[j])) {
-        var sg = SIG[ki][kj], ir2 = sg * sg / Math.max(r2, sg * sg * 0.55), ir6 = ir2 * ir2 * ir2, f = r2 < sg * sg * 6.25 ? -24 * EPS[ki][kj] * (2 * ir6 * ir6 - ir6) / Math.max(r2, 1) : 0;
+        var sg = sgs[ki][kj], ir2 = sg * sg / Math.max(r2, sg * sg * 0.55), ir6 = ir2 * ir2 * ir2, f = r2 < sg * sg * 6.25 ? -24 * EPS[ki][kj] * (2 * ir6 * ir6 - ir6) / Math.max(r2, 1) : 0;
         fx[i] += f * dx; fy[i] += f * dy; fx[j] -= f * dx; fy[j] -= f * dy;
       }
       if (!wi && !wj && r2 < 100 && !(this.cr[i] && this.cr[j])) { var rr = Math.sqrt(r2) || 1, sp = 1.5 * (1 - rr / 10) / rr; fx[i] -= sp * dx; fy[i] -= sp * dy; fx[j] += sp * dx; fy[j] += sp * dy; }
@@ -230,7 +233,7 @@
       for (i = 0; i < ice.length; i++) { var st = this.sites[this.site[ice[i]]], c3 = 0; for (j = 0; j < st.nb.length; j++) if (this.sites[st.nb[j]].who >= 0) c3++;
         if (c3 < (this.mol ? 5 : 3) && this.r() < mr * (c3 < 2 ? 2 : 1) * (this.mol && T > 98 ? 4 : 1)) { st.who = -1; this.site[ice[i]] = -1; } } }
     // salt: an ion at the edge of the crystal comes loose once enough water has gathered on it
-    if (this.springs.length && T > -21) { var deg = new Int32Array(n), warm = 0.05 + Math.max(0, T + 21) * 0.0035;
+    var low = CAT[this.cat].low; if (this.springs.length && T > low) { var deg = new Int32Array(n), warm = 0.05 + Math.max(0, T - low) * 0.0035;
       this.springs.forEach(function (S) { if (S[2] < 3) { deg[S[0]]++; deg[S[1]]++; } });
       for (i = 0; i < n; i++) if (this.cr[i] && deg[i] <= 3 && this.nw[i] >= 1 && this.r() < warm * (4 - deg[i]) ) { this.cr[i] = 0; this.freed++;
         this.springs = this.springs.filter(function (S) { return S[0] !== i && S[1] !== i; }); if (this.on.free) this.on.free(i); break; }
@@ -243,8 +246,9 @@
       var from = up[Math.floor(this.r() * up.length)], w = S[from].who; S[from].who = -1; S[i].who = w; this.site[w] = i; } };
   P.fill = function (s) { if (this.lid === 2 && this.sites[s].y < this.lidY + 1.6) return; var S = this.sites[s], b = -1, bd = this.mol ? this.mol.hx * 0.75 + 1.5 : 3.6, i, d; for (i = 0; i < this.n; i++) { if (this.k[i]) { if (this.block(i, S.x, S.y, 2.6)) return; continue; } if (this.site[i] >= 0 || this.nw[i] < 2) continue; d = Math.hypot(this.x[i] - S.x, this.y[i] - S.y); if (d < bd) { bd = d; b = i; } }
     if (b >= 0) { S.who = b; this.site[b] = s; } };
+  P.cat = 'Na'; Object.defineProperty(P, 'low', { get: function () { return CAT[this.cat].low; } });
   P.salt = function (cols, rows) {
-    if (this.n + cols * rows > MAX || this.count().na > 20) return false; var c = ++this.nCr, a = 2.8, x0 = this.w / 2 - (cols - 1) * a / 2 + (this.r() - 0.5) * this.w * 0.3, idx = [], i, j, self = this, y0 = 3;
+    if (this.n + cols * rows > MAX || this.count().na > 20) return false; var c = ++this.nCr, a = CAT[this.cat].a, x0 = this.w / 2 - (cols - 1) * a / 2 + (this.r() - 0.5) * this.w * 0.3, idx = [], i, j, self = this, y0 = 3;
     // clear the way: steam or ice under the crystal is nudged aside by contact forces
     for (j = 0; j < rows; j++) for (i = 0; i < cols; i++) { var q = this.add((i + j) & 1 ? CL : NA, x0 + i * a, y0 + j * a, 0); this.cr[q] = c; this.vx[q] = 0; this.vy[q] = 0.9; idx.push(q); }
     for (i = 0; i < idx.length; i++) for (j = i + 1; j < idx.length; j++) { var L = Math.hypot(this.x[idx[i]] - this.x[idx[j]], this.y[idx[i]] - this.y[idx[j]]); if (L < a * 1.5) self.springs.push([idx[i], idx[j], L]); }
