@@ -24,6 +24,7 @@
     { k: 'C2H6', tm: -182.8, tb: -88.6, f: 'C₂H₆', n: 'Ethane', b: 'C C H H H H H H;0-1,0-2,0-3,0-4,1-5,1-6,1-7', c: 'Two carbons with as many hydrogens as they can hold.', t: 'Found in natural gas. Saturn’s moon Titan has lakes of it mixed with methane.' },
     { k: 'C3H8', tm: -187.7, tb: -42.1, f: 'C₃H₈', n: 'Propane', b: 'C C C H H H H H H H H;0-1,1-2,0-3,0-4,0-5,1-6,1-7,2-8,2-9,2-10', c: 'The tank under a backyard grill.', t: 'Three carbons in a row. Keep adding carbons and you get gasoline, then wax.' },
     ['Around the house'],
+    { k: 'C6H14', chain: 1, tm: -95.3, tb: 68.7, f: 'C₆H₁₄', n: 'Hexane', b: 'C C C C C C H H H H H H H H H H H H H H;0-1,1-2,2-3,3-4,4-5,0-6,0-7,0-8,1-9,1-10,2-11,2-12,3-13,3-14,4-15,4-16,5-17,5-18,5-19', c: 'Twice as long as grill gas. It’s a thin oil.', t: 'A chain of six carbons, and one of the main parts of gasoline. Cooking oil is made of much longer chains, and it keeps away from water for the same reason.' },
     { k: 'CH4O', tm: -97.6, tb: 64.7, f: 'CH₃OH', n: 'Methanol', b: 'C O H H H H;0-1,0-2,0-3,0-4,1-5', c: 'Methane with an oxygen slipped in.', t: 'The simplest alcohol. It is used as fuel and is poisonous to drink.' },
     { k: 'C2H6O', tm: -114.1, tb: 78.2, f: 'C₂H₅OH', n: 'Ethanol', b: 'C C O H H H H H H;0-1,1-2,0-3,0-4,0-5,1-6,1-7,2-8', c: 'The germ killer in hand sanitizer.', t: 'The −OH end mixes with water while the carbon end mixes with oils. That is what makes it a good cleaner.',
       ok: function (g) { return g.some(function (a) { return a.el === 'O' && near(a, 'H').length === 1; }); } },

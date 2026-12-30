@@ -26,7 +26,7 @@ header h1{font-size:16px;line-height:1.15;margin:0;font-weight:650}header h1 sma
 .tabs{display:flex;gap:6px;margin-left:auto}
 </style>
 <header>
-  <h1>Small Matter<small>Mockup 55</small></h1>
+  <h1>Small Matter<small>Mockup 56</small></h1>
   <div class="tabs"><button id="colB">Collection</button><button id="tryB">Classroom</button><button id="keepB">Save</button></div>
 </header>
 <style>
@@ -87,7 +87,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 </style>
 <footer id="fDrop">
   <div class="heat"><output id="tOut" for="temp">22 °C</output><div class="trk"><input type="range" id="temp" min="-80" max="160" step="0.5" value="22" aria-label="Temperature"></div></div>
-  <div class="row" id="main"><button id="moreB">Build</button><button id="pressB" hidden>Lower lid</button><button id="spB" aria-pressed="false" hidden>Spark</button><button id="playB" class="main" hidden>Play</button><button id="menuB" aria-haspopup="dialog">More</button></div>
+  <div class="row" id="main"><button id="moreB">Reach in</button><button id="pressB" hidden>Lower lid</button><button id="spB" aria-pressed="false" hidden>Spark</button><button id="playB" class="main" hidden>Play</button><button id="menuB" aria-haspopup="dialog">More</button></div>
 </footer>
 <footer id="fBuild" hidden><div id="bHt" hidden><label for="bHr">Heat</label><input type="range" id="bHr" min="0" max="100" step="1" value="0"><output id="bHo">Held still</output></div><div class="row" id="tray"></div><div class="row" id="acts"></div></footer>
 </div>
@@ -119,7 +119,7 @@ body.asking #pressB.main,body.asking #pressB.on{background:none;border-color:var
 #card h3{margin:9px 0 2px;font-size:13px;font-weight:600;color:var(--dim)}#card details .nums{margin:7px 0 0}#main button{flex:1 0 auto}@media(min-width:761px){#main button{min-width:104px}}
 </style>
 <dialog id="menu" aria-label="More things to do"><div class="dh"><h2>More</h2><button id="mnX">Close</button></div>
-<div id="mnC"><h3>What’s inside</h3><div class="mg"><button id="fillB">Change the mix</button><button id="saltB" aria-pressed="false">Salt</button><button id="oilB" aria-pressed="false">Oil</button><button id="stirB">Stir</button></div>
+<div id="mnC"><h3>What’s inside</h3><div class="mg"><button id="fillB">Make more</button><button id="saltB" aria-pressed="false">Salt</button><button id="oilB" aria-pressed="false">Oil</button><button id="stirB">Stir</button></div>
 <h3>The chamber</h3><div class="mg"><button id="whereB">Where: Sea level</button><button id="lidB" aria-pressed="false" hidden>Lock lid</button><button id="pauseB">Pause</button><button id="resetB">Start over</button></div>
 <h3>What you see</h3><div class="mg"><button id="chB" aria-pressed="false">+ and −</button><button id="lbB" class="on" aria-pressed="true">Labels</button></div></div></dialog>
 <dialog id="qD" aria-label="Classroom"><div class="dh"><h2>Classroom</h2><span id="qK" style="color:var(--gold);font-size:14px"></span><button id="qC">Close</button></div><p>Eleven short experiments. Guess what will happen, try it, then see why. Leave any time to go back to playing.</p><div id="qL"></div><h3 class="qh">Moving pictures</h3><p>Short cards that explain one idea at a time.</p><div id="qM"><button data-k="see">What does the atom picture show?</button><button data-k="heat">Where does the heat come from?</button><button data-k="plasma">What is plasma?</button><button data-k="why">Why do molecules move?</button></div><button id="tour">Show me around</button></dialog>
@@ -158,7 +158,7 @@ body.asking #pressB.main,body.asking #pressB.on{background:none;border-color:var
 .foldC #card>:not(h2){display:none}.foldC #card{width:auto;max-width:min(330px,calc(100% - 72px))}.foldC #card h2{margin:0}
 #ctl{display:none;position:absolute;right:8px;bottom:0;width:48px;height:40px;min-height:0;padding:0;border-radius:12px 12px 0 0;border-bottom:0;background:var(--panel);place-items:center;z-index:2}
 @media(max-width:760px) and (min-height:480px){#ctl{display:grid}#card{width:min(330px,calc(100% - 72px))}.foldB:not(.touring) footer .row{display:none}.foldB:not(.touring) #fBuild #tray{display:flex}.touring #ctl{display:none}}
-@media(max-height:479px){#wrap .heat{flex:0 0 min(300px,42%)}#wrap #fDrop .row{flex:1 1 0;min-width:0}}
+@media(max-height:479px){#wrap .heat{flex:0 0 min(300px,42%)}.trk span:nth-of-type(4):nth-last-of-type(2){display:none}#fBuild:not([hidden]){display:flex;flex-wrap:wrap;gap:6px 12px}#fBuild #tray{order:1;flex:0 0 100%;min-width:0}#fBuild .heat{order:2}#fBuild #acts{order:3;flex:1 1 0;min-width:0}#wrap #fDrop .row{flex:1 1 0;min-width:0}}
 </style>
 <dialog id="keep" aria-label="Save or open your work"><h2>Keep your work</h2><p>Save a file to this device. Open it later, here or on another computer, to pick up where you stopped. It holds your collection, your build area, and what fills the space, where it is and how hot. There is no account, and nothing is sent anywhere.</p><p id="kpA"></p><label>Name for the file<input type="text" id="kpI" maxlength="40" placeholder="small-matter" autocomplete="off"></label><div class="two"><button id="kpS" class="main">Save a file</button><button id="kpO">Open a file</button><button id="kpX">Close</button></div><input type="file" id="kpF" accept=".json,application/json" hidden><p id="kpM" role="status"></p><button id="kpC">Clear this browser’s copy and start over</button></dialog>
 <style>
@@ -168,7 +168,7 @@ body.asking #pressB.main,body.asking #pressB.on{background:none;border-color:var
 #spB.on{background:#4a3510}#moreB{border-color:var(--gold);color:var(--gold)}#fillB{border-color:var(--line)!important;color:var(--ink)!important}
 @media(max-width:430px){#levels button{padding:0 7px!important;font-size:14.5px}#levels{left:8px!important;gap:0!important}}
 </style>
-<dialog id="fill" aria-label="Fill the chamber"><h2>Fill the chamber</h2><p id="fiP"></p><div id="fiG"></div><p id="fiW" role="status"></p><h3 id="fiAt">Also add something you have found</h3><div class="chips" id="fiA"></div><h3>Or start with something ready-made</h3><div class="chips" id="fiR"><button data-r="water">Water</button><button data-r="ice">Ice</button><button data-r="salt">Salt in water</button><button data-r="oil">Oil and water</button></div><div class="tr"><button id="fiX">Close</button><button id="fiGo" class="main">Fill</button></div></dialog>
+<dialog id="fill" aria-label="Make more"><h2>Make more</h2><p id="fiP"></p><div id="fiG"></div><p id="fiW" role="status"></p><h3 id="fiAt">Also add something you have found</h3><div class="chips" id="fiA"></div><h3>Or start with something ready-made</h3><div class="chips" id="fiR"><button data-r="water">Water</button><button data-r="ice">Ice</button><button data-r="salt">Salt in water</button><button data-r="oil">Oil and water</button></div><div class="tr"><button id="fiX">Close</button><button id="fiGo" class="main">Add them</button></div></dialog>
 <dialog id="hold" aria-label="What could hold this pressure"><h2 id="hoT"></h2><div id="hoL"></div><p id="hoP"></p><small>The white line is the pressure right now. Bars show about how much each container can take, and each step to the right multiplies the pressure. This compares pressure alone: great heat weakens most of these too. Never try it at home.</small><div class="tr"><span></span><button id="hoX" class="main">Close</button></div></dialog>
 <dialog id="why" aria-label="Why molecules move"><canvas id="whV"></canvas><h2 id="whT"></h2><p id="whP"></p><div class="tr"><span id="whC"></span><button id="whX">Close</button><button id="whB">Back</button><button id="whN" class="main">Next</button></div></dialog>
 <dialog id="trade" aria-label="How sodium and chlorine trade an electron"><canvas id="trV"></canvas><h2 id="trT"></h2><p id="trP"></p><div class="count"><div id="trNa"></div><div id="trCl"></div></div><div class="tr"><span id="trC"></span><button id="trX">Close</button><button id="trB">Back</button><button id="trN" class="main">Next</button></div></dialog>
@@ -179,7 +179,7 @@ body.asking #pressB.main,body.asking #pressB.on{background:none;border-color:var
 <script src="fluid.js"></script>
 <script src="mix.js"></script>
 <script src="places.js"></script>
-<script src="react.js"></script>
+<script src="react.js"></script><script src="soak.js"></script>
 <script src="toss.js"></script>
 <script src="app.js"></script>
 <script src="why.js"></script>
