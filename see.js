@@ -65,5 +65,5 @@ const D = [
     say(g, u < 1.5 ? 'apart: moving slowly' : u < hit ? 'speeding up…' : u < 5.2 ? 'snap! moving fast: hotter' : 'pulled apart, slowing down: cooler', w / 2, h - 14, u < 1.5 ? '' : u < 5.2 ? '#ffb04d' : '#9fc4ff'); }];
 window.DECKS.see = [T, D, 'What the atom picture shows'];
 $('seeB').onclick = () => { $('seeB').classList.remove('glow'); try { localStorage.setItem('sm-see', '1'); } catch (e) {} spots = []; from = 0; window.showWhy(0, 'see'); };
-let seen = null; try { seen = localStorage.getItem('sm-see'); } catch (e) {} if (!seen) $('seeB').classList.add('glow');
+
 }

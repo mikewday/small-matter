@@ -26,7 +26,7 @@ header h1{font-size:16px;line-height:1.15;margin:0;font-weight:650}header h1 sma
 .tabs{display:flex;gap:6px;margin-left:auto}
 </style>
 <header>
-  <h1>Small Matter<small>Mockup 58</small></h1>
+  <h1>Small Matter<small>Mockup 59</small></h1>
   <div class="tabs"><button id="colB">Collection</button><button id="tryB">Classroom</button><button id="keepB">Save</button></div>
 </header>
 <style>
@@ -64,6 +64,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
   <div id="key" hidden><i style="background:#4f9dff"></i>negative (−) side<i style="background:#ff8a4a"></i>positive (+) side</div>
   <button id="ctl" aria-controls="fDrop"></button>
   <div id="card"><h2 id="cH"><b id="cT" style="font-weight:650">Liquid water</b><span id="cS"></span><button id="cF"></button></h2><div id="cB" hidden></div><p id="cP"></p><details id="cD"><summary>Tell me more</summary><p id="cQ"></p><div class="nums" id="cN"></div><h3>What’s real, and what’s simplified</h3><p id="cR"></p><button id="cW">Why do they move?</button></details><div class="acts" id="cA"></div></div>
+  <div id="fresh" hidden><h2>Drag the H onto the O</h2></div>
   <div id="toast" role="status"></div>
   <div id="wt" hidden><span id="wTag" role="status"></span><button id="wWhy">Why?</button></div>
   <div id="wb" hidden role="group" aria-label="Close-up window"><button id="wBack">‹ Back</button><button id="wHold">Pause</button><button id="wNext">Next</button><button id="wX">Close</button></div>
@@ -85,9 +86,18 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 @media(max-width:760px){.el{flex-direction:column;gap:1px;padding:4px 0;width:58px;font-size:13px;border-color:transparent}#tray{gap:3px}}
 #spB{border-color:var(--gold);color:var(--gold)}
 </style>
+<style>
+#sw{display:flex;flex:none;background:#06181d;border:1px solid var(--line);border-radius:12px;padding:3px;gap:2px;position:sticky;left:0;z-index:1}#main #sw button,#sw button{flex:none;min-width:0;min-height:38px;border:0;border-radius:9px;padding:0 13px;background:none;color:var(--ink)}#main #sw button[aria-pressed=true],#sw button[aria-pressed=true]{background:var(--acc);color:#06201c;font-weight:650}
+.wide #mb2{display:none}#sw .nudge{animation:glow 1.3s infinite;box-shadow:0 0 0 2px var(--gold)}
+#fresh{position:absolute;left:0;right:0;top:9%;text-align:center;pointer-events:none;padding:0 16px;z-index:1}#fresh[hidden]{display:none}#fresh h2{margin:0;font-size:clamp(25px,6.6vw,38px);line-height:1.2;font-weight:650;text-wrap:balance}
+#fNew{display:none;justify-content:center}#fNew span{color:var(--dim);font-size:15px;width:100%;text-align:center}
+body.fresh header .tabs,body.fresh #levels,body.fresh #ev,body.fresh #seeB,body.fresh #card,body.fresh #ctl,body.fresh #ruler,body.fresh #side,body.fresh #fBuild,body.fresh #key{display:none!important}body.fresh #fNew{display:flex}
+header h1{white-space:nowrap}@media(max-width:380px){header h1{font-size:14.5px}#sw button,#main #sw button{padding:0 9px}#main,#acts{gap:5px!important}#main>button,#acts>button{padding-inline:8px!important;font-size:14px}.tabs button{padding-inline:8px!important;font-size:14px}}@media(max-height:479px){#fBuild #sw{order:2}#toast{left:68%;top:auto;bottom:8px}#card .acts:not(:empty){position:sticky;bottom:-9px;background:#0a181d;padding:4px 0 6px;margin-top:2px}#card .acts button{min-height:36px}}@media(max-width:430px){#main{gap:6px}#main>button{padding-inline:11px}#acts>button{padding-inline:12px}}
+</style>
+<footer id="fNew"><span>Or jump straight to</span><button data-r="water">Water</button><button data-r="ice">Ice</button><button data-r="salt">Salt</button><button data-r="fire">Fire</button><button id="frX">Skip</button></footer>
 <footer id="fDrop">
   <div class="heat"><output id="tOut" for="temp">22 °C</output><div class="trk"><input type="range" id="temp" min="-80" max="160" step="0.5" value="22" aria-label="Temperature"></div></div>
-  <div class="row" id="main"><button id="moreB">Reach in</button><button id="pressB" hidden>Lower lid</button><button id="spB" aria-pressed="false" hidden>Spark</button><button id="playB" class="main" hidden>Play</button><button id="menuB" aria-haspopup="dialog">More</button></div>
+  <div class="row" id="main"><div id="sw" role="group" aria-label="What you are doing"><button id="moreB" aria-pressed="false">Build</button><button id="backB" aria-pressed="false">Watch</button></div><button id="pressB" hidden>Lower lid</button><button id="lidB" aria-pressed="false" hidden>Lock lid</button><button id="spB" aria-pressed="false" hidden>Spark</button><button id="playB" class="main" hidden>Play</button><button id="menuB" aria-haspopup="dialog">More</button></div>
 </footer>
 <footer id="fBuild" hidden><div id="bHt" hidden><label for="bHr">Heat</label><input type="range" id="bHr" min="0" max="100" step="1" value="0"><output id="bHo">Held still</output></div><div class="row" id="tray"></div><div class="row" id="acts"></div></footer>
 </div>
@@ -119,8 +129,8 @@ body.asking #pressB.main,body.asking #pressB.on{background:none;border-color:var
 #card h3{margin:9px 0 2px;font-size:13px;font-weight:600;color:var(--dim)}#card details .nums{margin:7px 0 0}#main button{flex:1 0 auto}@media(min-width:761px){#main button{min-width:104px}}
 </style>
 <dialog id="menu" aria-label="More things to do"><div class="dh"><h2>More</h2><button id="mnX">Close</button></div>
-<div id="mnC"><h3>What’s inside</h3><div class="mg"><button id="fillB">Make more</button><button id="saltB" aria-pressed="false">Salt</button><button id="oilB" aria-pressed="false">Oil</button><button id="stirB">Stir</button></div>
-<h3>The chamber</h3><div class="mg"><button id="whereB">Where: Sea level</button><button id="lidB" aria-pressed="false" hidden>Lock lid</button><button id="pauseB">Pause</button><button id="resetB">Start over</button></div>
+<div id="mnC"><div id="mnT" hidden><h3>Building</h3><div class="mg"><button id="nsB">New spot</button><button id="g2H">Add H₂ gas</button><button id="g2O">Add O₂ gas</button><button id="g2N">Add N₂ gas</button></div></div><h3>What’s inside</h3><div class="mg"><button id="fillB">Add more</button><button id="saltB" aria-pressed="false">Salt</button><button id="oilB" aria-pressed="false">Oil</button><button id="stirB">Stir</button></div>
+<h3>The chamber</h3><div class="mg"><button id="whereB">Where: Sea level</button><button id="pauseB">Pause</button><button id="resetB">Start over</button></div>
 <h3>What you see</h3><div class="mg"><button id="chB" aria-pressed="false">+ and −</button><button id="lbB" class="on" aria-pressed="true">Labels</button></div></div></dialog>
 <dialog id="qD" aria-label="Classroom"><div class="dh"><h2>Classroom</h2><span id="qK" style="color:var(--gold);font-size:14px"></span><button id="qC">Close</button></div><p>Eleven short experiments. Guess what will happen, try it, then see why. Leave any time to go back to playing.</p><div id="qL"></div><h3 class="qh">Moving pictures</h3><p>Short cards that explain one idea at a time.</p><div id="qM"><button data-k="see">What does the atom picture show?</button><button data-k="heat">Where does the heat come from?</button><button data-k="plasma">What is plasma?</button><button data-k="why">Why do molecules move?</button></div><button id="tour">Show me around</button></dialog>
 <dialog id="els" aria-label="Choose an element"><div class="dh"><h2>Elements</h2><button id="elX">Close</button></div><div id="elG"></div></dialog>
@@ -168,7 +178,7 @@ body.asking #pressB.main,body.asking #pressB.on{background:none;border-color:var
 #spB.on{background:#4a3510}#moreB{border-color:var(--gold);color:var(--gold)}#fillB{border-color:var(--line)!important;color:var(--ink)!important}
 @media(max-width:430px){#levels button{padding:0 7px!important;font-size:14.5px}#levels{left:8px!important;gap:0!important}}
 </style>
-<dialog id="fill" aria-label="Make more"><h2>Make more</h2><p id="fiP"></p><div id="fiG"></div><p id="fiW" role="status"></p><h3 id="fiAt">Also add something you have found</h3><div class="chips" id="fiA"></div><h3>Or start with something ready-made</h3><div class="chips" id="fiR"><button data-r="water">Water</button><button data-r="ice">Ice</button><button data-r="salt">Salt in water</button><button data-r="oil">Oil and water</button></div><div class="tr"><button id="fiX">Close</button><button id="fiGo" class="main">Add them</button></div></dialog>
+<dialog id="fill" aria-label="Add more"><h2>Add more</h2><p id="fiP"></p><div id="fiG"></div><p id="fiW" role="status"></p><h3 id="fiAt">Also add something you have found</h3><div class="chips" id="fiA"></div><div id="fiS"><h3>Or start with something ready-made</h3><div class="chips" id="fiR"><button data-r="water">Water</button><button data-r="ice">Ice</button><button data-r="salt">Salt in water</button><button data-r="oil">Oil and water</button><button data-r="fire">Fire</button></div></div><div class="tr"><button id="fiX">Close</button><button id="fiGo" class="main">Add them</button></div></dialog>
 <dialog id="hold" aria-label="What could hold this pressure"><h2 id="hoT"></h2><div id="hoL"></div><p id="hoP"></p><small>The white line is the pressure right now. Bars show about how much each container can take, and each step to the right multiplies the pressure. This compares pressure alone: great heat weakens most of these too. Never try it at home.</small><div class="tr"><span></span><button id="hoX" class="main">Close</button></div></dialog>
 <dialog id="why" aria-label="Why molecules move"><canvas id="whV"></canvas><h2 id="whT"></h2><p id="whP"></p><div class="tr"><span id="whC"></span><button id="whX">Close</button><button id="whB">Back</button><button id="whN" class="main">Next</button></div></dialog>
 <dialog id="trade" aria-label="How sodium and chlorine trade an electron"><canvas id="trV"></canvas><h2 id="trT"></h2><p id="trP"></p><div class="count"><div id="trNa"></div><div id="trCl"></div></div><div class="tr"><span id="trC"></span><button id="trX">Close</button><button id="trB">Back</button><button id="trN" class="main">Next</button></div></dialog>
