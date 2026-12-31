@@ -2,7 +2,7 @@
 
 An interactive look at atoms and molecules. Heat, freeze and seal a drop of water, follow the steam into the open space, push it back together, fill the space with any molecule you have built, dissolve salt, see why oil will not mix, zoom from the drop to a molecule to an atom, and build molecules from single atoms.
 
-Status: mockup 67 (December 2026). The main area is a playground for free play. The Classroom holds ten short guided experiments.
+Status: mockup 68 (December 2026). The main area is a playground for free play. The Classroom holds ten short guided experiments.
 
 ## Files
 
@@ -16,6 +16,7 @@ Status: mockup 67 (December 2026). The main area is a playground for free play. 
 - `build.js`: the build bench. Bonds, burning, and how atoms and electrons are drawn
 - `see.js`: the "What's this?" cards, from rings to clouds to bonds
 - `log.js`: the reaction collection: what you made, how it started, and every step
+- `stash.js`: only inside claude.ai, a second copy of your progress in your own private part of the page's storage
 - `pick.js`: adding a whole molecule, already joined
 - `here.js`: the live list of what is in the chamber, and the "How it was made" replays
 - `toss.js`: throwing things in the build area, one hit at a time
