@@ -64,7 +64,9 @@
   $('ctR').onclick = () => { look(); list(); }; $('sdAll').onclick = () => { look(); list(); };
 
   // ---- keeping it
-  function later() { if (timer) return; timer = setTimeout(() => { timer = 0; try { localStorage.setItem('sm-react', JSON.stringify(pack())); } catch (e) {} }, 1500); }
+  function keep() { timer = 0; try { localStorage.setItem('sm-react', JSON.stringify(pack())); } catch (e) {} }
+  function later() { if (timer) return; timer = setTimeout(keep, 1500); }
+  addEventListener('pagehide', () => { if (timer) { clearTimeout(timer); keep(); } });
   function pack() { const use = new Set([...made.values()].flatMap(q => q.steps)); return { made: [...made.values()], steps: [...steps.values()].filter(s => use.has(s.k)), hits: [...hits.values()] }; }
   // only take in things that make sense: real elements, bonds between atoms that exist, reactions that this chamber can really do
   const num = v => typeof v === 'number' && isFinite(v) ? Math.max(-273, Math.min(20000, Math.round(v))) : 22, mol = b => { if (typeof b !== 'string' || b.length > 160 || !/^[A-Z][a-z]?( [A-Z][a-z]?)*;?(\d+[-=#]\d+(,\d+[-=#]\d+)*)?$/.test(b)) return false; const g = parseMol(b); return g.e.length < 25 && g.e.every(e => Object.hasOwn(EL, e)) && g.b.every(z => z[0] < g.e.length && z[1] < g.e.length && z[0] !== z[1]); };
