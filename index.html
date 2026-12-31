@@ -26,7 +26,7 @@ header h1{font-size:16px;line-height:1.15;margin:0;font-weight:650}header h1 sma
 .tabs{display:flex;gap:6px;margin-left:auto}
 </style>
 <header>
-  <h1>Small Matter<small>Mockup 60</small></h1>
+  <h1>Small Matter<small>Mockup 61</small></h1>
   <div class="tabs"><button id="colB">Collection</button><button id="tryB">Classroom</button><button id="keepB">Save</button></div>
 </header>
 <style>
@@ -56,7 +56,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 </style>
 <main id="stage">
   <canvas id="cv" aria-label="Water molecules moving. Tap one to look closer."></canvas>
-  <div id="levels"><button data-l="0">Chamber</button><i>›</i><button data-l="1" class="on">Group</button><i>›</i><button data-l="2">Molecule</button><i>›</i><button data-l="3">Atom</button></div>
+  <div id="levels" role="group" aria-label="Zoom in or out"><button data-l="0"><svg viewBox="0 0 28 22" width="28" height="22" aria-hidden="true"><path d="M3 2v13l8 3v2h6v-2l8-3V2z" fill="none" stroke="#9fd8dc" stroke-width="1.5" stroke-linejoin="round"/><circle cx="7" cy="6" r="1" fill="#42cdd0"/><circle cx="13" cy="9" r="1" fill="#42cdd0"/><circle cx="20" cy="5" r="1" fill="#42cdd0"/><circle cx="17" cy="13" r="1" fill="#42cdd0"/><circle cx="9" cy="12" r="1" fill="#42cdd0"/><circle cx="22" cy="11" r="1" fill="#42cdd0"/><circle cx="14" cy="17.5" r="1" fill="#42cdd0"/></svg><span>Chamber</span></button><i>›</i><button data-l="1" class="on"><svg viewBox="0 0 28 22" width="28" height="22" aria-hidden="true"><circle cx="4.4" cy="7.8" r="1.5" fill="#ff9fb0"/><circle cx="9.6" cy="7.8" r="1.5" fill="#ff9fb0"/><circle cx="7" cy="6" r="2.5" fill="#42cdd0"/><circle cx="17.4" cy="6.8" r="1.5" fill="#ff9fb0"/><circle cx="22.6" cy="6.8" r="1.5" fill="#ff9fb0"/><circle cx="20" cy="5" r="2.5" fill="#42cdd0"/><circle cx="10.4" cy="15.8" r="1.5" fill="#ff9fb0"/><circle cx="15.6" cy="15.8" r="1.5" fill="#ff9fb0"/><circle cx="13" cy="14" r="2.5" fill="#42cdd0"/><circle cx="20.4" cy="17.3" r="1.5" fill="#ff9fb0"/><circle cx="25.6" cy="17.3" r="1.5" fill="#ff9fb0"/><circle cx="23" cy="15.5" r="2.5" fill="#42cdd0"/><circle cx="1.4" cy="18.3" r="1.5" fill="#ff9fb0"/><circle cx="6.6" cy="18.3" r="1.5" fill="#ff9fb0"/><circle cx="4" cy="16.5" r="2.5" fill="#42cdd0"/></svg><span>Group</span></button><i>›</i><button data-l="2"><svg viewBox="0 0 28 22" width="28" height="22" aria-hidden="true"><circle cx="7.239999999999999" cy="13.68" r="3.9000000000000004" fill="#ff9fb0"/><circle cx="20.76" cy="13.68" r="3.9000000000000004" fill="#ff9fb0"/><circle cx="14" cy="9" r="6.5" fill="#42cdd0"/></svg><span>Molecule</span></button><i>›</i><button data-l="3"><svg viewBox="0 0 28 22" width="28" height="22" aria-hidden="true"><circle cx="14" cy="11" r="9.3" fill="none" stroke="#9fd8dc" stroke-width="1.1"/><circle cx="14" cy="11" r="5.2" fill="none" stroke="#9fd8dc" stroke-width="1.1"/><circle cx="14" cy="11" r="2.3" fill="#ff8a3d"/><circle cx="14" cy="1.7" r="1.5" fill="#ffd27a"/><circle cx="23.3" cy="11" r="1.5" fill="#ffd27a"/><circle cx="4.7" cy="11" r="1.5" fill="#ffd27a"/><circle cx="14" cy="20.3" r="1.5" fill="#ffd27a"/><circle cx="17.7" cy="7.3" r="1.5" fill="#ffd27a"/><circle cx="10.3" cy="14.7" r="1.5" fill="#ffd27a"/></svg><span>Atom</span></button></div>
   <div id="ev" hidden role="group" aria-label="How to show electrons"><button>Rings</button><button>Both</button><button>Cloud</button></div>
   <button id="seeB" hidden>What’s this?</button>
   <div id="inn" aria-label="Average temperature inside"><span>Inside now</span><b></b></div>
@@ -64,6 +64,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
   <div id="key" hidden><i style="background:#4f9dff"></i>negative (−) side<i style="background:#ff8a4a"></i>positive (+) side</div>
   <button id="ctl" aria-controls="fDrop"></button>
   <div id="card"><h2 id="cH"><b id="cT" style="font-weight:650">Liquid water</b><span id="cS"></span><button id="cF"></button></h2><div id="cB" hidden></div><p id="cP"></p><details id="cD"><summary>Tell me more</summary><p id="cQ"></p><div class="nums" id="cN"></div><h3>What’s real, and what’s simplified</h3><p id="cR"></p><button id="cW">Why do they move?</button></details><div class="acts" id="cA"></div></div>
+  <button id="upB" hidden>See a reaction up close</button>
   <div id="fresh" hidden><h2>Drag the H onto the O</h2></div>
   <div id="toast" role="status"></div>
   <div id="wt" hidden><span id="wTag" role="status"></span><button id="wWhy">Why?</button></div>
@@ -93,6 +94,9 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 #fNew{display:none;justify-content:center}#fNew span{color:var(--dim);font-size:15px;width:100%;text-align:center}
 body.fresh header .tabs,body.fresh #levels,body.fresh #ev,body.fresh #seeB,body.fresh #card,body.fresh #ctl,body.fresh #ruler,body.fresh #side,body.fresh #fBuild,body.fresh #key{display:none!important}body.fresh #fNew{display:flex}
 header h1{white-space:nowrap}@media(max-width:380px){header h1{font-size:14.5px}#sw button,#main #sw button{padding:0 9px}#main,#acts{gap:5px!important}#main>button,#acts>button{padding-inline:8px!important;font-size:14px}.tabs button{padding-inline:8px!important;font-size:14px}}@media(max-height:479px){#fBuild #sw{order:2}#toast{left:68%;top:auto;bottom:8px}#card .acts:not(:empty){position:sticky;bottom:-9px;background:#0a181d;padding:4px 0 6px;margin-top:2px}#card .acts button{min-height:36px}}@media(max-width:430px){#main.tight{gap:4px}#main.tight>button{padding-inline:4px!important;font-size:14px}#main.tight #sw button{padding:0 9px;font-size:14px}}@media(max-width:430px){#main{gap:6px}#main>button{padding-inline:11px}#acts>button{padding-inline:12px}}
+#levels{border-radius:16px!important}#levels button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 10px 3px!important;min-height:44px!important;border-radius:13px!important;font-size:12.5px!important;line-height:1.2;opacity:.8}#levels button.on{opacity:1}#levels svg{display:block}#levels i{font-size:15px;padding:0 1px}
+#upB{position:absolute;left:12px;top:72px;min-height:44px;border-radius:22px;padding:0 17px;background:#0a181d;border:1.5px solid var(--gold);color:var(--gold);font-weight:600;z-index:1}#upB[hidden]{display:none}
+#ev,#seeB{margin-top:8px}#toast{margin-top:8px}@media(min-width:1001px){#ev,#seeB{margin-top:0}#upB{left:366px;top:12px}#ruler{margin-top:6px}}@media(max-height:479px){#levels button{flex-direction:row;gap:5px;min-height:34px!important;padding:0 7px!important}#levels svg{width:20px;height:16px}#ev,#seeB,#toast{margin-top:0}#upB{top:6px;left:auto;right:12px;min-height:38px}#levels i{display:none}}
 </style>
 <footer id="fNew"><span>Or jump straight to</span><button data-r="water">Water</button><button data-r="ice">Ice</button><button data-r="salt">Salt</button><button data-r="fire">Fire</button><button id="frX">Skip</button></footer>
 <footer id="fDrop">
