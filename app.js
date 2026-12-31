@@ -741,7 +741,7 @@ let last = 0, over = 0, coldWait = 0, quench = false;
 // seek: looking for the next reaction. near: a pair is marked and time is slowing. play: the window is open. live: nothing here reacts, so just look closer.
 const wsig = () => [T, place.k, sim.press ? sim.press.mode : '', sim.w, sim.airP].join();
 function startWatch(x, y, wait, tap) { if (window.HERE) HERE.clear(); if (!sim.rx && sim.away() > sim.n * 0.5) toReact(); watch = { s: sim, wait: wait || 0, x, y, ph: sim.rx ? 'seek' : 'live', seen: pastL().map(q => evKey(q.pick)), open: 0, sub: 0, tap: !!tap && !!sim.rx, rt: 0, pt: 0, loop: 0, hand: 0, slow: 0 }; look = null; if (!wait) pickSub(x, y); seekNew(); }
-function seekNew() { const w = watch; w.twin = null; w.ev = []; w.pick = null; w.over = 0; w.prev = null; }
+let bounced = 0; function seekNew() { const w = watch; w.twin = null; w.ev = []; w.pick = null; w.over = 0; w.prev = null; }
 function endWatch() { if (watch) { watch.s.tell = null; watch = null; } }
 // reactions that start by themselves (loose atoms, or enough heat) open the glass without a tap. Once closed, it stays closed until things have gone quiet and start again.
 let auto = { s: null, done: 0, quiet: 0, off: false };
@@ -781,7 +781,10 @@ function watchStep(el) { const w = watch, S = sim, f = el * 60; if (w.s !== S ||
   if (w.ph === 'seek') { w.rt += el; const steady = S.T === T && !(S.press && S.press.mode === 'held'); if (!steady || w.sig !== wsig()) { if (w.twin || w.pick) seekNew(); w.sig = wsig(); } if (!steady) { run(2 * f); return 0; }
     if (!w.pick) { if (!w.twin) { w.twin = S.twin(); w.ev = []; w.from = S.steps; w.twin.tell = e => { if (e.b && w.ev.length < 3000) w.ev.push(e); }; } const t0 = performance.now(); for (let q = 0; q < 14 && performance.now() - t0 < 7; q++) w.twin.step(0.11);
       const far = w.twin.steps - Math.max(w.from, S.steps), min = S.steps + (w.rt < 1 ? 90 : 60), i = idx(w.sub), x = i < 0 ? w.x : S.x[i], y = i < 0 ? w.y : S.y[i]; if (w.tap && i < 0) w.tap = false;
-      if (far > 130) { let b = null, bv = -50; w.ev.forEach(e => { if (e.k < min) return; const mine = e.a === w.sub || e.b === w.sub, bump = e.type === 'bounce'; if (w.tap ? !mine || bump && far < 700 : bump) return; const v = rateEv(e, x, y) - Math.max(0, e.k - S.steps - 90) / 45; if (v > bv && v > -90) { bv = v; b = e; } }); if (b && (w.tap || bv > 3 || far > 320)) { w.pick = b; w.twin = null; } }
+      if (far > 130) { let b = null, bv = -50; const rx = e => e.type !== 'bounce' && e.type !== 'land' && e.type !== 'leave' && !(e.P && e.P.length === 2 && e.P.includes(e.A) && e.P.includes(e.B)), isMine = e => e.a === w.sub || e.b === w.sub;
+        // a tap means "show me this one". But while things are reacting nearby, a bounce is not what anyone came to see, so if this one only bounces, move to a neighbor that reacts.
+        if (w.tap && far > 260 && !w.ev.some(e => e.k >= min && isMine(e) && rx(e)) && w.ev.some(e => e.k >= min && rx(e))) { w.tap = false; w.moved = true; if ((bounced = bounced + 1) < 3) toast('The one you tapped just bounced. Here’s a pair that reacts.'); }
+        w.ev.forEach(e => { if (e.k < min) return; const mine = isMine(e), bump = e.type === 'bounce'; if (w.moved ? !rx(e) : w.tap ? !mine || !rx(e) && far < 700 : bump) return; const v = rateEv(e, x, y) - Math.max(0, e.k - S.steps - 90) / 45; if (v > bv && v > -90) { bv = v; b = e; } }); if (b && (w.tap || w.moved || bv > 3 || far > 320)) { w.pick = b; w.moved = false; w.twin = null; } }
       if (w.twin && far > 1600) { if (w.tap) { w.tap = false; seekNew(); } else { closeWatch(); toast('Nothing is about to react. Try more heat or a spark.'); return 3 * f; } } }
     if (w.pick) { const rem = w.pick.k - 1 - S.steps; if (rem < 9) { seekNew(); return 0; } if (rem <= 62) { w.ph = 'near'; w.near = 0; w.plan = planMove(w.pick); w.fired = false; frameUp(); } } run((w.tap && !w.pick ? 2 : 1.2) * f); return 0; }
   const end = w.pick.k - 1, rem = end - S.steps;
