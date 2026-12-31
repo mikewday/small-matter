@@ -10,12 +10,16 @@
   const molOf = b => kindOf(parseMol(b)).m, atomsOf = m => m.lump ? [m.k] : parseMol(m.b).e;
 
   // ---- noticing
-  function begin(S, from) { return run = { S, from, seen: new Map(), n: 0, key: '', mine: '', since: 0, told: false }; }
+  function begin(S, from) { return run = { S, from, seen: new Map(), n: 0, key: '', mine: '', since: 0, told: false, by: new Map() }; }
   function did(R, e, T) {
     if (!R.n++) { R.spark = R.S.sparked !== undefined; R.T = T; } R.dirty = true;
     if (e.A.lump || e.B.lump) return; const q = M.eq(e); if (e.P.length === 2 && e.P.includes(e.A) && e.P.includes(e.B)) return;
+    e.P.forEach(p => { if (p === e.A || p === e.B) return; let W = R.by.get(p.id); if (!W) { if (R.by.size > 500) return; R.by.set(p.id, W = new Map()); } const w = e.type + '|' + e.A.id + '|' + e.B.id, o = W.get(w); if (o) o.n++; else if (W.size < 300) W.set(w, { n: 1, s: stepOf(q0(e), e) }); });
     const same = canon(q[0], q[1]), k = names.get(same) || q[0] + ' → ' + q[1]; names.set(same, k); R.seen.set(k, (R.seen.get(k) || 0) + 1); if (steps.has(k) || steps.size > 600) return;
-    const r = v => Math.round(v), s = { k, a: e.A.m.b, b: e.B.m.b, t: e.type, p: e.P.map(p => p.m.b), dH: r(e.dH), T0: r(e.T0), T1: r(e.T1) }; if (e.C && !e.C.lump) { s.c = e.C.m.b; s.Tc0 = r(e.Tc0); s.Tc = r(e.Tc); } steps.set(k, s); later(); }
+    steps.set(k, stepOf(k, e)); later(); }
+  const q0 = e => { const q = M.eq(e); return q[0] + ' → ' + q[1]; }, stepOf = (k, e) => { const r = v => Math.round(v), s = { k, a: e.A.m.b, b: e.B.m.b, t: e.type, p: e.P.map(p => p.m.b), dH: r(e.dH), T0: r(e.T0), T1: r(e.T1) }; if (e.C && !e.C.lump) { s.c = e.C.m.b; s.Tc0 = r(e.Tc0); s.Tc = r(e.Tc); } return s; };
+  // the most common way a kind has been made in this chamber, or failing that, a way seen before
+  function howMade(id) { const W = run && run.S === M.sim && run.by.get(id); if (W) { const A = [...W.values()].sort((a, b) => b.n - a.n); return { s: A[0].s, n: A[0].n, ways: A.length, now: true }; } for (const s of steps.values()) { if (s.p.some(b => kindOf(parseMol(b)).id === id) && kindOf(parseMol(s.a)).id !== id && kindOf(parseMol(s.b)).id !== id) return { s, n: 0, ways: 1, now: false }; } return null; }
 
   // one hit in the build area. Only the softest throw that worked is remembered, so there is always something to beat.
   function hit(e, E, hot) { if (e.A.lump || e.B.lump) return; const q = M.eq(e); if (e.P.length === 2 && e.P.includes(e.A) && e.P.includes(e.B)) return; const c = canon(q[0], q[1]), r = v => Math.round(v), old = hits.get(c);
@@ -69,5 +73,5 @@
     A(d.hits).slice(0, 300).forEach(s => { if (!s || typeof s.k !== 'string' || !mol(s.a) || !mol(s.b) || !A(s.p).length || !s.p.every(mol) || !/^(join|swap|snap0|snap1)$/.test(s.t)) return; const q = { k: '', a: s.a, b: s.b, t: s.t, p: s.p, dH: 0, T0: num(s.T0), T1: num(s.T1), E: typeof s.E === 'number' && s.E >= 0 && s.E < 5000 ? s.E : null }, P = M.stepPlan(q); if (!P) return; q.dH = Math.round(P.e.dH); const z = M.eq(P.e), c = canon(z[0], z[1]), old = hits.get(c); q.k = z[0] + ' → ' + z[1]; if (!old) hits.set(c, q); else if (q.E !== null && (old.E === null || q.E < old.E)) old.E = q.E; });
     A(d.made).slice(0, 300).forEach(q => { if (!q || typeof q.k !== 'string' || made.has(q.k)) return; const ok = k => typeof k === 'string' && Object.hasOwn(NAMES, k) && M.canFill(NAMES[k]), from = A(q.from).filter(z => Array.isArray(z) && ok(z[0])).slice(0, 6).map(z => [z[0], Math.max(1, Math.min(9, Math.round(z[1]) || 1))]), i = A(q.i), o = A(q.o), c = A(q.c); if (!from.length || !i.length || !i.every(ok) || !o.length || !o.every(mol) || c.length !== i.length + o.length || !c.every(n => Number.isInteger(n) && n >= 0 && n < 20)) return; const N = {}; [...i.map(k => NAMES[k]), ...o.map(molOf)].forEach((m, z) => atomsOf(m).forEach(e => { N[e] = (N[e] || 0) + (z < i.length ? c[z] : -c[z]); })); if (Object.values(N).some(Boolean)) return; const L = A(q.steps).filter(k => steps.has(k)).slice(0, 24); made.set(q.k, { k: q.k, from, c, i, o, T: num(q.T), spark: !!q.spark, heat: Math.sign(+q.heat || 0), steps: L, best: L.includes(q.best) ? q.best : L[0] || '' }); }); later(); }
   try { add(JSON.parse(localStorage.getItem('sm-react') || 'null')); } catch (e) {}
-  window.LOG = { hit, get hits() { return [...hits.values()]; }, hitTitle, begin, did, pack, add, list, look, get made() { return [...made.values()]; }, get steps() { return [...steps.values()]; }, title, eqOf };
+  window.LOG = { hit, how: howMade, get hits() { return [...hits.values()]; }, hitTitle, begin, did, pack, add, list, look, get made() { return [...made.values()]; }, get steps() { return [...steps.values()]; }, title, eqOf };
 })();

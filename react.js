@@ -176,5 +176,5 @@
   root.looseKey = function (e) { return isM(e) ? e + '*' : e; };
   Object.keys(EL).forEach(function (e) { if (EL[e].noble) return; var m = kind(parse(e + ';')).m; m.atom = 1; m.n = EL[e].name + ' atoms'; if (root.NAMES) root.NAMES[m.k] = m; });
   root.learnMol = function (m) { var k = name(parse(m.b)); if (!byName[k]) { byName[k] = m; delete known[k]; } };
-  root.React = React; root.kindOf = kind; root.kindFor = kindFor; root.parseMol = parse; root.meetOf = meet; root.seatsOf = seats; root.bondE = function (a, b, n) { return bv(a, b, n); }; root.IGNITE = LIGHT; root.gapAt = root.gapAt || rq('places.js').gapAt;
+  root.openSeats = seats; root.React = React; root.kindOf = kind; root.kindFor = kindFor; root.parseMol = parse; root.meetOf = meet; root.seatsOf = seats; root.bondE = function (a, b, n) { return bv(a, b, n); }; root.IGNITE = LIGHT; root.gapAt = root.gapAt || rq('places.js').gapAt;
 })(typeof window === 'undefined' ? module.exports : window);
