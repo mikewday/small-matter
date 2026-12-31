@@ -1,7 +1,7 @@
 // Small Matter - names of real molecules, by formula. Each entry: name ~ how the atoms join (SMILES) ~ melting point ~ boiling point, both measured, in °C.
 // Names, structures and measured temperatures come from PubChem and other public tables, by way of the open-source "chemicals" library (MIT license, Caleb Bell and contributors).
 (function (root) { 'use strict'; root.CATDATA = `C10H10	1,2-dihydronaphthalene~C1=CC=C2CCC=CC2=C1~-9~210	divinylbenzene~C=CC1=CC=CC=C1C=C~-67~200	1,3-divinylbenzene~C=CC1=CC=CC(C=C)=C1~-52~121	1-methyl-1H-indene~CC1C=CC2=CC=CC=C21~~199	1,4-dihydronaphthalene~C1=CC=C2CC=CCC2=C1~25~210	1-phenyl-1-butyne~CCC#CC1=CC=CC=C1~~88	p-divinylbenzene~C=CC1=CC=C(C=C)C=C1~30	4-phenyl-1-butyne~C#CCCC1=CC=CC=C1~~177	4-ethylphenylacetylene~C#CC1=CC=C(CC)C=C1	1-methyl-2-prop-1-ynyl-benzene~CC#CC1=CC=CC=C1C	1-methyl-4-prop-1-ynyl-benzene~CC#CC1=CC=C(C)C=C1	2-phenyl-1-methylenecyclopropane~C=C1CC1C1=CC=CC=C1	buta-1,3-dien-2-ylbenzene~C=CC(=C)C1=CC=CC=C1	1-methyl-3-prop-1-ynyl-benzene~CC#CC1=CC=CC(C)=C1	buta-2,3-dien-2-ylbenzene~C=C=C(C)C1=CC=CC=C1	3-methylindene~CC1=CCC2=CC=CC=C12~~198	1-phenyl-1,3-butadiene(z)~C=CC=CC1=CC=CC=C1~2	1-ethynyl-2,4-dimethyl-benzene~C#CC1=C(C)C=C(C)C=C1	1-(cycloprop-2-en-1-yl)-2-methylbenzene~CC1=CC=CC=C1C1C=C1	bullvalene~C1=CC2C3C=CC1C=CC23~96	buta-1,2-dienylbenzene~CC=C=CC1=CC=CC=C1	1-phenyl-1-cyclobutene~C1=CC=C(C2=CCC2)C=C1	bishomocubene~C1=CC2C3C4C1C1C2C3C41	cyclopropylidenemethylbenzene~C1=CC=C(C=C2CC2)C=C1	3,5-dimethylphenylacetylene~C#CC1=CC(C)=CC(C)=C1	2-methylindene~CC1=CC2=CC=CC=C2C1~80~209	6-methyl-1H-indene~CC1=CC2=C(C=CC2)C=C1~~207	1-methyleneindan~C=C1CCC2=CC=CC=C12	triquinacene~C1=CC2C=CC3C=CC1C23	3-phenylcyclobutene~C1=CC=C(C2C=CC2)C=C1	2-butynylbenzene~CC#CCC1=CC=CC=C1	2-methyleneindan~C=C1CC2=CC=CC=C2C1	1,4-dicyclopropylbuta-1,3-diyne~C(C#CC1CC1)#CC1CC1	diisopropenyldiacetylene~C=C(C)C#CC#CC(=C)C	2,3-dihydro-1H-1,3-methanoindene~C1=CC=C2C(=C1)C1CC2C1	4-methyl-1H-indene~CC1=C2C=CCC2=CC=C1~~209	7-methyl-1H-indene~CC1=C2CC=CC2=CC=C1~~209
-C10H12	dicyclopentadiene~C1=CC2C3C=CC(C3)C2C1~32~170	2-butene, 2-phenyl-, (e)- (8ci)~CC=C(C)C1=CC=CC=C1~-23~196	1,2,3,4-tetrahydronaphthalene~C1=CC=C2CCCCC2=C1~-36~207	1-methyl-4-prop-1-en-2-yl-benzene~C=C(C)C1=CC=C(C)C=C1~-20~186	4-ethylstyrene~C=CC1=CC=C(CC)C=C1~-50~192	(2-methylpropenyl)benzene~CC(C)=CC1=CC=CC=C1~-51~189	o-ethylstyrene~C=CC1=CC=CC=C1CC~-76~189	1-methylindan~CC1CCC2=CC=CC=C21~~191	o-isopropenyltoluene~C=C(C)C1=CC=CC=C1C~~177	1-allyl-2-methylbenzene~C=CCC1=CC=CC=C1C~~175	2,4-dimethylstyrene~C=CC1=C(C)C=C(C)C=C1~-63	1-methyl-3-prop-1-en-2-yl-benzene~C=C(C)C1=CC=CC(C)=C1~~185	1-phenylbutene-2~CC=CCC1=CC=CC=C1~~182	p-allyltoluene~C=CCC1=CC=C(C)C=C1~240	4-phenyl-1-butene~C=CCCC1=CC=CC=C1~-70~183	2-methylprop-2-enylbenzene~C=C(C)CC1=CC=CC=C1	3-(allyl)toluene~C=CCC1=CC=CC(C)=C1~~186	2,5-dimethylstyrene~C=CC1=C(C)C=CC(C)=C1~-36	bishomobarrelene~C1=CC2C3CC3C1C1CC21	3-ethylstyrene~C=CC1=CC(CC)=CC=C1~-101~190	but-1-en-2-ylbenzene~C=C(CC)C1=CC=CC=C1~~190	1-ethenyl-3,5-dimethyl-benzene~C=CC1=CC(C)=CC(C)=C1~-60	1-phenyl-1-butene~CCC=CC1=CC=CC=C1~~188	5-methylindan~CC1=CC2=C(C=C1)CCC2	1-ethenyl-2,3-dimethylbenzene~C=CC1=CC=CC(C)=C1C	cyclopropylphenylmethane~C1=CC=C(CC2CC2)C=C1~5~188	2-methyl-2,3-dihydro-1H-indene~CC1CC2=CC=CC=C2C1	2-ethenyl-1,3-dimethyl-benzene~C=CC1=C(C)C=CC=C1C~49	4-ethenyl-1,2-dimethyl-benzene~C=CC1=CC(C)=C(C)C=C1	4-methylindan~CC1=C2CCCC2=CC=C1~86~205	1-phenyl-1-methylcyclopropane~CC1(C2=CC=CC=C2)CC1	1-methyl-2-phenylcyclopropane~CC1CC1C1=CC=CC=C1~~188	1,2,6,7-cyclodecatetraene~C1=CCCC=C=CCCC=1	isotetralin~C1=CCC2=C(C1)CC=CC2~42	cyclobutylbenzene~C1=CC=C(C2CCC2)C=C1	1-methyl-3-prop-1-enyl-benzene~CC=CC1=CC=CC(C)=C1	2,3-dihydro-1H-3a,7a-methanoindene~C1=CC23CCCC2(C=C1)C3	1-cyclopropyl-4-methylbenzene~CC1=CC=C(C2CC2)C=C1~~194	1-cyclopropyl-3-methylbenzene~CC1=CC(C2CC2)=CC=C1	1-cyclopropyl-2-methylbenzene~CC1=CC=CC=C1C1CC1	1-methyl-2-prop-1-enyl-benzene~CC=CC1=CC=CC=C1C	ethylcyclooctatetraene~CCC1=CC=CC=CC=C1
+C10H12	dicyclopentadiene~C1=CC2C3C=CC(C3)C2C1~32~170	1,2,3,4-tetrahydronaphthalene~C1=CC=C2CCCCC2=C1~-36~207	1-methyl-4-prop-1-en-2-yl-benzene~C=C(C)C1=CC=C(C)C=C1~-20~186	4-ethylstyrene~C=CC1=CC=C(CC)C=C1~-50~192	(2-methylpropenyl)benzene~CC(C)=CC1=CC=CC=C1~-51~189	o-ethylstyrene~C=CC1=CC=CC=C1CC~-76~189	1-methylindan~CC1CCC2=CC=CC=C21~~191	o-isopropenyltoluene~C=C(C)C1=CC=CC=C1C~~177	1-allyl-2-methylbenzene~C=CCC1=CC=CC=C1C~~175	2,4-dimethylstyrene~C=CC1=C(C)C=C(C)C=C1~-63	1-methyl-3-prop-1-en-2-yl-benzene~C=C(C)C1=CC=CC(C)=C1~~185	1-phenylbutene-2~CC=CCC1=CC=CC=C1~~182	p-allyltoluene~C=CCC1=CC=C(C)C=C1~240	4-phenyl-1-butene~C=CCCC1=CC=CC=C1~-70~183	2-methylprop-2-enylbenzene~C=C(C)CC1=CC=CC=C1	3-(allyl)toluene~C=CCC1=CC=CC(C)=C1~~186	2,5-dimethylstyrene~C=CC1=C(C)C=CC(C)=C1~-36	bishomobarrelene~C1=CC2C3CC3C1C1CC21	3-ethylstyrene~C=CC1=CC(CC)=CC=C1~-101~190	but-1-en-2-ylbenzene~C=C(CC)C1=CC=CC=C1~~190	1-ethenyl-3,5-dimethyl-benzene~C=CC1=CC(C)=CC(C)=C1~-60	1-phenyl-1-butene~CCC=CC1=CC=CC=C1~~188	5-methylindan~CC1=CC2=C(C=C1)CCC2	1-ethenyl-2,3-dimethylbenzene~C=CC1=CC=CC(C)=C1C	cyclopropylphenylmethane~C1=CC=C(CC2CC2)C=C1~5~188	2-methyl-2,3-dihydro-1H-indene~CC1CC2=CC=CC=C2C1	2-ethenyl-1,3-dimethyl-benzene~C=CC1=C(C)C=CC=C1C~49	4-ethenyl-1,2-dimethyl-benzene~C=CC1=CC(C)=C(C)C=C1	4-methylindan~CC1=C2CCCC2=CC=C1~86~205	1-phenyl-1-methylcyclopropane~CC1(C2=CC=CC=C2)CC1	1-methyl-2-phenylcyclopropane~CC1CC1C1=CC=CC=C1~~188	1,2,6,7-cyclodecatetraene~C1=CCCC=C=CCCC=1	isotetralin~C1=CCC2=C(C1)CC=CC2~42	cyclobutylbenzene~C1=CC=C(C2CCC2)C=C1	1-methyl-3-prop-1-enyl-benzene~CC=CC1=CC=CC(C)=C1	2,3-dihydro-1H-3a,7a-methanoindene~C1=CC23CCCC2(C=C1)C3	1-cyclopropyl-4-methylbenzene~CC1=CC=C(C2CC2)C=C1~~194	1-cyclopropyl-3-methylbenzene~CC1=CC(C2CC2)=CC=C1	1-cyclopropyl-2-methylbenzene~CC1=CC=CC=C1C1CC1	1-methyl-2-prop-1-enyl-benzene~CC=CC1=CC=CC=C1C	ethylcyclooctatetraene~CCC1=CC=CC=CC=C1
 C10H12N2O	Serotonin~NCCC1=CNC2=C1C=C(O)C=C2~168~416
 C10H12O2	Eugenol~C=CCC1=CC(OC)=C(O)C=C1~-8~254
 C10H14	p-cymene~CC1=CC=C(C(C)C)C=C1~-68~177	isobutylbenzene~CC(C)CC1=CC=CC=C1~-52~173	tert-butylbenzene~CC(C)(C)C1=CC=CC=C1~-58~169	sec-butylbenzene~CCC(C)C1=CC=CC=C1~-83~174	m-cymene~CC1=CC(C(C)C)=CC=C1~-64~175	dihydrodicyclopentadiene~C1=CC2C3CCC(C3)C2C1~57	o-cymene~CC1=CC=CC=C1C(C)C~-71~178	1,2-diethylbenzene~CCC1=CC=CC=C1CC~-31~183	m-diethylbenzene~CCC1=CC=CC(CC)=C1~-84~181	1-ethyl-2,3-dimethylbenzene~CCC1=CC=CC(C)=C1C~-49~194	1,4-diethylbenzene~CCC1=CC=C(CC)C=C1~-43~184	1,2,3,4-tetramethylbenzene~CC1=C(C)C(C)=C(C)C=C1~-7~205	5-ethyl-m-xylene~CCC1=CC(C)=CC(C)=C1~-84~184	3-propyltoluene~CCCC1=CC=CC(C)=C1~-82~182	1-ethyl-2,4-dimethylbenzene~CCC1=C(C)C=C(C)C=C1~-63~188	1,2,4,5-tetramethylbenzene~CC1=CC(C)=C(C)C=C1C~79~197	isodurene~CC1=CC(C)=C(C)C(C)=C1~-24~198	4-ethyl-o-xylene~CCC1=CC(C)=C(C)C=C1~-67~189	2-propyltoluene~CCCC1=CC=CC=C1C~-60~185	4-propyltoluene~CCCC1=CC=C(C)C=C1~-64~183	2-ethyl-p-xylene~CCC1=C(C)C=CC(C)=C1~-54~186	2-ethyl-1,3-dimethyl-benzene~CCC1=C(C)C=CC=C1C~-16~190	1,2,3,4-tetramethylfulvene~C=C1C(C)=C(C)C(C)=C1C	butylbenzene~CCCCC1=CC=CC=C1~-88~183	2,3-dihydro-endo-dicyclopentadiene~C1=CC2CC1C1CCCC21	4-methyl-3a,4,7,7a-tetrahydro-1H-indene~CC1C=CCC2CC=CC12	1,5,8-p-menthatriene~C=C(C)C1C=CC(C)=CC1	1,5-decadiyne~C#CCCC#CCCCC	3-cyclopent-2-en-1-ylcyclopentene~C1=CC(C2C=CCC2)CC1	2,8-decadiyne~CC#CCCCCC#CC	1,9-decadiyne~C#CCCCCCCC#C	7-propan-2-ylcyclohepta-1,3,5-triene~CC(C)C1C=CC=CC=C1	4,6-decadiyne~CCCC#CC#CCCC	1,2,3,4,5,8-hexahydronaphthalene~C1=CCC2=C(C1)CCCC2	deca-1,4-diyne~C#CCC#CCCCCC	3,6-dimethylocta-2,6-dien-4-yne~CC=C(C)C#CC(C)=CC	1,3-dehydroadamantane~C1C2CC34CC1CC3(C2)C4	tetrahydrotriquinacene~C1=CC2CCC3CCC1C23
@@ -86,7 +86,6 @@ C2Cl4H4P2	1,2-bis(dichlorophosphino)ethane~ClP(Cl)CCP(Cl)Cl
 C2Cl4H4Si	trichloro(2-chloroethyl)silane~ClCC[Si](Cl)(Cl)Cl~~152	(dichloromethyl)methyldichlorosilane~C[Si](Cl)(Cl)C(Cl)Cl~-43~149	1-chloroethyltrichlorosilane~CC(Cl)[Si](Cl)(Cl)Cl~~136
 C2Cl4H6Si2	1,1,2,2-tetrachloro-1,2-dimethyldisilane~C[Si](Cl)(Cl)[Si](C)(Cl)Cl~~154
 C2Cl4O	tetrachlorooxirane~ClC1(Cl)OC1(Cl)Cl	trichloroacetyl chloride~O=C(Cl)C(Cl)(Cl)Cl~-32~118
-C2Cl4O2	diphosgene~O=C(Cl)OC(Cl)(Cl)Cl~-57~128
 C2Cl5F	pentachlorofluoroethane~FC(Cl)(Cl)C(Cl)(Cl)Cl~101~138
 C2Cl5H	pentachloroethane~ClC(Cl)C(Cl)(Cl)Cl~-29~161
 C2Cl5H2O2P	2,2,2-trichloroethyl phosphorodichloridate~O=P(Cl)(Cl)OCC(Cl)(Cl)Cl
@@ -508,7 +507,7 @@ C3FH3	3-fluoroprop-1-yne~C#CCF
 C3FH3N2	4-fluoro-1H-pyrazole~FC1=CNN=C1
 C3FH5	allyl fluoride~C=CCF~~-7	2-fluoropropene~C=C(C)F~~-24	1-fluoro-1-propene~CC=CF~~-15
 C3FH5O	epifluorohydrin~FCC1CO1~~86	fluoroacetone~CC(=O)CF~~77	2-fluoro-2-propen-1-ol~C=C(F)CO	propanoyl fluoride~CCC(=O)F~~44
-C3FH5O2	methyl fluoroacetate~COC(=O)CF~-35~104	3-fluoropropanoic acid~O=C(O)CCF
+C3FH5O2	3-fluoropropanoic acid~O=C(O)CCF
 C3FH6N3O2	2-fluoroethyl-nitrosourea~NC(=O)N(CCF)N=O
 C3FH7	1-fluoropropane~CCCF~-159~-3	2-fluoropropane~CC(C)F~133
 C3FH7N2O	1-(2-fluoroethyl)urea~NC(=O)NCCF
@@ -624,7 +623,6 @@ C3H7N3O2	glycocyamine~NC(N)=NCC(=O)O~282	N-ethyl-N-nitrosourea~CCN(N=O)C(N)=O~10
 C3H7N3O3	1-(2-hydroxyethyl)-1-nitrosourea~NC(=O)N(CCO)N=O
 C3H7N3O4	alanosine~NC(CN(O)N=O)C(=O)O~186
 C3H7N3OS	acetamidothiourea~CC(=O)NNC(N)=S~157
-C3H7N3S	acetaldehyde,thiosemicarbazone (6ci,7ci,8ci)~CC=NC(=S)NN~136
 C3H7N5	1-methyl-5-methylaminotetrazole~CNC1=NN=NN1C	1-ethyl-1H-tetrazol-5-amine~CCN1N=NN=C1N	N,N-dimethyl-2H-1,2,3,4-tetrazol-5-amine~CN(C)C1=NNN=N1~245
 C3H7NO	N,N-dimethylformamide~CN(C)C=O~-60~153	N-methylacetamide~CNC(C)=O~31~208	acetone oxime~CC(C)=NO~61~133	propionamide~CCC(N)=O~80~213	N-ethylformamide~CCNC=O~~198	isoxazolidine~C1CNOC1	n-propylidenehydroxylamine~CCC=NO~40~132
 C3H7NO2	Alanine~CC(N)C(=O)O~300	sarcosine~CNCC(=O)O~212	urethane~CCOC(N)=O~48~185	lactamide~CC(O)C(N)=O~43	methyl glycinate~COC(=O)CN~196	isopropyl nitrite~CC(C)ON=O~~34	propyl nitrite~CCCON=O~~44	N-(hydroxymethyl)acetamide~CC(=O)NCO~56	N-hydroxy-N-methylacetamide~CC(=O)N(C)O	N-(2-hydroxyethyl)formamide~O=CNCCO	methyl methylcarbamate~CNC(=O)OC~174	N-methoxyacetamide~CONC(C)=O~92	dimethoxymethanimine~COC(=N)OC	2-methoxyacetamide~COCC(N)=O
@@ -651,7 +649,6 @@ C3H8O2	2-methoxyethanol~COCCO~-85~124	Propylene glycol~CC(O)CO~-60~187	dimethoxy
 C3H8O2S	3-mercapto-1,2-propanediol~OCC(O)CS
 C3H8O3	Glycerol~OCC(O)CO~18~289
 C3H8O3S	ethyl methyl sulfite~CCOS(=O)OC~~141
-C3H8O4	acetone peroxides~CC(C)(OO)OO
 C3H8O4S	isopropyl hydrogen sulfate~CC(C)OS(=O)(=O)O~245	ethyl methyl sulfate~CCOS(=O)(=O)OC
 C3H8OS	2-(methylthio)ethanol~CSCCO~~170	3-mercapto-1-propanol~OCCCS	1-mercapto-2-propanol~CC(O)CS
 C3H8OS2	dimercaprol~OCC(S)CS~77~140	1,3-dimercaptopropan-2-ol~OC(CS)CS
@@ -711,13 +708,12 @@ C4Cl2H6O3	methyl 2,2-dichloro-2-methoxyacetate~COC(=O)C(Cl)(Cl)OC	3,3-dichloro-2
 C4Cl2H6Si	divinyldichlorosilane~C=C[Si](Cl)(Cl)C=C~~118	1,1-dichloro-1-silacyclo-3-pentene~Cl[Si]1(Cl)CC=CC1
 C4Cl2H7NSi	dichloro(2-cyanoethyl)methylsilane~C[Si](Cl)(Cl)CCC#N~~216
 C4Cl2H8	2,3-dichlorobutane~CC(Cl)C(C)Cl~-80~118	1,2-dichloro-2-methylpropane~CC(C)(Cl)CCl~~108	1,4-dichlorobutane~ClCCCCCl~-39~155	1,1-dichlorobutane~CCCC(Cl)Cl~~115	1,2-dichlorobutane~CCC(Cl)CCl~~124	isobutylene dichloride~CC(C)C(Cl)Cl~~105	1,3-dichlorobutane~CC(Cl)CCCl~~134	1,3-dichloro-2-methylpropane~CC(CCl)CCl~~136	2,2-dichlorobutane~CCC(C)(Cl)Cl~-74~102
-C4Cl2H8N2O	nitrosobis(2-chloroethyl)amine~O=NN(CCCl)CCCl
 C4Cl2H8O	bis(2-chloroethyl) ether~ClCCOCCCl~-47~178	1,2-dichloroethyl ethyl ether~CCOC(Cl)CCl~~144	1,3-dichloro-2-methyl-2-propanol~CC(O)(CCl)CCl~~174
 C4Cl2H8O2	1,2-bis(chloromethoxy)ethane~ClCOCCOCCl	1,4-dichlorobutane-2,3-diol~OC(CCl)C(O)CCl~126	2,2-dichloro-1,4-butanediol~OCCC(Cl)(Cl)CO~80
 C4Cl2H8S2	bis(2-chloroethyl) disulfide~ClCCSSCCCl
 C4Cl2H8S3	bis(2-chloroethyl)trisulfane~ClCCSSSCCCl
 C4Cl2H8Si	1,1-dichlorosilolane~Cl[Si]1(Cl)CCCC1~140~142	ethylvinyldichlorosilane~C=C[Si](Cl)(Cl)CC~~122	allyl(dichloro)methylsilane~C=CC[Si](C)(Cl)Cl~~120
-C4Cl2H9N	bis(2-chloroethyl)amine~ClCCNCCCl	tert-butyldichloroamine~CC(C)(C)N(Cl)Cl
+C4Cl2H9N	tert-butyldichloroamine~CC(C)(C)N(Cl)Cl
 C4Cl2H9O2P	butyl phosphorodichloridate~CCCCOP(=O)(Cl)Cl
 C4Cl2H9O3P	bis(2-chloroethyl) phosphonate~OP(OCCCl)OCCCl
 C4Cl2H9P	tert-butyldichlorophosphine~CC(C)(C)P(Cl)Cl~46~147
@@ -762,7 +758,7 @@ C4ClF3H4	1-chloro-1,2,2-trifluorocyclobutane~FC1(F)CCC1(F)Cl~~81	1-chloro-3,3,3-
 C4ClF3H6O	ethoxyflurane~CCOC(F)(F)C(F)Cl~~89
 C4ClF3N2	5-chloro-2,4,6-trifluoropyrimidine~FC1=NC(F)=C(Cl)C(F)=N1~~114
 C4ClF4H3	1-chloro-2,2,3,3-tetrafluorocyclobutane~FC1(F)CC(Cl)C1(F)F~~74
-C4ClFH6O2	ethyl chlorofluoroacetate~CCOC(=O)C(F)Cl~~129	2-chloroethyl fluoroacetate~O=C(CF)OCCCl
+C4ClFH6O2	ethyl chlorofluoroacetate~CCOC(=O)C(F)Cl~~129
 C4ClFH8	1-chloro-4-fluorobutane~FCCCCCl~~115	1-chloro-1-fluoro-2-methylpropane~CC(C)C(F)Cl~-69~82
 C4ClH10N	2-chloro-N,N-dimethylethanamine~CN(C)CCCl~~109	N-chloro-2-methylpropan-2-amine~CC(C)(C)NCl
 C4ClH10O2P	diethyl chlorophosphite~CCOP(Cl)OCC~~153
@@ -772,7 +768,6 @@ C4ClH11O3Si	chloromethyltrimethoxysilane~CO[Si](CCl)(OC)OC~~156
 C4ClH11Si	chloromethyltrimethylsilane~C[Si](C)(C)CCl~~98	ethyldimethylchlorosilane~CC[Si](C)(C)Cl~~90
 C4ClH12N2P	bis(dimethylamino)chlorophosphine~CN(C)P(Cl)N(C)C~-33
 C4ClH12NSi	dimethylaminodimethylchlorosilane~CN(C)[Si](C)(C)Cl~~108
-C4ClH2NO2	isoxazole-5-carbonyl chloride~O=C(Cl)C1=CC=NO1
 C4ClH2NOS	1,3-thiazine-6-one-4-ol~O=C1C=C(Cl)N=CS1
 C4ClH3N2	2-chloropyrimidine~ClC1=NC=CC=N1~67~76	2-chloropyrazine~ClC1=NC=CN=C1~100~154
 C4ClH3N2O	5-chloro-2-hydroxypyrimidine~O=C1N=CC(Cl)=CN1~238
@@ -791,7 +786,7 @@ C4ClH5	chloroprene~C=CC(=C)Cl~-130~59	1-chloro-2-butyne~CC#CCCl~~102	1-chlorobut
 C4ClH5N2	3-chloro-5-methyl-1H-pyrazole~CC1=CC(Cl)=NN1	5-chloro-1-methylimidazole~CN1C=NC=C1Cl~~251	4-chloro-1-methyl-1H-imidazole~CN1C=NC(Cl)=C1
 C4ClH5N4	3-chloro-6-hydrazinopyridazine~NN=C1C=CC(Cl)=NN1~136	4-chloro-2,6-diaminopyrimidine~NC1=CC(Cl)=NC(N)=N1~200	6-chloropyrimidine-4,5-diamine~NC1=C(N)C(Cl)=NC=N1~252
 C4ClH5N4O	6-chloro-3-hydroxy-2-iminopyrimidin-4-amine~N=C1N=C(Cl)C=C(N)N1O~193
-C4ClH5O	2-butenoyl chloride~CC=CC(=O)Cl~73~122	2-chlorocrotonaldehyde~CC=C(Cl)C=O~191	methacryloyl chloride~C=C(C)C(=O)Cl~-60~97	cyclopropanecarbonyl chloride~O=C(Cl)C1CC1~78~119	4-chlorobut-2-yn-1-ol~OCC#CCCl
+C4ClH5O	2-butenoyl chloride~CC=CC(=O)Cl~73~122	2-chlorocrotonaldehyde~CC=C(Cl)C=O~191	methacryloyl chloride~C=C(C)C(=O)Cl~-60~97	4-chlorobut-2-yn-1-ol~OCC#CCCl
 C4ClH5O2	methyl 2-chloroacrylate~C=C(Cl)C(=O)OC	allyl chloroformate~C=CCOC(=O)Cl~~110	vinyl chloroacetate~C=COC(=O)CCl	3-chlorobut-2-enoic acid~CC(Cl)=CC(=O)O~94	3-chlorodihydrofuran-2(3H)-one~O=C1OCCC1Cl	methyl 3-chloro-2-propenoate~COC(=O)C=CCl	isopropenyl chloroformate~C=C(C)OC(=O)Cl~~102	2-chlorobut-2-enoic acid~CC=C(Cl)C(=O)O	4-chlorocrotonic acid~O=C(O)C=CCCl
 C4ClH5O2S	(2-chloro-2-oxoethyl) ethanethioate~CC(=O)SCC(=O)Cl
 C4ClH5O3	ethyl chlorooxoacetate~CCOC(=O)C(=O)Cl~157	methyl malonyl chloride~COC(=O)CC(=O)Cl	acetoxyacetyl chloride~CC(=O)OCC(=O)Cl~160	4-(chloromethyl)-1,3-dioxolan-2-one~O=C1OCC(CCl)O1
@@ -818,8 +813,6 @@ C4ClH8O2P	2-chloro-4-methyl-1,3,2-dioxaphosphinane~CC1CCOP(Cl)O1
 C4ClH9	2-chloro-2-methylpropane~CC(C)(C)Cl~-26~51	1-chlorobutane~CCCCCl~-123~78	2-chlorobutane~CCC(C)Cl~-140~68	1-chloro-2-methylpropane~CC(C)CCl~-130~69
 C4ClH9O	4-chloro-1-butanol~OCCCCCl~~84	2-chloroethyl ethyl ether~CCOCCCl~-60~98	1-chloro-2-methyl-2-propanol~CC(C)(O)CCl~-20~128	3-chlorobutan-2-ol~CC(O)C(C)Cl	tert-butyl hypochlorite~CC(C)(C)OCl~~78	1-chloro-1-ethoxyethane~CCOC(C)Cl~~94	1-chloro-3-methoxypropane~COCCCCl~111	1-(chloromethyloxy)propane~CCCOCCl~~109	2-chloro-1-methoxypropane~COCC(C)Cl	1-chlorobutan-2-ol~CCC(O)CCl~~141	4-chloro-2-butanol~CC(O)CCCl	1-chloro-2-methoxypropane~COC(C)CCl	3-chloro-2-methyl-1-propanol~CC(CO)CCl
 C4ClH9O2	chloroacetaldehyde dimethyl acetal~COC(CCl)OC~~128	2-methoxyethoxymethyl chloride~COCCOCCl~201	2-(2-chloroethoxy)ethanol~OCCOCCCl~~194	3-chloro-2-methylpropane-1,2-diol~CC(O)(CO)CCl
-C4ClH9OS	half mustard gas~OCCSCCCl~~44
-C4ClH9S	2-chloroethyl ethyl sulfide~CCSCCCl~~157
 C4ClH9Si	chloroethenyldimethylsilane~C=C[Si](C)(C)Cl~~82	1-chloro-1-methylsiletane~C[Si]1(Cl)CCC1
 C4ClHN2	2-chlorobut-2-enedinitrile~N#CC=C(Cl)C#N
 C4ClHO3	2-chloro maleic anhydride~O=C1C=C(Cl)C(=O)O1~33~196
@@ -830,7 +823,7 @@ C4F2H2N2	2,4-difluoropyrimidine~FC1=NC(F)=NC=C1	4,6-difluoropyrimidine~FC1=CC(F)
 C4F2H4NP	difluoro-pyrrol-1-yl-phosphane~FP(F)N1C=CC=C1
 C4F2H4O3	fluoroacetic anhydride~O=C(CF)OC(=O)CF
 C4F2H4O4	2,2-difluorobutanedioic acid~O=C(O)CC(F)(F)C(=O)O~144
-C4F2H6O2	ethyl difluoroacetate~CCOC(=O)C(F)F~~100	2,2-difluoroethyl acetate~CC(=O)OCC(F)F~~105	2-fluoroethyl fluoroacetate~O=C(CF)OCCF~~86
+C4F2H6O2	ethyl difluoroacetate~CCOC(=O)C(F)F~~100	2,2-difluoroethyl acetate~CC(=O)OCC(F)F~~105
 C4F2H6Si	1,1-difluoro-1-silacyclo-3-pentene~F[Si]1(F)CC=CC1
 C4F2H7NO	2,2-difluoro-N,N-dimethylacetamide~CN(C)C(=O)C(F)F
 C4F2H8	1,4-difluorobutane~FCCCCF~~78	1,1-difluoro-2-methylpropane~CC(C)C(F)F	2,2-difluorobutane~CCC(C)(F)F~-114~31
@@ -875,7 +868,6 @@ C4F5H5S	3,3,4,4,4-pentafluorobutane-1-thiol~FC(F)(F)C(F)(F)CCS
 C4F6	hexafluoro-2-butyne~FC(F)(F)C#CC(F)(F)F~-117~-25	hexafluorocyclobutene~FC1=C(F)C(F)(F)C1(F)F~-60~2	hexafluoro-1,3-butadiene~FC(F)=C(F)C(F)=C(F)F~-132~5
 C4F6H2	1,1,1,4,4,4-hexafluoro-2-butene~FC(F)(F)C=CC(F)(F)F~~33
 C4FH	1-fluorobuta-1,3-diyne~C#CC#CF
-C4FH10O3P	diethyl fluorophosphate~CCOP(=O)(F)OCC~~172
 C4FH12N2P	bis(dimethylamino)fluorophosphine~CN(C)P(F)N(C)C
 C4FH3N2	2-fluoropyrimidine~FC1=NC=CC=N1~18
 C4FH3N2O	5-fluoro-4-hydroxypyrimidine~O=C1NC=NC=C1F~204	5-fluoropyrimidin-2-ol~O=C1N=CC(F)=CN1
@@ -887,7 +879,7 @@ C4FH6N	4-fluorobutanenitrile~N#CCCCF
 C4FH6NO	3-fluoropropyl isocyanate~O=C=NCCCF
 C4FH7N2O3	2-fluoroethyl methyl(nitroso)carbamate~CN(N=O)C(=O)OCCF
 C4FH7O	2-methylpropanoyl fluoride~CC(C)C(=O)F~~62	4-fluorobutanal~O=CCCCF	butanoyl fluoride~CCCC(=O)F~~67
-C4FH7O2	ethyl fluoroacetate~CCOC(=O)CF~~120	2-fluoroethyl acetate~CC(=O)OCCF~~119	4-fluorobutanoic acid~O=C(O)CCCF	isopropyl fluoromethanoate~CC(C)OC(=O)F~~82
+C4FH7O2	2-fluoroethyl acetate~CC(=O)OCCF~~119	4-fluorobutanoic acid~O=C(O)CCCF	isopropyl fluoromethanoate~CC(C)OC(=O)F~~82
 C4FH9	1-fluorobutane~CCCCF~-134~31	2-fluorobutane~CCC(C)F~-121~23	2-fluoro-2-methylpropane~CC(C)(C)F~-77~12
 C4FH9N2O	1-(2-fluoroethyl)-3-methylurea~CNC(=O)NCCF
 C4FH9O	4-fluoro-1-butanol~OCCCCF
@@ -1183,7 +1175,7 @@ C5ClH3N2O2	5-chloro-2-pyrazinecarboxylic acid~O=C(O)C1=CN=C(Cl)C=N1~153
 C5ClH3N4	6-chloropurine~ClC1=C2NC=NC2=NC=N1~176	2-chloropurine~ClC1=NC=C2NC=NC2=N1
 C5ClH3O2	2-furoyl chloride~O=C(Cl)C1=CC=CO1~-1~173
 C5ClH3O2S	5-chlorothiophene-2-carboxylic acid~O=C(O)C1=CC=C(Cl)S1~146	3-chlorothiophene-2-carboxylic acid~O=C(O)C1=C(Cl)C=CS1~186
-C5ClH3OS	5-chlorothiophene-2-carbaldehyde~O=CC1=CC=C(Cl)S1	2-thiophenecarbonyl chloride~O=C(Cl)C1=CC=CS1~~280
+C5ClH3OS	5-chlorothiophene-2-carbaldehyde~O=CC1=CC=C(Cl)S1
 C5ClH4N	2-chloropyridine~ClC1=CC=CC=N1~-46~170	3-chloropyridine~ClC1=CC=CN=C1~135~151	4-chloropyridine~ClC1=CC=NC=C1~-43~151
 C5ClH4N3O	4-amino-6-chloropyrimidine-5-carboxaldehyde~NC1=C(C=O)C(Cl)=NC=N1
 C5ClH4NO	2-chloro-4(1H)-pyridinone~OC1=CC(Cl)=NC=C1~171	6-chloropyridin-2-ol~O=C1C=CC=C(Cl)N1~129	5-chloro-2-hydroxypyridine~O=C1C=CC(Cl)=CN1~163	5-chloro-3-hydroxypyridine~OC1=CC(Cl)=CN=C1~158	2-chloro-3-hydroxypyridine~OC1=CC=CN=C1Cl~165
@@ -1193,7 +1185,7 @@ C5ClH5N2O2	6-(chloromethyl)uracil~O=C1C=C(CCl)NC(=O)N1~208	6-chloro-1-methylurac
 C5ClH5N2S	4-chloro-2-methylthiopyrimidine~CSC1=NC=CC(Cl)=N1~-2
 C5ClH5O	2-(chloromethyl)furan~ClCC1=CC=CO1	3-(chloromethyl)furan~ClCC1=COC=C1
 C5ClH5O2	2-butyn-1-yl chloroformate~CC#CCOC(=O)Cl	3-butyn-1-yl chloroformate~C#CCCOC(=O)Cl
-C5ClH5O3	3-chloro-5-hydroxy-4-methyl-2(5H)-furanone~CC1=C(Cl)C(=O)OC1O	5-oxooxolane-2-carbonyl chloride~O=C1CCC(C(=O)Cl)O1	2-chloro-3-methyl-4-oxobutenoic acid~CC(C=O)=C(Cl)C(=O)O
+C5ClH5O3	3-chloro-5-hydroxy-4-methyl-2(5H)-furanone~CC1=C(Cl)C(=O)OC1O	2-chloro-3-methyl-4-oxobutenoic acid~CC(C=O)=C(Cl)C(=O)O
 C5ClH5S	2-(chloromethyl)thiophene~ClCC1=CC=CS1	2-chloro-5-methylthiophene~CC1=CC=C(Cl)S1	2-chloro-3-methylthiophene~CC1=C(Cl)SC=C1~155
 C5ClH6N3	2-amino-4-chloro-6-methylpyrimidine~CC1=CC(Cl)=NC(N)=N1~182	5-chloropyridine-2,3-diamine~NC1=C(N)N=CC(Cl)=C1~172
 C5ClH6N3O	2-amino-4-chloro-6-methoxypyrimidine~COC1=NC(N)=NC(Cl)=C1~165
@@ -1204,14 +1196,14 @@ C5ClH7N2	5-chloro-1,3-dimethylpyrazole~CC1=NN(C)C(Cl)=C1~~158	4-chloro-3,5-dimet
 C5ClH7N2O	2-chloro-N-(2-cyanoethyl)acetamide~N#CCCNC(=O)CCl
 C5ClH7N2O2	1-chloroacetyl-3-pyrazolidinone~O=C1CCN(C(=O)CCl)N1	1-chloro-5,5-dimethylimidazolidine-2,4-dione~CC1(C)C(=O)NC(=O)N1Cl~150
 C5ClH7N4	6-chloro-n4-methyl-4,5-pyrimidinediamine~CNC1=NC=NC(Cl)=C1N
-C5ClH7O	2-chlorocyclopentanone~O=C1CCCC1Cl	3,3-dimethylacryloyl chloride~CC(C)=CC(=O)Cl~~146	cyclobutanecarbonyl chloride~O=C(Cl)C1CCC1~152	5-chloropent-1-en-3-one~C=CC(=O)CCCl	4-pentenoyl chloride~C=CCCC(=O)Cl~~132
+C5ClH7O	2-chlorocyclopentanone~O=C1CCCC1Cl	3,3-dimethylacryloyl chloride~CC(C)=CC(=O)Cl~~146	5-chloropent-1-en-3-one~C=CC(=O)CCCl	4-pentenoyl chloride~C=CCCC(=O)Cl~~132
 C5ClH7O2	2-chloroethyl acrylate~C=CC(=O)OCCCl	3-chloroacetylacetone~CC(=O)C(Cl)C(C)=O~43~152	5-(chloromethyl)dihydrofuran-2(3H)-one~O=C1CCC(CCl)O1	ethyl 2-chloroacrylate~C=C(Cl)C(=O)OCC	allyl chloroacetate~C=CCOC(=O)CCl~~145	2-methylprop-2-enyl carbonochloridate~C=C(C)COC(=O)Cl~~130	3-butenyl chloroformate~C=CCCOC(=O)Cl	methyl (e)-2-chlorobut-2-enoate~CC=C(Cl)C(=O)OC	cyclobutyl chloroformate~O=C(Cl)OC1CCC1
 C5ClH7O3	ethyl (chloroformyl)acetate~CCOC(=O)CC(=O)Cl	methyl 4-chloroacetoacetate~COC(=O)CC(=O)CCl	methyl 4-chloro-4-oxobutanoate~COC(=O)CCC(=O)Cl~175	1-acetoxy-3-chloroacetone~CC(=O)OCC(=O)CCl	methyl 2-chloroacetoacetate~COC(=O)C(Cl)C(C)=O~~137	2-acetoxypropionyl chloride~CC(=O)OC(C)C(=O)Cl
 C5ClH7O4	dimethyl chloromalonate~COC(=O)C(Cl)C(=O)OC
 C5ClH8N	5-chlorovaleronitrile~N#CCCCCCl	2-chloro-3-methylbutanenitrile~CC(C)C(Cl)C#N
 C5ClH8N3O	1-isopropylchlorohydroxytriazole~CC(C)N1NC(=O)N=C1Cl	1-(2-chloroethyl)-3-(cyanomethyl)urea~N#CCNC(=O)NCCCl
-C5ClH8NO	1-pyrrolidinecarbonyl chloride~O=C(Cl)N1CCCC1	1-(chloromethyl)pyrrolidin-2-one~O=C1CCCN1CCl
-C5ClH8NO2	2-chloro-N-methyl-3-oxobutanamide~CNC(=O)C(Cl)C(C)=O~80	4-morpholinecarbonyl chloride~O=C(Cl)N1CCOCC1	3-chloro-4,4-dimethyl-2-oxazolidinone~CC1(C)COC(=O)N1Cl
+C5ClH8NO	1-(chloromethyl)pyrrolidin-2-one~O=C1CCCN1CCl
+C5ClH8NO2	2-chloro-N-methyl-3-oxobutanamide~CNC(=O)C(Cl)C(C)=O~80	3-chloro-4,4-dimethyl-2-oxazolidinone~CC1(C)COC(=O)N1Cl
 C5ClH8NO3	N-chloroacetyl urethane~CCOC(=O)NC(=O)CCl
 C5ClH9	1-chloro-3-methyl-2-butene~CC(C)=CCCl~~109	chlorocyclopentane~ClC1CCCC1~342	1-chloro-3-methyl-1-butene~CC(C)C=CCl	4-chloro-2-pentene~CC=CC(C)Cl	2-chloro-2-pentene~CCC=C(C)Cl	2-chloro-3-methyl-2-butene~CC(C)=C(C)Cl	2-chloro-3-methylbut-1-ene~C=C(Cl)C(C)C~~77	3-chloro-2-methyl-1-butene~C=C(C)C(C)Cl~~94	3-chloro-3-methyl-1-butene~C=CC(C)(C)Cl	4-chloro-1-pentene~C=CCC(C)Cl	2-chloro-1-pentene~C=C(Cl)CCC	5-chloro-1-pentene~C=CCCCCl~~105	4-chloro-3-methyl-1-butene~C=CC(C)CCl	chloro-2-methyl-butene~CCC(C)=CCl	3-chloropent-1-ene~C=CC(Cl)CC	1-chloro-2-methyl-2-butene~CC=C(C)CCl
 C5ClH9N2O	4-chloronitrosopiperidine~O=NN1CCC(Cl)CC1	3-chloronitrosopiperidine~O=NN1CCCC(Cl)C1
@@ -1351,7 +1343,6 @@ C5H14OSi	2-(trimethylsilyl)ethanol~C[Si](C)(C)CCO	(methoxymethyl)trimethylsilane
 C5H14P2	bis(dimethylphosphino)methane~CP(C)CP(C)C
 C5H14SSi	(ethylthio)trimethylsilane~CCS[Si](C)(C)C
 C5H14Si	ethyltrimethylsilane~CC[Si](C)(C)C~~63	pentylsilane~CCCCC[SiH3]
-C5H15N2P	phosphonous diamide,pentamethyl- (7ci,8ci,9ci)~CN(C)C(P)N(C)C~-52~141
 C5H15N3	N-(2-aminoethyl)-1,3-propanediamine~NCCCNCCN
 C5H15NOSi	(2-aminoethoxy)trimethylsilane~C[Si](C)(C)OCCN~~134
 C5H15NSi	N,N-dimethyltrimethylsilylamine~CN(C)[Si](C)(C)C~~86
@@ -1487,7 +1478,6 @@ C6Cl2H12	2,2-dichloro-3,3-dimethylbutane~CC(C)(C)C(C)(Cl)Cl~150	1,6-dichlorohexa
 C6Cl2H12O	bis(2-chloro-1-methylethyl) ether~CC(CCl)OC(C)CCl~-99~184	1,1'-oxybis(3-chloropropane)~ClCCCOCCCCl~~205	bis(2-chloroisopropyl)ether~CC(C)(Cl)OC(C)(C)Cl~2~187	bis(2-chloropropyl)ether~CC(Cl)COCC(C)Cl
 C6Cl2H12O2	1,2-bis(2-chloroethoxy)ethane~ClCCOCCOCCCl~-31~214	di(2-chloroethyl)acetal~CC(OCCCl)OCCCl~~195	2,2-dichloro-1,1-diethoxyethane~CCOC(OCC)C(Cl)Cl~~184
 C6Cl2H12S	bis(3-chloropropyl)sulfide~ClCCCSCCCCl
-C6Cl2H12S2	sesquimustard~ClCCSCCSCCCl~54
 C6Cl2H12Si2	bis(chlorodimethylsilyl)acetylene~C[Si](C)(Cl)C#C[Si](C)(C)Cl
 C6Cl2H13N	bis(2-chloroethyl)ethylamine~CCN(CCCl)CCCl~-34~194
 C6Cl2H14Si	dichlorodipropylsilane~CCC[Si](Cl)(Cl)CCC~~176	amylmethyldichlorosilane~CCCCC[Si](C)(Cl)Cl~~170
@@ -1526,7 +1516,6 @@ C6Cl4H2	1,2,4,5-tetrachlorobenzene~ClC1=CC(Cl)=C(Cl)C=C1Cl~139~247	1,2,3,4-tetra
 C6ClF2H3	2-chloro-1,3-difluorobenzene~FC1=CC=CC(F)=C1Cl	1-chloro-3,4-difluorobenzene~FC1=C(F)C=C(Cl)C=C1~~127	1-chloro-3,5-difluorobenzene~FC1=CC(F)=CC(Cl)=C1	1-chloro-2,5-difluorobenzene~FC1=CC(Cl)=C(F)C=C1	1-chloro-2,4-difluorobenzene~FC1=CC(F)=C(Cl)C=C1~127~127
 C6ClF2H4N	2-chloro-3,6-difluorobenzenamine~NC1=C(F)C=CC(F)=C1Cl~29	2-chloro-4,6-difluoroaniline~NC1=C(F)C=C(F)C=C1Cl~30
 C6ClF3H2	1-chloro-2,3,4-trifluorobenzene~FC1=C(F)C(F)=C(Cl)C=C1	2-chloro-1,3,5-trifluorobenzene~FC1=CC(F)=C(Cl)C(F)=C1	1-chloro-2,4,5-trifluorobenzene~FC1=CC(F)=C(Cl)C=C1F	2-chloro-1,3,4-trifluorobenzene~FC1=C(F)C(Cl)=C(F)C=C1
-C6ClFH10O2	butyl 2-chloro-2-fluoroacetate~CCCCOC(=O)C(F)Cl
 C6ClFH12	6-fluorohexyl chloride~FCCCCCCCl~~168
 C6ClFH4	1-chloro-2-fluorobenzene~FC1=CC=CC=C1Cl~-43~138	1-chloro-4-fluorobenzene~FC1=CC=C(Cl)C=C1~-27~130	1-chloro-3-fluorobenzene~FC1=CC(Cl)=CC=C1~~128
 C6ClFH4O	2-chloro-4-fluorophenol~OC1=C(Cl)C=C(F)C=C1~22	2-chloro-6-fluorophenol~OC1=C(F)C=CC=C1Cl~65	4-chloro-2-fluorophenol~OC1=C(F)C=C(Cl)C=C1	3-chloro-4-fluorophenol~OC1=CC(Cl)=C(F)C=C1~41	4-chloro-3-fluorophenol~OC1=CC(F)=C(Cl)C=C1~52	2-chloro-5-fluorophenol~OC1=C(Cl)C=CC(F)=C1
@@ -1565,7 +1554,7 @@ C6ClH4NO2	2-chloronicotinic acid~O=C(O)C1=CC=CN=C1Cl~190	2-chloroisonicotinic ac
 C6ClH4O2P	o-phenylene phosphorochloridite~ClP1OC2=CC=CC=C2O1~30
 C6ClH5	chlorobenzene~ClC1=CC=CC=C1~-45~132
 C6ClH5N2O	6-chloronicotinamide~N=C(O)C1=CN=C(Cl)C=C1~214	2-chloronicotinamide~NC(=O)C1=CC=CN=C1Cl~164
-C6ClH5O	4-chlorophenol~OC1=CC=C(Cl)C=C1~43~219	2-chlorophenol~OC1=CC=CC=C1Cl~8~173	3-chlorophenol~OC1=CC(Cl)=CC=C1~32~210	cyclopentadiene-5-carbonyl chloride~O=C(Cl)C1C=CC=C1
+C6ClH5O	4-chlorophenol~OC1=CC=C(Cl)C=C1~43~219	2-chlorophenol~OC1=CC=CC=C1Cl~8~173	3-chlorophenol~OC1=CC(Cl)=CC=C1~32~210
 C6ClH5O2	chlorohydroquinone~OC1=CC(Cl)=C(O)C=C1~108~263	4-chlororesorcinol~OC1=CC(O)=C(Cl)C=C1~107~257	3-chlorobenzene-1,2-diol~OC1=C(O)C(Cl)=CC=C1~48	4-chlorobenzene-1,2-diol~OC1=C(O)C=C(Cl)C=C1~90	5-chlororesorcinol~OC1=CC(O)=CC(Cl)=C1
 C6ClH5O3	chlorokojic acid~O=C1C=C(CCl)OC=C1O~166
 C6ClH5OS	2-acetyl-5-chlorothiophene~CC(=O)C1=CC=C(Cl)S1~52	2-thiopheneacetyl chloride~O=C(Cl)CC1=CC=CS1
@@ -1582,7 +1571,7 @@ C6ClH8NO2	1-(2-chloroethyl)pyrrolidine-2,5-dione~O=C1CCC(=O)N1CCCl
 C6ClH8NS	clomethiazole~CC1=C(CCCl)SC=N1~128
 C6ClH9	3-chlorocyclohexene~ClC1C=CCCC1	1-chlorocyclohexene~ClC1=CCCCC1~~140	6-chlorohex-1-yne~C#CCCCCCl~~144	3-chloro-3-methylpent-1-yne~C#CC(C)(Cl)CC	4-chloro-4-methylpent-2-yne~CC#CC(C)(C)Cl
 C6ClH9N2	5-chloro-1-ethyl-2-methylimidazole~CCN1C(Cl)=CN=C1C
-C6ClH9O	2-chlorocyclohexanone~O=C1CCCCC1Cl~23	cyclopentanecarbonyl chloride~O=C(Cl)C1CCCC1~~161	2-methylpent-2-enoyl chloride~CCC=C(C)C(=O)Cl
+C6ClH9O	2-chlorocyclohexanone~O=C1CCCCC1Cl~23	2-methylpent-2-enoyl chloride~CCC=C(C)C(=O)Cl
 C6ClH9O2	2-chloroethyl methacrylate~C=C(C)C(=O)OCCCl~-38	allyl 2-chloropropanoate~C=CCOC(=O)C(C)Cl	ethyl 3-chlorobut-2-enoate~CCOC(=O)C=C(C)Cl
 C6ClH9O2S	2-methyl-3-(acetylthio)propionyl chloride~CC(=O)SCC(C)C(=O)Cl	2-mercapto-2-methyl-4-oxopentanoyl chloride~CC(=O)CC(C)(S)C(=O)Cl
 C6ClH9O3	ethyl 2-chloroacetoacetate~CCOC(=O)C(Cl)C(C)=O	2-acetoxyisobutyryl chloride~CC(=O)OC(C)(C)C(=O)Cl	ethyl 4-chloroacetoacetate~CCOC(=O)CC(=O)CCl~-8	methyl 4-(chloroformyl)butyrate~COC(=O)CCCC(=O)Cl	ethyl 3-(chloroformyl)propionate~CCOC(=O)CCC(=O)Cl	3-chloro-2-hydroxypropyl acrylate~C=CC(=O)OCC(O)CCl	2-chloroethyl 3-oxobutanoate~CC(=O)CC(=O)OCCCl~~198	methyl (e)-4-chloro-3-methoxy-2-butenoate~COC(=O)C=C(CCl)OC
@@ -1654,10 +1643,10 @@ C6H11NS2	allyl dimethyldithiocarbamate~C=CCSC(=S)N(C)C
 C6H11NSSi	2-(trimethylsilyl)thiazole~C[Si](C)(C)C1=NC=CS1
 C6H11O3P	trimethylolpropane phosphite~CCC12COP(OC1)OC2~54	bis(prop-2-enyl) hydrogen phosphite~C=CCOP(O)OCC=C
 C6H11P	3,3-dimethylbut-1-ynylphosphane~CC(C)(C)C#CP
-C6H12	4-methyl-2-pentene~CC=CC(C)C~-135~56	3-hexene, cis- (6ci)~CCC=CCC~-139~66	3-methyl-2-pentene~CC=C(C)CC~-138~68	Cyclohexane~C1CCCCC1~7~81	2-hexene~CC=CCCC~-98~68	1-hexene~C=CCCCC~-140~63	3,3-dimethyl-1-butene~C=CC(C)(C)C~-115~41	4-methyl-1-pentene~C=CCC(C)C~-154~54	2-methyl-2-pentene~CCC=C(C)C~-135~67	3-methyl-1-pentene~C=CC(C)CC~-154~54	2,3-dimethyl-2-butene~CC(C)=C(C)C~-74~73	2-ethyl-1-butene~C=C(CC)CC~-132~65	2-methyl-1-pentene~C=C(C)CCC~-136~62	1-ethyl-2-methylcyclopropane~CCC1CC1C~~67	methylcyclopentane~CC1CCCC1~-142~72	2,3-dimethyl-1-butene~C=C(C)C(C)C~-157~56	1,1,2-trimethylcyclopropane~CC1CC1(C)C~-138~53	propylcyclopropane~CCCC1CC1~68~69	propan-2-ylcyclopropane~CC(C)C1CC1~-113~58	ethylcyclobutane~CCC1CCC1~-143~70	1,2-dimethylcyclobutane~CC1CCC1C~-122~57
+C6H12	4-methyl-2-pentene~CC=CC(C)C~-135~56	3-methyl-2-pentene~CC=C(C)CC~-138~68	Cyclohexane~C1CCCCC1~7~81	2-hexene~CC=CCCC~-98~68	1-hexene~C=CCCCC~-140~63	3,3-dimethyl-1-butene~C=CC(C)(C)C~-115~41	4-methyl-1-pentene~C=CCC(C)C~-154~54	2-methyl-2-pentene~CCC=C(C)C~-135~67	3-methyl-1-pentene~C=CC(C)CC~-154~54	2,3-dimethyl-2-butene~CC(C)=C(C)C~-74~73	2-ethyl-1-butene~C=C(CC)CC~-132~65	2-methyl-1-pentene~C=C(C)CCC~-136~62	1-ethyl-2-methylcyclopropane~CCC1CC1C~~67	methylcyclopentane~CC1CCCC1~-142~72	2,3-dimethyl-1-butene~C=C(C)C(C)C~-157~56	1,1,2-trimethylcyclopropane~CC1CC1(C)C~-138~53	propylcyclopropane~CCCC1CC1~68~69	propan-2-ylcyclopropane~CC(C)C1CC1~-113~58	ethylcyclobutane~CCC1CCC1~-143~70	1,2-dimethylcyclobutane~CC1CCC1C~-122~57
 C6H12N2	triethylenediamine~C1CN2CCN1CC2~160~174	6-aminohexanenitrile~N#CCCCCCN~-31~236	diethylaminoacetonitrile~CCN(CC)CC#N~~169	diallylhydrazine~C=CCN(N)CC=C	N-(propan-2-ylideneamino)propan-2-imine~CC(C)=NN=C(C)C~-12~133	1,2-dimethyl-1,4,5,6-tetrahydropyrimidine~CC1=NCCCN1C	3-(propylamino)propionitrile~CCCNCCC#N	2-ethyl-5-methyl-4,5-dihydro-1H-imidazole~CCC1=NCC(C)N1	(butylamino)acetonitrile~CCCCNCC#N	3-(isopropylamino)propanenitrile~CC(C)NCCC#N	propanal azine~CCC=NN=CCC~~137	1,2-dimethyl-3,6-dihydropyridazine~CN1CC=CCN1C	2-N,3-N-dimethylbutane-2,3-diimine~CN=C(C)C(C)=NC	tetramethyldiazetine~CC1(C)N=NC1(C)C	1,1-biazetidine~C1CN(N2CCC2)C1	2-amino-2-methylpentanenitrile~CCCC(C)(N)C#N
 C6H12N2O	3-aminoazepan-2-one~NC1CCCCNC1=O~68	1,3-dimethyl-1,3-diazinan-2-one~CN1CCCN(C)C1=O~-23	1-acetylpiperazine~CC(=O)N1CCNCC1~219	3-acetamidopyrrolidine~CC(=O)NC1CCNC1	isonipecotamide~NC(=O)C1CCNCC1~138	1-nitrosoazepane~O=NN1CCCCCC1	2-methylnitrosopiperidine~CC1CCCCN1N=O~142	nipecotamide~NC(=O)C1CCCNC1~112	1-methyl-1,4-diazepan-5-one~CN1CCNC(=O)CC1	1-piperidinecarboxamide~NC(=O)N1CCCCC1~98	3-methylnitrosopiperidine~CC1CCCN(N=O)C1~102	4-methyl-1-nitroso-piperidine~CC1CCN(N=O)CC1	piperidine-2-carboxamide~NC(=O)C1CCCCN1	2,5-dimethyl-N-nitrosopyrrolidine~CC1CCC(C)N1N=O	2-amino-1-cyclopentanecarboxamide~NC(=O)C1CCCC1N
-C6H12N2O2	N,n′-diacetylethylenediamine~CC(O)=NCCN=C(C)O~175	dmnm~CC1CN(N=O)CC(C)O1	oppn~CCCN(CC(C)=O)N=O	N-acetyl-l-alanine methylamide~CNC(=O)C(C)NC(C)=O	adipamide~NC(=O)CCCCC(N)=O~226	N-nitroso-n-propylpropionamide~CCCN(N=O)C(=O)CC	N,N,N',N'-tetramethylethanediamide~CN(C)C(=O)C(=O)N(C)C~216	N-(1-acetamidoethyl)ethanamide~CC(=O)NC(C)NC(C)=O~170	methyl piperazine-1-carboxylate~COC(=O)N1CCNCC1	N,N'-diethyloxamide~CCNC(=O)C(=O)NCC~175	diethyl ethanediimidate~CCOC(=N)C(=N)OCC
+C6H12N2O2	N,N′-diacetylethylenediamine~CC(O)=NCCN=C(C)O~175	dmnm~CC1CN(N=O)CC(C)O1	oppn~CCCN(CC(C)=O)N=O	N-acetyl-l-alanine methylamide~CNC(=O)C(C)NC(C)=O	adipamide~NC(=O)CCCCC(N)=O~226	N-nitroso-n-propylpropionamide~CCCN(N=O)C(=O)CC	N,N,N',N'-tetramethylethanediamide~CN(C)C(=O)C(=O)N(C)C~216	N-(1-acetamidoethyl)ethanamide~CC(=O)NC(C)NC(C)=O~170	methyl piperazine-1-carboxylate~COC(=O)N1CCNCC1	N,N'-diethyloxamide~CCNC(=O)C(=O)NCC~175	diethyl ethanediimidate~CCOC(=N)C(=N)OCC
 C6H12N2OS	N-nitrosopropylthiazolidine~CC(C)C1SCCN1N=O
 C6H12N2S	3-isothiocyanato-N,N-dimethyl-propan-1-amine~CN(C)CCCN=C=S	1-methyl-3-(2-methylprop-2-enyl)thiourea~C=C(C)CNC(=S)NC~64	N-allyl-N'-ethylthiourea~C=CCNC(=S)NCC	N,N'-dimethyltrimethylenethiourea~CN1CCCN(C)C1=S~78
 C6H12N2S2	N,N,N',N'-tetramethyldithiooxamide~CN(C)C(=S)C(=S)N(C)C
@@ -1715,7 +1704,7 @@ C6H14OS	4-mercapto-4-methyl-2-pentanol~CC(O)CC(C)(C)S	3-mercaptohexanol~CCCC(S)C
 C6H14OS2	1,3-bis(methylthio)-2-methoxypropane~COC(CSC)CSC
 C6H14OSi	isopropenyloxytrimethylsilane~C=C(C)O[Si](C)(C)C~42~94	ethoxydimethylvinylsilane~C=C[Si](C)(C)OCC~~99	allyloxytrimethylsilane~C=CCO[Si](C)(C)C~98~101	3-(trimethylsilyl)allyl alcohol~C[Si](C)(C)C=CCO	2,2-dimethyl-1,2-oxasilinane~C[Si]1(C)CCCCO1~124	trimethyl(prop-1-enoxy)silane~CC=CO[Si](C)(C)C~~100
 C6H14S	propyl sulfide~CCCSCCC~-103~143	2-(ethylthio)butane~CCSC(C)CC~132~134	butyl ethyl sulfide~CCCCSCC~-95~144	isopropyl sulfide~CC(C)SC(C)C~-78~120	1-hexanethiol~CCCCCCS~-81~153	amyl methyl sulfide~CCCCCSC~-94~148	tert-butyl ethyl sulfide~CCSC(C)(C)C~-86~120	isopropyl n-propyl sulfide~CCCSC(C)C~~132	5-methyl-2-thiahexane~CSCCC(C)C	2-methyl-2-pentanethiol~CCCC(C)(C)S~~125	ethyl isobutyl sulfide~CCSCC(C)C~~134	3-hexanethiol~CCCC(S)CC~~57	2-methylpentane-3-thiol~CCC(S)C(C)C~~136	3-methylpentane-3-thiol~CCC(C)(S)CC	2,3-dimethyl-2-butanethiol~CC(C)C(C)(C)S~~126	4,4-dimethyl-2-thiapentane~CSCC(C)(C)C	3-methyl-2-thiahexane~CCCC(C)SC~~136	3,4-dimethyl-2-thiapentane~CSC(C)C(C)C	2-methyl-1-pentanethiol~CCCC(C)CS~~144	2-hexanethiol~CCCCC(C)S~-147~139	4-methyl-1-pentanethiol~CC(C)CCCS~~145	4-methyl-2-thiahexane~CCC(C)CSC
-C6H14S2	disulfide, tert-butyl ethyl (6ci,7ci,8ci)~CCSSC(C)(C)C~-67~175	propyl disulfide~CCCSSCCC~-85~196	methyl pentyl disulfide~CCCCCSSC	isopropyl disulfide~CC(C)SSC(C)C~-69~177	3,6-dithiaoctane~CCSCCSCC~180~217	1,6-hexanedithiol~SCCCCCCS~-21~237	acetaldehyde diethyl mercaptal~CCSC(C)SCC	isopropyl propyl disulfide~CCCSSC(C)C~~132	2,7-dithiaoctane~CSCCCCSC	ethyl n-butyl disulphide~CCCCSSCC~-95~144
+C6H14S2	propyl disulfide~CCCSSCCC~-85~196	methyl pentyl disulfide~CCCCCSSC	isopropyl disulfide~CC(C)SSC(C)C~-69~177	3,6-dithiaoctane~CCSCCSCC~180~217	1,6-hexanedithiol~SCCCCCCS~-21~237	acetaldehyde diethyl mercaptal~CCSC(C)SCC	isopropyl propyl disulfide~CCCSSC(C)C~~132	2,7-dithiaoctane~CSCCCCSC	ethyl n-butyl disulphide~CCCCSSCC~-95~144
 C6H14S3	dipropyl trisulfide~CCCSSSCCC
 C6H14S4	dipropyl tetrasulfide~CCCSSSSCCC~~127
 C6H14Si	allyltrimethylsilane~C=CC[Si](C)(C)C~~85	1,1-dimethyl-1-silacyclopentane~C[Si]1(C)CCCC1	1,1,3-trimethylsiletane~CC1C[Si](C)(C)C1~~96	1,1,2-trimethyl-1-silacyclobutane~CC1CC[Si]1(C)C
@@ -1780,7 +1769,7 @@ C6H4O	2,3-diethynyloxirane~C#CC1OC1C#C	2,4-cyclopentadien-1-ylidenemethanone~O=C
 C6H4O2	p-benzoquinone~O=C1C=CC(=O)C=C1~113~180	o-benzoquinone~O=C1C=CC=CC1=O
 C6H4O2S	thiophene-2,5-dicarbaldehyde~O=CC1=CC=C(C=O)S1~114
 C6H4O3	furan-2,5-dicarbaldehyde~O=CC1=CC=C(C=O)O1~190	ethylene maleic anhydride~O=C1OC(=O)C2=C1CC2~235
-C6H4O3S	thiophene-2-glyoxylic acid~O=C(O)C(=O)C1=CC=CS1~92	1,3,2$l^{4}-benzodioxathiole 2-oxide~O=S1OC2=CC=CC=C2O1
+C6H4O3S	thiophene-2-glyoxylic acid~O=C(O)C(=O)C1=CC=CS1~92
 C6H4O4	2,5-dihydroxy-1,4-benzoquinone~O=C1C=C(O)C(=O)C=C1O~211	coumalic acid~O=C1C=CC(C(=O)O)=CO1~208
 C6H4S	2,3-diethynylthiirane~C#CC1SC1C#C	cyclopenta-2,4-dien-1-ylidenemethanethione~S=C=C1C=CC=C1
 C6H4S2	1,4-dithiapentalene~C1=CC2=C(C=CS2)S1~56	thieno(2,3-b)thiophene~C1=CC2=C(S1)SC=C2	dithio-p-benzoquinone~S=C1C=CC(=S)C=C1	1,5-thiophthene~C1=CC2=CSC=C2S1	benzodithiete~C1=CC=C2SSC2=C1
@@ -1883,7 +1872,7 @@ C7ClFH6O	2-chloro-5-fluorobenzenemethanol~OCC1=C(Cl)C=CC(F)=C1~70	2-chloro-6-flu
 C7ClFH6S	(2-chloro-6-fluorophenyl)methanethiol~FC1=C(CS)C(Cl)=CC=C1
 C7ClFH7N	2-chloro-6-fluorobenzylamine~NCC1=C(F)C=CC=C1Cl	3-chloro-4-fluorobenzylamine~NCC1=CC(Cl)=C(F)C=C1	2-chloro-4-fluorobenzylamine~NCC1=C(Cl)C=C(F)C=C1	2-chloro-4-fluoro-5-methylaniline~CC1=CC(N)=C(Cl)C=C1F
 C7ClH11	exo-2-chloronorborane~ClC1CC2CCC1C2~-5~162	1-chloronorbornane~ClC12CCC(CC1)C2	7-chloro-3-heptyne~CCC#CCCCCl	1-chloro-4,4-dimethyl-2,3-pentadiene~CC(C)(C)C=C=CCl
-C7ClH11O	cyclohexanecarbonyl chloride~O=C(Cl)C1CCCCC1~~183	2-chloro-2-methylcyclohexanone~CC1(Cl)CCCCC1=O	2-chlorocycloheptanone~O=C1CCCCCC1Cl
+C7ClH11O	2-chloro-2-methylcyclohexanone~CC1(Cl)CCCCC1=O	2-chlorocycloheptanone~O=C1CCCCCC1Cl
 C7ClH11O2	butyl 2-chloroacrylate~C=C(Cl)C(=O)OCCCC	tert-butyl 2-chloroacrylate~C=C(Cl)C(=O)OC(C)(C)C	cyclohexyl chloroformate~O=C(Cl)OC1CCCCC1
 C7ClH11Si	cyclopentadienyl dimethyl chlorosilane~C[Si](C)(Cl)C1=CC=CC1
 C7ClH12N	3-chloroquinuclidine~ClC1CN2CCC1CC2
@@ -1911,13 +1900,13 @@ C7ClH6NO	4-chlorobenzamide~NC(=O)C1=CC=C(Cl)C=C1~174	3-chlorobenzamide~NC(=O)C1=
 C7ClH6NS	4-chlorothiobenzamide~NC(=S)C1=CC=C(Cl)C=C1	2-chlorothiobenzamide~NC(=S)C1=CC=CC=C1Cl
 C7ClH7	benzyl chloride~ClCC1=CC=CC=C1~-39~174	3-chlorotoluene~CC1=CC(Cl)=CC=C1~-48~162	2-chlorotoluene~CC1=CC=CC=C1Cl~-36~159	4-chlorotoluene~CC1=CC=C(Cl)C=C1~7~162	7-chloronorbornadiene~ClC1C2C=CC1C=C2	2-chloronorbornadiene~ClC1=CC2C=CC1C2~~136
 C7ClH7O	4-chloro-3-methylphenol~CC1=C(Cl)C=CC(O)=C1~55~232	2-chloro-5-methylphenol~CC1=CC(O)=C(Cl)C=C1~46~198	5-chloro-2-methylphenol~CC1=C(O)C=C(Cl)C=C1~74~225	4-chloroanisole~COC1=CC=C(Cl)C=C1~-18~198	4-chlorobenzyl alcohol~OCC1=CC=C(Cl)C=C1~75~235	2-chloroanisole~COC1=CC=CC=C1Cl~-26~202	4-chloro-2-methylphenol~CC1=C(O)C=CC(Cl)=C1~51~223	2-chlorobenzyl alcohol~OCC1=CC=CC=C1Cl~73~230	3-chloro-2-methylphenol~CC1=C(O)C=CC=C1Cl~86~225	3-chlorobenzyl alcohol~OCC1=CC=CC(Cl)=C1~236~237	2-chloro-6-methylphenol~CC1=C(O)C(Cl)=CC=C1~130~189	2-chloro-4-methylphenol~CC1=CC(Cl)=C(O)C=C1~194~196	3-chloro-4-methylphenol~CC1=C(Cl)C=C(O)C=C1~56~228	3-chloroanisole~COC1=CC=CC(Cl)=C1~~194	2-chloro-m-cresol~CC1=C(Cl)C(O)=CC=C1~56~230
-C7ClH7O2	2,5-dimethyl-3-furancarbonyl chloride~CC1=CC(C(=O)Cl)=C(C)O1~20~88	5-chloro-2-hydroxybenzenemethanol~OCC1=C(O)C=CC(Cl)=C1~93	4-chloro-2-methoxyphenol~COC1=C(O)C=CC(Cl)=C1~17	2-chloro-5-methoxyphenol~COC1=CC(O)=C(Cl)C=C1	2-chloro-4-methoxyphenol~COC1=CC(Cl)=C(O)C=C1~46	3-chloro-2-methoxyphenol~COC1=C(O)C=CC=C1Cl~32	2-chloro-6-methoxyphenol~COC1=CC=CC(Cl)=C1O~54
+C7ClH7O2	5-chloro-2-hydroxybenzenemethanol~OCC1=C(O)C=CC(Cl)=C1~93	4-chloro-2-methoxyphenol~COC1=C(O)C=CC(Cl)=C1~17	2-chloro-5-methoxyphenol~COC1=CC(O)=C(Cl)C=C1	2-chloro-4-methoxyphenol~COC1=CC(Cl)=C(O)C=C1~46	3-chloro-2-methoxyphenol~COC1=C(O)C=CC=C1Cl~32	2-chloro-6-methoxyphenol~COC1=CC=CC(Cl)=C1O~54
 C7ClH7S	4-chlorothioanisole~CSC1=CC=C(Cl)C=C1~18~170	chloromethyl phenyl sulfide~ClCSC1=CC=CC=C1	3-chlorothioanisole~CSC1=CC=CC(Cl)=C1	4-chlorobenzyl mercaptan~SCC1=CC=C(Cl)C=C1~20	4-chloro-2-methylthiophenol~CC1=C(S)C=CC(Cl)=C1
 C7ClH8N	4-chloro-2-methylaniline~CC1=C(N)C=CC(Cl)=C1~30~244	5-chloro-2-methylaniline~CC1=C(N)C=C(Cl)C=C1~26~239	3-chloro-4-methylaniline~CC1=C(Cl)C=C(N)C=C1~26~233	2-chloro-6-methylaniline~CC1=C(N)C(Cl)=CC=C1~2~215	3-chloro-2-methylaniline~CC1=C(N)C=CC=C1Cl~1~245	2-chlorobenzylamine~NCC1=CC=CC=C1Cl~228	2-chloro-4-methylaniline~CC1=CC(Cl)=C(N)C=C1~7~220	4-chlorobenzylamine~NCC1=CC=C(Cl)C=C1~278	3-chlorobenzylamine~NCC1=CC=CC(Cl)=C1~98	4-chloro-3-methylaniline~CC1=C(Cl)C=CC(N)=C1~84~241	2-chloro-5-methylaniline~CC1=CC(N)=C(Cl)C=C1~30~229	3-chloro-N-methylaniline~CNC1=CC=CC(Cl)=C1~~235	4-chloro-N-methylaniline~CNC1=CC=C(Cl)C=C1~~240	2-chloro-N-methylaniline~CNC1=CC=CC=C1Cl~~218
 C7ClH8NO	5-chloro-2-methoxyaniline~COC1=C(N)C=C(Cl)C=C1~84	3-chloro-4-methoxyaniline~COC1=C(Cl)C=C(N)C=C1~52	2-chloro-5-methoxyaniline~COC1=CC(N)=C(Cl)C=C1~27	4-chloro-2-methoxyaniline~COC1=C(N)C=CC(Cl)=C1~52~260	3-chloro-2-methoxyaniline~COC1=C(N)C=CC=C1Cl	2-chloro-6-ethoxypyridine~CCOC1=CC=CC(Cl)=N1	2-amino-4-chloro-5-methylphenol~CC1=CC(O)=C(N)C=C1Cl~139
 C7ClH9	3-chloronortricyclene~ClC1C2CC3C(C2)C13
 C7ClH9N2	2-chloro-5-methyl-1,4-phenylenediamine~CC1=CC(N)=C(Cl)C=C1N~146
-C7ClH9O	ethchlorvynol~C#CC(O)(C=CCl)CC~~181	3-chloro-2-norbornanone~O=C1C2CCC(C2)C1Cl	3-cyclohexene-1-carbonyl chloride~O=C(Cl)C1CC=CCC1~13	1-cyclohexenecarbonyl chloride~O=C(Cl)C1=CCCCC1
+C7ClH9O	ethchlorvynol~C#CC(O)(C=CCl)CC~~181	3-chloro-2-norbornanone~O=C1C2CCC(C2)C1Cl
 C7ClH9Si	(chloromethylsilyl)benzene~C[SiH](Cl)C1=CC=CC=C1~~176
 C7F2H10	difluoromethylidenecyclohexane~FC(F)=C1CCCCC1~~106
 C7F2H14	1,1-difluoroheptane~CCCCCCC(F)F
@@ -1949,7 +1938,7 @@ C7FH7O2	2-fluoro-6-methoxyphenol~COC1=CC=CC(F)=C1O
 C7FH7S	4-fluorobenzyl mercaptan~FC1=CC=C(CS)C=C1	4-fluorothioanisole~CSC1=CC=C(F)C=C1	2-fluorothioanisole~CSC1=CC=CC=C1F
 C7FH8N	5-fluoro-2-methylaniline~CC1=C(N)C=C(F)C=C1~38	3-fluoro-2-methylaniline~CC1=C(N)C=CC=C1F~7	3-fluorobenzylamine~NCC1=CC=CC(F)=C1~248	4-fluoro-2-methylaniline~CC1=C(N)C=CC(F)=C1~14	4-fluorobenzylamine~NCC1=CC=C(F)C=C1~183	2-fluoro-4-methylaniline~CC1=CC(F)=C(N)C=C1~3	3-fluoro-4-methylaniline~CC1=C(F)C=C(N)C=C1~32~202	4-fluoro-3-methylaniline~CC1=C(F)C=CC(N)=C1~35	2-fluoro-5-methylaniline~CC1=CC(N)=C(F)C=C1	2-fluorobenzylamine~NCC1=CC=CC=C1F~246	4-fluoro-N-methylaniline~CNC1=CC=C(F)C=C1
 C7FH8NO	3-fluoro-4-methoxyaniline~COC1=C(F)C=C(N)C=C1~82	3-fluoro-2-methoxyaniline~COC1=C(N)C=CC=C1F
-C7H10	norbornylene~C1=CC2CCC1C2~46~96	5,6-dihydrotoluene~CC1=CC=CCC1~~102	1,3,5-heptatriene~C=CC=CC=CC	nortricyclane~C1C2CC3C1C3C2	2-methyl-1,3-cyclohexadiene~CC1=CCCC=C1~94~110	3-methylenecyclohexene~C=C1C=CCCC1~~109	2-methyl-1-hexen-3-yne~C=C(C)C#CCC~~104	1,3-cycloheptadiene~C1=CCCCC=C1~-110~120	1-methyl-1,4-cyclohexadiene~CC1=CCC=CC1~-72~114	cyclopentylacetylene~C#CC1CCCC1	2-norcarene(7ci,8ci)~C1=CC2CC2CC1	1,2-dimethylcyclopentadiene~CC1=C(C)CC=C1	2-methylhexa-1,3,5-triene~C=CC=CC(=C)C	5,5-dimethylcyclopentadiene~CC1(C)C=CC=C1	1,4-cycloheptadiene~C1=CCCC=CC1~~116	4-methylidenecyclohexene~C=C1CC=CCC1	5-methylcyclohexa-1,3-diene~CC1C=CC=CC1	1,2-dimethylidenecyclopentane~C=C1CCCC1=C	spiro(2,4)hept-4-ene~C1=CC2(CC1)CC2	3-ethenylpenta-1,4-diene~C=CC(C=C)C=C~~77	buta-2,3-dien-2-ylcyclopropane~C=C=C(C)C1CC1	3-methylhexa-1,3,5-triene~C=CC=C(C)C=C	3-ethylpent-3-en-1-yne~C#CC(=CC)CC	hepta-1,3,6-triene~C=CC=CCC=C	1,1-bis(ethenyl)cyclopropane~C=CC1(C=C)CC1	3,4-dimethylpenta-1,2,4-triene~C=C=C(C)C(=C)C	3-methyl-3-prop-1-en-2-yl-cyclopropene~C=C(C)C1(C)C=C1	3-ethylidene-1,4-pentadiene~C=CC(C=C)=CC	1-hepten-3-yne~C=CC#CCCC~~110	3-(cis-ethylidene)-1-cyclopentene~CC=C1C=CCC1	3-methylhex-3-en-1-yne~C#CC(C)=CCC~~93
+C7H10	norbornylene~C1=CC2CCC1C2~46~96	5,6-dihydrotoluene~CC1=CC=CCC1~~102	1,3,5-heptatriene~C=CC=CC=CC	nortricyclane~C1C2CC3C1C3C2	2-methyl-1,3-cyclohexadiene~CC1=CCCC=C1~94~110	3-methylenecyclohexene~C=C1C=CCCC1~~109	2-methyl-1-hexen-3-yne~C=C(C)C#CCC~~104	1,3-cycloheptadiene~C1=CCCCC=C1~-110~120	1-methyl-1,4-cyclohexadiene~CC1=CCC=CC1~-72~114	cyclopentylacetylene~C#CC1CCCC1	1,2-dimethylcyclopentadiene~CC1=C(C)CC=C1	2-methylhexa-1,3,5-triene~C=CC=CC(=C)C	5,5-dimethylcyclopentadiene~CC1(C)C=CC=C1	1,4-cycloheptadiene~C1=CCCC=CC1~~116	4-methylidenecyclohexene~C=C1CC=CCC1	5-methylcyclohexa-1,3-diene~CC1C=CC=CC1	1,2-dimethylidenecyclopentane~C=C1CCCC1=C	spiro(2,4)hept-4-ene~C1=CC2(CC1)CC2	3-ethenylpenta-1,4-diene~C=CC(C=C)C=C~~77	buta-2,3-dien-2-ylcyclopropane~C=C=C(C)C1CC1	3-methylhexa-1,3,5-triene~C=CC=C(C)C=C	3-ethylpent-3-en-1-yne~C#CC(=CC)CC	hepta-1,3,6-triene~C=CC=CCC=C	1,1-bis(ethenyl)cyclopropane~C=CC1(C=C)CC1	3,4-dimethylpenta-1,2,4-triene~C=C=C(C)C(=C)C	3-methyl-3-prop-1-en-2-yl-cyclopropene~C=C(C)C1(C)C=C1	3-ethylidene-1,4-pentadiene~C=CC(C=C)=CC	1-hepten-3-yne~C=CC#CCCC~~110	3-(cis-ethylidene)-1-cyclopentene~CC=C1C=CCC1	3-methylhex-3-en-1-yne~C#CC(C)=CCC~~93
 C7H10N2	2,4-diaminotoluene~CC1=C(N)C=C(N)C=C1~99~292	4,5,6,7-tetrahydro-1H-indazole~C1=C2CCCCC2=NN1~84	2,5-diaminotoluene~CC1=C(N)C=CC(N)=C1~64~274	4-dimethylaminopyridine~CN(C)C1=CC=NC=C1~114~162	4-ethyl-2-pyridinamine~CCC1=CC(=N)NC=C1~67	2-(2-aminoethyl)pyridine~NCCC1=CC=CC=N1~199~213	N-methylbenzene-1,2-diamine~CNC1=CC=CC=C1N~180	2,3-diaminotoluene~CC1=C(N)C(N)=CC=C1~64~255	2-dimethylaminopyridine~CN(C)C1=CC=CC=N1~182~196	3,4-diaminotoluene~CC1=CC(N)=C(N)C=C1~90~265	benzylhydrazine~NNCC1=CC=CC=C1~112	N-methyl-1-pyridin-2-yl-methanamine~CNCC1=CC=CC=N1~64	2,6-diaminotoluene~CC1=C(N)C=CC=C1N~106~289	2-amino-4,6-dimethylpyridine~CC1=CC(C)=NC(N)=C1~61~235	N-methyl-1-pyridin-4-yl-methanamine~CNCC1=CC=NC=C1~~84	N-methyl-1-pyridin-3-yl-methanamine~CNCC1=CC=CN=C1	4-(2-aminoethyl)pyridine~NCCC1=CC=NC=C1~116~121	3,5-diaminotoluene~CC1=CC(N)=CC(N)=C1	2,3,5-trimethylpyrazine~CC1=NC(C)=C(C)N=C1~156~172	1-methyl-1-phenylhydrazine~CN(N)C1=CC=CC=C1~~229	2,6-dimethylpyridin-3-amine~CC1=NC(C)=C(N)C=C1~122~232	diallylcyanamide~C=CCN(C#N)CC=C	2,6-dimethylpyridin-4-amine~CC1=CC(N)=CC(C)=N1~192~246	N,N-dimethylpyridin-3-amine~CN(C)C1=CC=CN=C1	4-aminobenzylamine~NCC1=CC=C(N)C=C1~64	2-ethyl-3-methylpyrazine~CCC1=NC=CN=C1C~~57	m-tolylhydrazine~CC1=CC(NN)=CC=C1~192	4-amino-N-methylaniline~CNC1=CC=C(N)C=C1~36~258	2-propylpyrazine~CCCC1=NC=CN=C1~~91	heptanedinitrile~N#CCCCCCC#N~-31~155	2-ethyl-5-methylpyrazine~CCC1=CN=C(C)C=N1	tert-butylmalononitrile~CC(C)(C)C(C#N)C#N	2-(aminomethyl)aniline~NCC1=CC=CC=C1N~61~269	2-propan-2-ylbutanedinitrile~CC(C)C(C#N)CC#N	2-ethyl-6-methylpyrazine~CCC1=CN=CC(C)=N1~60
 C7H10N2O	2,4-diaminoanisole~COC1=C(N)C=C(N)C=C1~68~221	3,4-diaminoanisole~COC1=CC(N)=C(N)C=C1~51	cyclamidomycin~NC(=O)C=CC1=NCCC1	2-ethyl-3-methoxypyrazine~CCC1=NC=CN=C1OC	1-cyanoacetylpyrrolidine~N#CCC(=O)N1CCCC1~74	2-ethoxy-3-methylpyrazine~CCOC1=NC=CN=C1C	p-diaminoanisole~COC1=C(N)C=CC(N)=C1~107	2-amino-2-pyridin-3-yl-ethanol~NC(CO)C1=CC=CN=C1	2-furaldehyde dimethylhydrazone~CN(C)N=CC1=CC=CO1	4,6-diamino-o-cresol~CC1=C(O)C(N)=CC(N)=C1	2-ethyl-5-methoxypyrazine~CCC1=NC=C(OC)N=C1	2-ethoxy-5-methylpyrazine~CCOC1=CN=C(C)C=N1	2-(ethoxymethyl)pyrazine~CCOCC1=NC=CN=C1	2-ethoxy-6-methylpyrazine~CCOC1=CN=CC(C)=N1	N-(2,5-dimethylpyrrol-l-yl)formamide~CC1=CC=C(C)N1NC=O	2-ethyl-6-methoxypyrazine~CCC1=NC(OC)=CN=C1
 C7H10N2S	2-ethyl-3-(methylthio)pyrazine~CCC1=NC=CN=C1SC
@@ -2108,7 +2097,7 @@ C8Cl2H6	dwuchlorostyren~ClC=C(Cl)C1=CC=CC=C1	2,5-dichlorostyrene~C=CC1=C(Cl)C=CC
 C8Cl2H8	1,4-bis(chloromethyl)benzene~ClCC1=CC=C(CCl)C=C1~100~257	1,3-bis(chloromethyl)benzene~ClCC1=CC=CC(CCl)=C1~34~252	1,2-bis(chloromethyl)benzene~ClCC1=CC=CC=C1CCl~55~240	2,5-dichloro-p-xylene~CC1=CC(Cl)=C(C)C=C1Cl~71~222	1-(dichloromethyl)-4-methylbenzene~CC1=CC=C(C(Cl)Cl)C=C1	1,2-dichloro-3-ethylbenzene~CCC1=CC=CC(Cl)=C1Cl	(1,2-dichloroethyl)benzene~ClCC(Cl)C1=CC=CC=C1~~234	ethyldichlorobenzene~ClC(Cl)CC1=CC=CC=C1	3-chloro-4-methylbenzyl chloride~CC1=C(Cl)C=C(CCl)C=C1	3,4-dichloroethylbenzene~CCC1=CC(Cl)=C(Cl)C=C1	2,3-dichloro-1,4-dimethylbenzene~CC1=C(Cl)C(Cl)=C(C)C=C1	2,5-dichloroethylbenzene~CCC1=C(Cl)C=CC(Cl)=C1	2,6-dichloroethylbenzene~CCC1=C(Cl)C=CC=C1Cl	1,5-dichloro-2,4-dimethylbenzene~CC1=CC(C)=C(Cl)C=C1Cl
 C8ClFH16	8-fluorooctyl chloride~FCCCCCCCCCl
 C8ClH10N	4-chloro-2,5-dimethylbenzenamine~CC1=CC(N)=C(C)C=C1Cl~92	4-chlorophenethylamine~NCCC1=CC=C(Cl)C=C1	1-(2-chlorophenyl)-N-methyl-methanamine~CNCC1=CC=CC=C1Cl	2-(2-chlorophenyl)ethylamine~NCCC1=CC=CC=C1Cl~145	1-(4-chlorophenyl)-N-methyl-methanamine~CNCC1=CC=C(Cl)C=C1	2-(3-chlorophenyl)ethylamine~NCCC1=CC=CC(Cl)=C1	3-chloro-N,N-dimethylaniline~CN(C)C1=CC=CC(Cl)=C1~~232	3-chloro-4-methylbenzylamine~CC1=C(Cl)C=C(CN)C=C1	1-(4-chlorophenyl)ethanamine~CC(N)C1=CC=C(Cl)C=C1~140	3-chloro-N-methylbenzylamine~CNCC1=CC=CC(Cl)=C1	2-chloro-N,N-dimethylaniline~CN(C)C1=CC=CC=C1Cl~145~205	2-chloro-4,6-dimethylaniline~CC1=CC(C)=C(N)C(Cl)=C1~38	4-chloro-N,N-dimethylaniline~CN(C)C1=CC=C(Cl)C=C1~36~231	2-chloro-6-methylbenzylamine~CC1=C(CN)C(Cl)=CC=C1	4-(2-chloroethyl)aniline~NC1=CC=C(CCCl)C=C1~205
-C8ClH11O	3-chloro-5,5-dimethylcyclohex-2-en-1-one~CC1(C)CC(=O)C=C(Cl)C1	2-norbornane carbonyl chloride~O=C(Cl)C1CC2CCC1C2
+C8ClH11O	3-chloro-5,5-dimethylcyclohex-2-en-1-one~CC1(C)CC(=O)C=C(Cl)C1
 C8ClH11Si	chlorodimethylphenylsilane~C[Si](C)(Cl)C1=CC=CC=C1~~194	(4-chlorophenyl)-dimethyl-silane~C[SiH](C)C1=CC=C(Cl)C=C1
 C8ClH13	8-chloro-1-octyne~C#CCCCCCCCl	1-chloro-2-octyne~CCCCCC#CCCl
 C8ClH13O	3-cyclopentylpropionyl chloride~O=C(Cl)CCC1CCCC1~~200
@@ -2124,7 +2113,7 @@ C8ClH7	2-chlorostyrene~C=CC1=CC=CC=C1Cl~-63~189	4-chlorostyrene~C=CC1=CC=C(Cl)C=
 C8ClH7O	2-chloroacetophenone~O=C(CCl)C1=CC=CC=C1~56~247	2-chloro-6-methylbenzaldehyde~CC1=C(C=O)C(Cl)=CC=C1~37	4'-chloroacetophenone~CC(=O)C1=CC=C(Cl)C=C1~18~237	3'-chloroacetophenone~CC(=O)C1=CC=CC(Cl)=C1~~244	2'-chloroacetophenone~CC(=O)C1=CC=CC=C1Cl~26~252	2-(3-chlorophenyl)oxirane~ClC1=CC(C2CO2)=CC=C1	o-toluoyl chloride~CC1=CC=CC=C1C(=O)Cl~160~214	4-methylbenzoyl chloride~CC1=CC=C(C(=O)Cl)C=C1~-2~226	3-methylbenzoyl chloride~CC1=CC(C(=O)Cl)=CC=C1~-23~220	phenylacetyl chloride~O=C(Cl)CC1=CC=CC=C1~265
 C8ClH8N	N-methyl-o-chlorobenzylidenimine~CN=CC1=CC=CC=C1Cl	4-chlorophenylaziridine~ClC1=CC=C(N2CC2)C=C1
 C8ClH9	4-methylbenzyl chloride~CC1=CC=C(CCl)C=C1~5~201	(2-chloroethyl)benzene~ClCCC1=CC=CC=C1~172~198	2-methylbenzyl chloride~CC1=CC=CC=C1CCl~97~202	(1-chloroethyl)benzene~CC(Cl)C1=CC=CC=C1~46	3-methylbenzyl chloride~CC1=CC(CCl)=CC=C1~48~196	1-chloro-3,5-dimethylbenzene~CC1=CC(C)=CC(Cl)=C1	2-chloro-1,4-dimethylbenzene~CC1=CC(Cl)=C(C)C=C1~1~185	1-chloro-2,3-dimethylbenzene~CC1=C(C)C(Cl)=CC=C1~~188	2-chloro-1,3-dimethylbenzene~CC1=CC=CC(C)=C1Cl~-35~186	4-chloro-o-xylene~CC1=C(C)C=C(Cl)C=C1~-6~190	1-chloro-2,4-dimethylbenzene~CC1=CC(C)=C(Cl)C=C1	1-chloro-2-ethylbenzene~CCC1=CC=CC=C1Cl~-83~177	1-chloro-3-ethylbenzene~CCC1=CC=CC(Cl)=C1~-55~180	1-chloro-4-ethylbenzene~CCC1=CC=C(Cl)C=C1~-62~184
-C8ClH9O	4-chloro-3,5-dimethylphenol~CC1=CC(O)=CC(C)=C1Cl~115~246	chlorophenetole~ClCCOC1=CC=CC=C1~28~218	4-methoxybenzyl chloride~COC1=CC=C(CCl)C=C1~24~262	1-(4-chlorophenyl)ethanol~CC(O)C1=CC=C(Cl)C=C1	1-(2-chlorophenyl)ethanol~CC(O)C1=CC=CC=C1Cl	3-methoxybenzyl chloride~COC1=CC=CC(CCl)=C1~39	benzyl chloromethyl ether~ClCOCC1=CC=CC=C1	2-chloro-1-phenylethanol~OC(CCl)C1=CC=CC=C1	2-chloro-4,5-dimethylphenol~CC1=CC(O)=C(Cl)C=C1C~72	2-(3-chlorophenyl)ethanol~OCCC1=CC=CC(Cl)=C1	2-(2-chlorophenyl)ethanol~OCCC1=CC=CC=C1Cl	2-chlorophenetole~CCOC1=CC=CC=C1Cl~191~210	4-chlorophenetole~CCOC1=CC=C(Cl)C=C1~17~212	2-(4-chlorophenyl)ethanol~OCCC1=CC=C(Cl)C=C1~~259	3-chloro-2-methylanisole~COC1=CC=CC(Cl)=C1C~-3~214	2-methoxybenzyl chloride~COC1=CC=CC=C1CCl~30	3-chlorophenetole~CCOC1=CC=CC(Cl)=C1~~207	4-chloro-2-methylanisole~COC1=C(C)C=C(Cl)C=C1~36~211	5-norbornene-2-carbonyl chloride~O=C(Cl)C1CC2C=CC1C2	3-chloro-4-methylbenzyl alcohol~CC1=C(Cl)C=C(CO)C=C1~29	4-chloro-3-methylanisole~COC1=CC(C)=C(Cl)C=C1	2-chloro-4-ethylphenol~CCC1=CC(Cl)=C(O)C=C1	4-chloro-2,6-dimethylphenol~CC1=CC(Cl)=CC(C)=C1O~83	2-chloro-3,5-dimethylphenol~CC1=CC(C)=C(Cl)C(O)=C1~116	3-chloro-4-methoxytoluene~COC1=C(Cl)C=C(C)C=C1	2-chloro-3,4-dimethylphenol~CC1=C(C)C(Cl)=C(O)C=C1	4-chloro-2,5-xylenol~CC1=CC(O)=C(C)C=C1Cl~74
+C8ClH9O	4-chloro-3,5-dimethylphenol~CC1=CC(O)=CC(C)=C1Cl~115~246	chlorophenetole~ClCCOC1=CC=CC=C1~28~218	4-methoxybenzyl chloride~COC1=CC=C(CCl)C=C1~24~262	1-(4-chlorophenyl)ethanol~CC(O)C1=CC=C(Cl)C=C1	1-(2-chlorophenyl)ethanol~CC(O)C1=CC=CC=C1Cl	3-methoxybenzyl chloride~COC1=CC=CC(CCl)=C1~39	benzyl chloromethyl ether~ClCOCC1=CC=CC=C1	2-chloro-1-phenylethanol~OC(CCl)C1=CC=CC=C1	2-chloro-4,5-dimethylphenol~CC1=CC(O)=C(Cl)C=C1C~72	2-(3-chlorophenyl)ethanol~OCCC1=CC=CC(Cl)=C1	2-(2-chlorophenyl)ethanol~OCCC1=CC=CC=C1Cl	2-chlorophenetole~CCOC1=CC=CC=C1Cl~191~210	4-chlorophenetole~CCOC1=CC=C(Cl)C=C1~17~212	2-(4-chlorophenyl)ethanol~OCCC1=CC=C(Cl)C=C1~~259	3-chloro-2-methylanisole~COC1=CC=CC(Cl)=C1C~-3~214	2-methoxybenzyl chloride~COC1=CC=CC=C1CCl~30	3-chlorophenetole~CCOC1=CC=CC(Cl)=C1~~207	4-chloro-2-methylanisole~COC1=C(C)C=C(Cl)C=C1~36~211	3-chloro-4-methylbenzyl alcohol~CC1=C(Cl)C=C(CO)C=C1~29	4-chloro-3-methylanisole~COC1=CC(C)=C(Cl)C=C1	2-chloro-4-ethylphenol~CCC1=CC(Cl)=C(O)C=C1	4-chloro-2,6-dimethylphenol~CC1=CC(Cl)=CC(C)=C1O~83	2-chloro-3,5-dimethylphenol~CC1=CC(C)=C(Cl)C(O)=C1~116	3-chloro-4-methoxytoluene~COC1=C(Cl)C=C(C)C=C1	2-chloro-3,4-dimethylphenol~CC1=C(C)C(Cl)=C(O)C=C1	4-chloro-2,5-xylenol~CC1=CC(O)=C(C)C=C1Cl~74
 C8ClH9S	2-chloroethyl phenyl sulfide~ClCCSC1=CC=CC=C1	4-chloro-2,5-dimethylbenzenethiol~CC1=CC(S)=C(C)C=C1Cl~92
 C8F2H16	1,1-difluorooctane~CCCCCCCC(F)F
 C8FH10N	1-(4-fluorophenyl)ethanamine~CC(N)C1=CC=C(F)C=C1	4-fluorophenethylamine~NCCC1=CC=C(F)C=C1	2-fluorophenethylamine~NCCC1=CC=CC=C1F	3-fluorophenethylamine~NCCC1=CC=CC(F)=C1	4-fluoro-N,N-dimethylaniline~CN(C)C1=CC=C(F)C=C1
@@ -2291,7 +2280,6 @@ CCl2H3OP	methyl dichlorophosphite~COP(Cl)Cl~-91~93
 CCl2H3P	methyldichlorophosphine~CP(Cl)Cl~82
 CCl2H4Si	methyldichlorosilane~C[SiH](Cl)Cl~-93~41
 CCl2HN5	1-dichloroaminotetrazole~ClN(Cl)N1C=NN=N1
-CCl2O	phosgene~O=C(Cl)Cl~-128~8
 CCl2OS	chlorocarbonylsulfenyl chloride~O=C(Cl)SCl~~98
 CCl2S	thiophosgene~S=C(Cl)Cl~~73
 CCl2S2	chlorothioformylsulfenylchloride~S=C(Cl)SCl
@@ -2304,7 +2292,6 @@ CCl3NO	trichloro(nitroso)methane~O=NC(Cl)(Cl)Cl
 CCl4	Carbon tetrachloride~ClC(Cl)(Cl)Cl~-23~77
 CCl4H2Si	(chloromethyl)trichlorosilane~ClC[Si](Cl)(Cl)Cl~~118
 CCl4H3NP2	bis(dichlorophosphino)methylamine~CN(P(Cl)Cl)P(Cl)Cl
-CCl4S	perchloromethyl mercaptan~ClSC(Cl)(Cl)Cl~~149
 CCl5HSi	trichloro(dichloromethyl)silane~ClC(Cl)[Si](Cl)(Cl)Cl~~145
 CCl5P	trichloromethylphosphorous dichloride~ClP(Cl)C(Cl)(Cl)Cl
 CCl6H2Si2	bis(trichlorosilyl)methane~Cl[Si](Cl)(Cl)C[Si](Cl)(Cl)Cl
@@ -2323,7 +2310,6 @@ CClH3S	methanesulfenylchloride~CSCl
 CClH4N	N-chloromethanamine~CNCl
 CClH5Si	(chlorosilyl)methane~C[SiH2]Cl~-135~7
 CClHO	formyl chloride~O=CCl
-CClN	cyanogen chloride~N#CCl~-7~13
 CClNO	chlorine isocyanate~O=C=NCl
 CClNS	chlorine thiocyanate~N#CSCl
 CF2H2	difluoromethane~FCF~-137~-52
@@ -2353,7 +2339,6 @@ CFH3	fluoromethane~CF~-143~-78
 CFH3O	methyl hypofluorite~COF
 CFHO	formyl fluoride~O=CF~-142~-26
 CFHO2	carbonofluoridic acid~O=C(O)F
-CFN	cyanogen fluoride~N#CF~-82~-46
 CFNS	fluoro thiocyanate~N#CSF
 CH2N2	cyanamide~N#CN~46	methanediimine~N=C=N	3H-diazirine~C1N=N1~~-14
 CH2N4	1H-tetrazole~C1=NNN=N1~157
@@ -2474,8 +2459,6 @@ F6OSi2	hexafluorodisiloxane~F[Si](F)(F)O[Si](F)(F)F
 F6S	sulfur hexafluoride~FS(F)(F)(F)(F)F~-51
 F6Si2	hexafluorodisilane~F[Si](F)(F)[Si](F)(F)F
 FH2N	monofluoroamine~NF
-FH2O3P	phosphorofluoridic acid~O=P(O)(O)F
-FH2P	phosphinous fluoride(8ci,9ci)~FP
 FHO	hypofluorous acid~OF~-117
 FHS	thiohypofluorous acid~FS
 FNO	nitrosyl fluoride~O=NF~-132~-60
@@ -2507,11 +2490,9 @@ H4N4	tetrazone~NN=NN
 H4O4Si	monosilicic acid~O[Si](O)(O)O
 H4O7P2	pyrophosphoric acid~O=P(O)(O)OP(=O)(O)O~72
 H4P2	diphosphine~PP~-99
-H4SSi	silanethiol (8ci,9ci)~[SiH3]S
 H5NOSi2	disilicon mononitride monoxide~N1[SiH2]O[SiH2]1
 H5P3	triphosphine~PPP
 H6OSi2	disiloxane~[SiH3]O[SiH3]~-144~-15	disilanol~O[SiH2][SiH3]~126
-H6SSi2	disilathiane (9ci)~[SiH3]S[SiH3]
 H6Si2	disilane~[SiH3][SiH3]~-129~-15
 H8Si3	trisilane~[SiH3][SiH2][SiH3]~-117~53
 HNO	oxoazane~N=O
@@ -2519,7 +2500,7 @@ HNO2	nitrous acid~O=NO~42~158
 HNO3	peroxynitrous acid~O=NOO
 HNO5S	nitrosylsulfuric acid~O=NOS(=O)(=O)O~74
 HO2P	phosphinic acid~O=PO~26~130
-HO3P	metaphosphoric acid~O=P(=O)O	phosphenoperoxous acid(9ci)~O=POO
+HO3P	metaphosphoric acid~O=P(=O)O
 HOP	phosphine oxide~O=P
 N2	nitrogen~N#N~-210~-196
 N4Si3	silicon nitride~N12[Si]34N5[Si]16N3[Si]25N46~1900
@@ -2619,4 +2600,830 @@ Melatonin|Your brain makes it at night, and it helps set your sleep clock.
 Penicillin G|The first antibiotic to save lives on a large scale. A mold makes it.
 Camphor|A strong-smelling solid used in some chest rubs.
 Thymol|The smell of thyme.`;
+  // structure, heat of formation as a gas (kJ per mole), and the temperature where it starts to burn in air by itself (C). Measured values from ATcT, the CRC Handbook, NIST and fire-safety tables, by way of the same library.
+  root.CATHEAT = `C#C 228.3 305
+C#CC 185.8 340
+C#CC(=C)C 259.0 272
+C#CC(C)(C)C 106.6
+C#CC(C)C 136.4
+C#CC1=CC=CC=C1 306.6 420
+C#CC=C 295
+C#CCC 165.4
+C#CCCC 144.3
+C#CCCCC 122.3
+C#CCCCCC 103.8
+C#CCCCCCC 80.7
+C#CCCCCCCC 62.3
+C#CCCCCCCCC 41.9
+C#CCO  346
+C#N 129.3 538
+C1=CC2C3C=CC(C3)C2C1  455
+C1=CC2CCC1C2 90
+C1=CC=C2C=CC=CC2=C1 150.6 540
+C1=CC=C2C=NC=CC2=C1 204.6
+C1=CC=C2CC=CC2=C1 163.4
+C1=CC=C2CCCC2=C1 60.3
+C1=CC=C2CCCCC2=C1 26.0 385
+C1=CC=C2COCC2=C1 -30.1
+C1=CC=C2N=CC=CC2=C1 200.5
+C1=CC=C2NC=CC2=C1 156.5
+C1=CC=C2SC=CC2=C1 166.3
+C1=CC=CC=C1 83.2 498
+C1=CC=CC=CC=C1 297.6
+C1=CC=NC=C1 140.4 482
+C1=CC=NN=C1 278.3
+C1=CCC=C1 101.3 465
+C1=CCC=CC1 104.7
+C1=CCCC1 34.0 309
+C1=CCCC=C1 104.6
+C1=CCCC=CCC1 57
+C1=CCCCC1 -5.0 244
+C1=CCCCCC1 28.8
+C1=CCOC1 -89.3
+C1=CN=CC=N1 196.1
+C1=CN=CN=C1 195.7
+C1=CNC=C1 108.2
+C1=CNC=N1 132.9
+C1=CNN=C1 179.4
+C1=COC=C1 -34.8 390
+C1=COC=N1 -15.5
+C1=COCC1 -72.2
+C1=CON=C1 78.6
+C1=CSC=C1 114.9 395
+C1=NCCC1 63
+C1C2CC3CC1CC(C2)C3 -134.7
+C1CC1 53.6 500
+C1CC2CCC1C2 -54.8
+C1CC2CCC1CC2 -99
+C1CCC1 27.7
+C1CCC2CCCCC2C1 -169.2 288
+C1CCCC1 -76.4 320
+C1CCCCC1 -122.1 244
+C1CCCCCC1 -118.1
+C1CCCCCCC1 -124.4
+C1CCCNCC1 -45.0 279
+C1CCNC1 -3.6
+C1CCNCC1 -47.1
+C1CCOC1 -184.1 230
+C1CCOCC1 -223.4
+C1CCSC1 -34.1 200
+C1CN1 126.5 320
+C1CN2CCN1CC2 76.1
+C1CNCCN1 24.3 320
+C1CO1 -52.7 429
+C1COC1 -80.5
+C1COCCN1  275
+C1COCCO1 -315.3 375
+C1COCOC1 -340.6
+C1CS1 82
+C1CSC1 60.6
+C1N2CN3CN1CN(C2)C3 199
+C1OCOCO1 -465.9 410
+C=C 52.6 440
+C=C(C)C -17.6 483
+C=C(C)C(=C)C 71.3
+C=C(C)C(=O)O -368.4
+C=C(C)C(=O)OC -341.7 430
+C=C(C)C(=O)OCCCC  289
+C=C(C)C(C)(C)C -85.5
+C=C(C)C(C)C -62.4
+C=C(C)C(N)=O -157.7
+C=C(C)C1=CC=CC=C1 118.3 445
+C=C(C)C=O -106.4
+C=C(C)CC -35.2
+C=C(C)CC(C)(C)C -110.5
+C=C(C)CCC -59.4
+C=C(C)Cl -21
+C=C(CC)CC -56
+C=C(Cl)Cl 2.8 530
+C=C(F)F -332.9 380
+C=C1C2CCC(C2)C1(C)C -28
+C=C1CC(=O)O1 -190.3 262
+C=C=C 190.2
+C=C=C(C)C 129.1
+C=C=CC 162.3
+C=C=CCC 140.7
+C=C=O -48.6
+C=CC 20.4 455
+C=CC#N 180.6 480
+C=CC(=C)C 75.5 220
+C=CC(=C)Cl -18.9 320
+C=CC(=O)O -330.6 406
+C=CC(=O)OC -333.0 455
+C=CC(=O)OCC -354.2 350
+C=CC(=O)OCC(C)C  427
+C=CC(=O)OCCCC -375.3 268
+C=CC(C)(C)C -60.3
+C=CC(C)C -27.5
+C=CC(C)CC -49.5
+C=CC(Cl)CCl  469
+C=CC(F)(F)F -614.2 490
+C=CC(N)=O -130.2 424
+C=CC1=CC=C(C)C=C1 142.9
+C=CC1=CC=CC(C)=C1 143.7
+C=CC1=CC=CC=C1 147.9 490
+C=CC1=CC=CC=C1C 146.8
+C=CC1CC2C=CC1C2 158.8
+C=CC1CC=CCC1 69.5 257
+C=CC=C 110.0 420
+C=CC=CC 76.1
+C=CC=CCC 54
+C=CC=O -74.0 217
+C=CCC -0.0 345
+C=CCC#N 159.7
+C=CCC(C)C -51.3
+C=CCC=C 105.7
+C=CCCC -21.1 275
+C=CCCC(C)C -65.7
+C=CCCC=C 84.2
+C=CCCCC -43.5 245
+C=CCCCCC -62.3
+C=CCCCCCC -81.3
+C=CCCCCCCC -58.2
+C=CCCCCCCCC -123.3 235
+C=CCCl -5.6 390
+C=CCN  374
+C=CCO -124.5 378
+C=CCOC(C)=O  348
+C=CCOCC1CO1  249
+C=CCl 22.1 415
+C=CF -142.5
+C=COC(C)=O -314.4 385
+C=COC=C -13.6
+C=COCC -140.8
+C=COCCCC -182.6
+C=O -109.2 424
+C=S 108.5
+CC -83.8 515
+CC#CC 145.8
+CC#CCC 128.9
+CC#CCCC 107.7
+CC#N 74.0 523
+CC(=O)C(C)(C)C -290.6
+CC(=O)C(C)=O -326.5
+CC(=O)C(C)C -262.6
+CC(=O)C1=CC=CC=C1 -86.7 570
+CC(=O)C=C(C)C -179.8 306
+CC(=O)CC(C)(C)O -494.8 680
+CC(=O)CC(C)=O -382.0 340
+CC(=O)CC(C)C -291.2 475
+CC(=O)CC=O -326.8
+CC(=O)Cl -241.5 390
+CC(=O)N(C)C -228
+CC(=O)NC1=CC=C(O)C=C1  540
+CC(=O)NC1=CC=CC=C1  540
+CC(=O)O -432.2 510
+CC(=O)OC(C)(C)C -516.5 435
+CC(=O)OC(C)=O -572.5 316
+CC(=O)OC(C)C -481.6 425
+CC(=O)OC(C)OC(C)=O -812.6
+CC(=O)OC1=CC=CC=C1 -279.8
+CC(=O)OC1CCCCC1 -507.2
+CC(=O)OCC(C)C  421
+CC(=O)OCCC(C)C  360
+CC(C)(C)C -168.0 450
+CC(C)(C)C(=O)O -491.3
+CC(C)(C)C(C)(C)C -226
+CC(C)(C)C1=CC=CC=C1 -23
+CC(C)(C)CC(C)(C)C -241.6
+CC(C)(C)CCC(C)(C)C -285
+CC(C)(C)Cl -182.2 541
+CC(C)(C)N -121
+CC(C)(C)O -312.5 360
+CC(C)(C)OC(C)(C)C -362
+CC(C)(C)OC=O -456.8
+CC(C)(C)OO -245.9
+CC(C)(C)OOC(C)(C)C -341.4 170
+CC(C)(C)S -109.6
+CC(C)(C)SC(C)(C)C -188.8
+CC(C)(C)SSC(C)(C)C -201
+CC(C)(O)C#N  543
+CC(C)(O)C(C)(C)OC=O -676.3
+CC(C)=C(C)C -68.1
+CC(C)=C=O -109
+CC(C)=CC(C)(C)C -104.9
+CC(C)=CC=C(C)C -19.2
+CC(C)=O -216.1 539
+CC(C)C -135.4 460
+CC(C)C#N 23.4
+CC(C)C(=O)C(C)C -311.3
+CC(C)C(=O)O  443
+CC(C)C(C)(C)C -204.4
+CC(C)C(C)(C)C(C)C -236.1
+CC(C)C(C)C -178.1 396
+CC(C)C(C)C(C)(C)C -236.9
+CC(C)C(C)C(C)C -217.3
+CC(C)C(C)O -315.1
+CC(C)C1=CC=CC=C1 4.0 424
+CC(C)C=O -215.7 165
+CC(C)CC(=O)CC(C)C -357.6 396
+CC(C)CC(=O)O -510
+CC(C)CC(C)(C)C -223.7 413
+CC(C)CC(C)C -201.6
+CC(C)CC(C)O -344.1 334
+CC(C)CC(O)CC(C)C  290
+CC(C)CC1=CC=CC=C1 -21.9
+CC(C)CC=O  207
+CC(C)CCC(C)(C)C -253.1
+CC(C)CCC(C)C -222.5
+CC(C)CCCC(C)C -186.2
+CC(C)CCCCC(C)C -202
+CC(C)CCO -300.7 339
+CC(C)CCOCC1CO1 -328.2
+CC(C)CCS -114.9
+CC(C)CCl -159.3 416
+CC(C)CN -98.7 374
+CC(C)CNCC(C)C -179.2 256
+CC(C)CO -283.8 408
+CC(C)COC(=O)C(C)C -542.9 424
+CC(C)COC(C)(C)C -369
+CC(C)CS -97.3
+CC(C)Cl -144.9 590
+CC(C)N -83.7 340
+CC(C)NC(C)C -143.8 285
+CC(C)O -272.8 399
+CC(C)OC(C)C -319.2 405
+CC(C)S -76.2
+CC(C)SC(C)C -142
+CC(Cl)(Cl)Cl -144.4
+CC(Cl)CCl -162.8 557
+CC(Cl)Cl -127.4 439
+CC(F)(Cl)Cl -328.5
+CC(F)(F)Cl -517.6
+CC(F)(F)F -744.6 714
+CC(F)F -500.5
+CC(N)=O -238.3
+CC(N)CN -53.6
+CC(O)CCO -433.2
+CC(O)CN  374
+CC(O)CO -429.8
+CC1(C)CCCC1 -138.2
+CC1(C)CCCCC1 -180.9
+CC1(O)CCCCC1  296
+CC12CCC(CC1=O)C2(C)C -267
+CC1=C(C)C(C)=C(C)C=C1 -36.6
+CC1=C(C)C(O)=CC=C1 -157.2
+CC1=C(C)C=C(O)C=C1 -157.3
+CC1=C(C)C=NC=C1 68.8
+CC1=C(C)SC=C1 75.7
+CC1=CC(=O)CC(C)(C)C1  460
+CC1=CC(=O)OC1=O -447.2
+CC1=CC(C(=O)O)=CC=C1 -328
+CC1=CC(C)=C(C)C(C)=C1 -43.6
+CC1=CC(C)=C(C)C=C1 -13.8
+CC1=CC(C)=C(C)C=C1C -46.7
+CC1=CC(C)=C(N)C=C1 57.6
+CC1=CC(C)=C(O)C=C1 -163.8
+CC1=CC(C)=CC(C)=C1 -15.9 499
+CC1=CC(C)=CC(O)=C1 -162.4
+CC1=CC(C)=NC(C)=C1 54
+CC1=CC(C)=NC=C1 63.6
+CC1=CC(N)=CC=C1 54.6
+CC1=CC(O)=C(C(C)C)C=C1 -218.5
+CC1=CC(O)=C(C)C=C1 -161.6
+CC1=CC(O)=CC=C1 -132.3
+CC1=CC=C(C(=O)O)C=C1 -329.8
+CC1=CC=C(C(C)C)C=C1  436
+CC1=CC=C(C(C)C)CC1 -20.6
+CC1=CC=C(C)C=C1 18.0 535
+CC1=CC=C(C)S1 74.6
+CC1=CC=C(N)C=C1 55.3
+CC1=CC=C(O)C=C1 -125.4
+CC1=CC=CC(C)=C1 17.3 465
+CC1=CC=CC(C)=C1C -9.5 470
+CC1=CC=CC(C)=C1O -162.1
+CC1=CC=CC(C)=N1 58.1
+CC1=CC=CC1  432
+CC1=CC=CC=C1 50.4 530
+CC1=CC=CC=C1C 19.1 470
+CC1=CC=CC=C1C(=O)O -321.6
+CC1=CC=CC=C1N 56.4
+CC1=CC=CC=C1O -128.6
+CC1=CC=CC=N1 99.2 533
+CC1=CC=CN=C1 106.4 537
+CC1=CC=CN=C1C 67.1
+CC1=CC=CS1 83.5 433
+CC1=CC=NC=C1 103.8 534
+CC1=CCC2CC1C2(C)C 28.3
+CC1=CCCC1 -3.8
+CC1=CN=C(C)C=C1 66.5
+CC1=CN=CC(C)=C1 72
+CC1=CSC=C1 82.5
+CC1=CSC=C1C 74.6
+CC1=NOC(C)=C1C -20
+CC1C=CCC1 7.4
+CC1CC(C)CC(C)C1 -212.1
+CC1CC1 47.9
+CC1CC=CC1 14.6
+CC1CCC(=O)O1 -406.5
+CC1CCC(C)C1 -133.6
+CC1CCC(C)CC1 -184.5
+CC1CCC(O)CC1 -347.5
+CC1CCCC(C)C1 -176.5
+CC1CCCC(O)C1 -350.9
+CC1CCCC1 -106.2 258
+CC1CCCC1C -136.6
+CC1CCCCC1 -154.7 250
+CC1CCCCC1C -172.1
+CC1CCCCC1O -300.7
+CC1CCCS1 -63.9
+CC1CO1 -95.4 430
+CC1COC(=O)O1 -582.5
+CC1OC(C)OC(C)O1 -631.7 235
+CC1OCCO1 -352
+CC=C(C)C -41.7 290
+CC=C(C)CC -63.1
+CC=C1CC2C=CC1C2 150.4
+CC=C=CC 133.1
+CC=CC -11.2 325
+CC=CC#N 134.3
+CC=CC(=O)O -360
+CC=CC(C)C -61.5
+CC=CC1=CC=CC=C1 144.1
+CC=CC=CC 44
+CC=CC=O -100.6
+CC=CCC -27.6
+CC=CCCC -53.9
+CC=CCCCC -69.9
+CC=CCl -12
+CC=NO -22.6
+CC=O -165.4 155
+CCC -104.4 450
+CCC#CCC 105.4
+CCC#N 51.7
+CCC(=O)C(C)C -286
+CCC(=O)CC -257.9 445
+CCC(=O)O -455.7 485
+CCC(=O)OC(=O)CC -626.5 285
+CCC(C(C)C)C(C)C -227.4
+CCC(C)(C)C -185.9 405
+CCC(C)(C)C#N 11.2
+CCC(C)(C)C(C)(C)C -237.1
+CCC(C)(C)C(C)C -216.3
+CCC(C)(C)CC -201
+CCC(C)(C)CC(C)C -181.8
+CCC(C)(C)O -329.3 392
+CCC(C)(C)OC -306.5 345
+CCC(C)(CC)CC -214.8
+CCC(C)(O)CC -348.3
+CCC(C)=O -238.5 404
+CCC(C)C -153.6 420
+CCC(C)C(=O)O -495.4
+CCC(C)C(C)(C)C -220
+CCC(C)C(C)=O -284.1
+CCC(C)C(C)C -198.7 335
+CCC(C)C(C)CC -212.8 305
+CCC(C)C1=CC=CC=C1 -17.4
+CCC(C)CC -171.9 278
+CCC(C)CC(C)(C)CC -196.2
+CCC(C)CC(C)C -219.2
+CCC(C)CCCC(C)C -199.3
+CCC(C)CO -302
+CCC(C)Cl -166.7 415
+CCC(C)N -106.2
+CCC(C)O -292.8 406
+CCC(C)OC(C)(C)C -380
+CCC(C)OC(C)=O  422
+CCC(C)OC(C)CC -360.6
+CCC(C)S -96.1
+CCC(CC)(CC)CC -233.3
+CCC(CC)C(C)(C)C -172.9
+CCC(CC)C(C)C -211
+CCC(CC)CC -189.5
+CCC(CC)CO  315
+CCC(Cl)CCl -191.2
+CCC(Cl)Cl -131.3
+CCC(O)CC -314.9
+CCC1=CC=C(C)C=C1 -3.2
+CCC1=CC=C(CC)C=C1 -22.3
+CCC1=CC=C(O)C=C1 -144.1
+CCC1=CC=CC(C)=C1 -1.8
+CCC1=CC=CC(CC)=C1 -21.8
+CCC1=CC=CC(O)=C1 -146.1
+CCC1=CC=CC=C1 29.9 431
+CCC1=CC=CC=C1C 1.3
+CCC1=CC=CC=C1CC -19
+CCC1=CC=CC=C1N 71.2
+CCC1=CC=CC=C1O -145.2
+CCC1=CC=CS1 86.4
+CCC1=CCCCC1 -63.6
+CCC1CCCC1 -126.9 262
+CCC1CCCCC1 -171.5 238
+CCC1CO1 -83.5
+CCC=C(C)C -66.9
+CCC=C(C)C=O  206
+CCC=CC#N 119.7
+CCC=CCC -54.4
+CCC=CCCC -73.2
+CCC=O -185.6 188
+CCCC -125.8 372
+CCCC#N 33.6
+CCCC(=O)CC -277.6
+CCCC(=O)CCC -298.3
+CCCC(=O)O -475.9 443
+CCCC(=O)OCC -485.0 435
+CCCC(C)(C)C -205.7
+CCCC(C)(C)C(C)(C)C -193.8
+CCCC(C)(C)CC -219.9
+CCCC(C)=O -258.8 452
+CCCC(C)C -174.6 264
+CCCC(C)C(C)C -213.8 438
+CCCC(C)CC -192.6 280
+CCCC(C)CCC -211.9
+CCCC(C)CCC(C)C -199.5
+CCCC(C)O -311
+CCCC(C)S -83.8
+CCCC(CC)CC -210.7
+CCCC(O)CC -332.8
+CCCC1=CC=CC=C1 7.9
+CCCC1CCCC1 -147.7
+CCCC1CCCCC1 -192.3
+CCCC=C(C=O)CC  184
+CCCC=O -204.8 205
+CCCCC -146.9 243
+CCCCC#N 10.5
+CCCCC(=O)CC -297.1 410
+CCCCC(=O)CCC -349.3
+CCCCC(=O)CCCC -344.9
+CCCCC(=O)O -491.9
+CCCCC(C)(C)C -224.5
+CCCCC(C)=O -278.9 420
+CCCCC(C)C -194.5
+CCCCC(C)C(C)C -179.2
+CCCCC(C)CC -212.5
+CCCCC(C)CC(C)C -200.6
+CCCCC(C)CCC -180.4 225
+CCCCC(C)CCCC -258.6
+CCCCC(C)O -333.4
+CCCCC(C=O)CC -299.6 185
+CCCCC(CC)C(=O)O -559.5
+CCCCC(CC)CC -177.6
+CCCCC(CC)CO -365.3 288
+CCCCC(O)CC -355.3
+CCCCC1=CC=CC=C1 -11.8
+CCCCC1CCCC1 -168.3
+CCCCC1CCCCC1 -213.7
+CCCCC=O -228.4 206
+CCCCCC -166.9 225
+CCCCCC#N 21.8
+CCCCCC(=O)CC -338.6
+CCCCCC(=O)CCC -294.1
+CCCCCC(=O)O -511.9
+CCCCCC(C)(C)C -246.1 325
+CCCCCC(C)=O -264.1 305
+CCCCCC(C)C -215.3 420
+CCCCCC(C)C(C)C -194.9
+CCCCCC(C)CC -146.6 220
+CCCCCC(C)CCC -194.9
+CCCCCC(C)O -355.4
+CCCCCC(N)=O -324.2
+CCCCCC=O -217
+CCCCCCC -187.3 204
+CCCCCCC(=O)CC -294.1
+CCCCCCC(=O)O -536.2
+CCCCCCC(C)(C)C -206.3
+CCCCCCC(C)=O -345.1
+CCCCCCC(C)C -181.7 220
+CCCCCCC(C)CC -194.8
+CCCCCCC=O -263.8
+CCCCCCCC -208.2 206
+CCCCCCCC(=O)O -554.3
+CCCCCCCC(C)=O -340.7
+CCCCCCCC(C)C -260.2
+CCCCCCCC=O -291.9 200
+CCCCCCCCC -228.2 205
+CCCCCCCCC=O -260
+CCCCCCCCCC -249.5 235
+CCCCCCCCCCCCCCCC(=O)O -737.1
+CCCCCCCCCO -376.5
+CCCCCCCCCS -138.9
+CCCCCCCCN -173.5
+CCCCCCCCO -355.6 270
+CCCCCCCCS -123.3
+CCCCCCCN -216
+CCCCCCCO -336.5 275
+CCCCCCCS -149.9
+CCCCCCN -193.9
+CCCCCCO -315.9 280
+CCCCCCS -129.9
+CCCCCCl -174.9
+CCCCCO -294.6 320
+CCCCCOC(C)=O  360
+CCCCCS -110
+CCCCCSC -121.8
+CCCCCSCC -24.9
+CCCCCl -154.4 245
+CCCCN -91.9 312
+CCCCNCCCC -156.6
+CCCCO -274.9 343
+CCCCOC -258.1
+CCCCOC(=O)CC  405
+CCCCOC(C)=O -485.3 390
+CCCCOCCCC -332.8 175
+CCCCOCCO  238
+CCCCS -88.0 272
+CCCCSC -102.4
+CCCCSCCCC -167.7
+CCCCSSCCCC -160.6
+CCCCl -131.9 520
+CCCN -70.1 318
+CCCN(CCC)CCC -161
+CCCNCCC -116.0 260
+CCCO -255.1 385
+CCCOC -238.1
+CCCOC(C)=O  430
+CCCOC=O -462.7 455
+CCCOCC -272
+CCCOCCC -293.0 175
+CCCS -67.8
+CCCSC -82.2
+CCCSCC -104.8
+CCCSCCC -125.2
+CCCSSCCC -118.3
+CCCl -111.2 510
+CCF -272.5
+CCN -47.5 385
+CCN(CC)CC -92.7 215
+CCN(CC)CCO  320
+CCN(O)CC -121.8
+CCNC1=CC=CC=C1 56.3
+CCNCC -72.2 312
+CCO -234.6 400
+CCOC -216.4 190
+CCOC(=O)C(=O)OCC -742
+CCOC(=O)C(C)(C)C -536
+CCOC(=O)C(C)C  438
+CCOC(=O)CC -463.4
+CCOC(=O)CC(C)=O -566.0 350
+CCOC(=O)CC(C)C -527
+CCOC(=O)Cl -462.9
+CCOC(=O)OCC -637.9 450
+CCOC(C)(C)C -313.9
+CCOC(C)=O -443.6 470
+CCOC(C)OCC -453.5
+CCOC(OCC)OCC -635.1
+CCOC1=CC=CC=C1 -101.6
+CCOC=O -370.8 440
+CCOCC -252.1 175
+CCOCCO  235
+CCOCCOC(C)=O  380
+CCOCCOCC -408.1 170
+CCOCCOCCO  190
+CCOCOCC -414.7
+CCOO -210
+CCOS(=O)(=O)OCC -756.3 360
+CCOS(=O)OC -524
+CCOS(=O)OCC -552.2
+CCS -46.1 295
+CCSC -59.6
+CCSC(C)(C)C -148
+CCSC(C)=O -228.1
+CCSCC -83.5
+CCSSC -49.4
+CCSSCC -79.4
+CCl -82.6 625
+CF -236.6
+CN -20.9 430
+CN(C)C -24.0 190
+CN(C)C(=S)S 64.3
+CN(C)C1=CC=CC=C1 100.5 370
+CN(C)C=O -192.4 440
+CN(C)CCCN -36.8 219
+CN(C)CCO -203.6 220
+CN(CCO)CCO  305
+CN1C=CC=C1 103.1
+CN1CCCC1=O -210.8
+CN=C=O  517
+CNC -15.9 400
+CNC(=O)NC -221.6
+CNC(C)=O -248
+CNC(N)=O -234.7
+CNC1=CC=CC=C1 83.9 482
+CO -200.7 440
+COC -184.0 240
+COC(=O)C1=CC=CC=C1 -287.9
+COC(=O)CC#N -243.3
+COC(=O)CC(=O)OC -737.8
+COC(=O)CC(C)=O  280
+COC(=O)CCl -444
+COC(=O)CO -556.9
+COC(=O)Cl  475
+COC(C)(C)C -283.7 385
+COC(C)=O -413.3 505
+COC(C)C -252
+COC(C)COC(C)CO  270
+COC(C)OC -389.7 238
+COC1=C(O)C=CC(C)=C1 -291.9
+COC1=CC=CC=C1 -67.9 475
+COC1=CC=CC=C1N  415
+COC=O -357.8 525
+COCCO -377.2 285
+COCCOC -363.5 197
+COCCOCCO  241
+COCCOCCOC -519.9
+COCOC -348.5 235
+COO -127.8
+COS(=O)(=O)OC -687.0 449
+CS -22.9 340
+CSC -37.4
+CSC(C)(C)C -121.3
+CSC(C)C -90.5
+CSC1=CC=CC=C1 97.5
+CSO -190
+CSSC -24.7
+C[Si](C)(C)C -239.1
+C[Si](C)(C)Cl -352.8
+C[Si](C)(C)O[Si](C)(C)C -777.7
+C[Si](Cl)(Cl)Cl -528.9
+ClC(Cl)(Cl)C(Cl)(Cl)Cl -143.6
+ClC(Cl)(Cl)Cl -97.6
+ClC(Cl)=C(Cl)C(Cl)=C(Cl)Cl -29.9
+ClC(Cl)=C(Cl)Cl -10.9
+ClC(Cl)C(Cl)(Cl)Cl -142
+ClC(Cl)C(Cl)Cl -149.2
+ClC(Cl)C1=CC=CC=C1  585
+ClC(Cl)Cl -103.5
+ClC1=CC(Cl)=C(Cl)C=C1 -8.1
+ClC1=CC(Cl)=CC(Cl)=C1 -13.4
+ClC1=CC=C(Cl)C=C1 22.5 648
+ClC1=CC=CC(Cl)=C1 25.7
+ClC1=CC=CC(Cl)=C1Cl 3.8
+ClC1=CC=CC=C1 52.2 593
+ClC1=CC=CC=C1Cl 30.2 647
+ClC1CCCCC1 -163.7
+ClC=C(Cl)Cl -9
+ClC=CCl 5.0 460
+ClCC(Cl)(Cl)Cl -149.2
+ClCC(Cl)CCl -182.9
+ClCC(Cl)Cl -151.3
+ClCC1=CC=CC=C1 18.9 585
+ClCC1CO1 -108.0 385
+ClCCCCCl -183.4
+ClCCCCl -159.2
+ClCCCl -130.1 438
+ClCCl -94.7
+ClCl 0
+ClP(Cl)(Cl)(Cl)Cl -374.9
+ClP(Cl)Cl -287
+ClSCl -17.6
+ClSSCl -16.7
+Cl[SiH2]Cl -320.5
+Cl[SiH](Cl)Cl -513
+Cl[Si](Cl)(Cl)Cl -657
+FC(Cl)(Cl)C(Cl)(Cl)Cl -320.7
+FC(Cl)(Cl)C(F)(Cl)Cl -506.3
+FC(Cl)(Cl)Cl -290.7
+FC(Cl)C(F)(F)Cl -701.6
+FC(Cl)C(F)(F)F -915.5
+FC(Cl)Cl -284.5
+FC(F)(Cl)C(Cl)(Cl)Cl -489.9
+FC(F)(Cl)C(F)(Cl)Cl -716.8
+FC(F)(Cl)C(F)(F)Cl -937
+FC(F)(Cl)Cl -495.8
+FC(F)(F)C(Cl)(Cl)Cl -734.9
+FC(F)(F)C(Cl)Cl -735.3
+FC(F)(F)C(F)(Cl)Cl -920.1
+FC(F)(F)C(F)(F)Cl -1118.8
+FC(F)(F)C(F)(F)F -1350.5
+FC(F)(F)C1=CC=CC=C1 -581
+FC(F)(F)CCl -737.2
+FC(F)(F)Cl -710.3
+FC(F)(F)F -933.4
+FC(F)=C(F)C(F)(F)F -1151.7
+FC(F)=C(F)C(F)=C(F)F -1032.9
+FC(F)=C(F)Cl -505.5 607
+FC(F)=C(F)F -675.3 255
+FC(F)=CCl -315.5
+FC(F)C(F)(Cl)Cl -693.9
+FC(F)C(F)(F)F -1100.4
+FC(F)C(F)F -882.4
+FC(F)Cl -482.8
+FC(F)F -695.9
+FC1=CC=C(F)C=C1 -306.7
+FC1=CC=CC(F)=C1 -309.2
+FC1=CC=CC=C1 -115.4
+FC1=CC=CC=C1F -293.8
+FCC(Cl)(Cl)Cl -299.5
+FCC(F)(F)F -895.9
+FCC(F)F -730.7
+FCCF -450.4
+FCCl -263.7
+FCF -451
+FF 0
+FN(F)F -132.1
+FN(F)N(F)F -8.4
+FN=NF 82
+FP(F)(F)(F)F -1594.4
+FP(F)F -958.4
+FS(F)(F)(F)(F)F -1220.5
+F[Si](F)(F)F -1615
+N#CC#N 310.1
+N#CC1=CC=CC=C1 215.7
+N#CC1=CC=CN=C1 277.7
+N#CC1CC1 182.8
+N#CC=CC#N 340.2
+N#CCC#N 265.5
+N#CCCC#N 209.7
+N#CCCCCC#N 149.5 550
+N#CCl 135.7
+N#N 0
+NC(=O)C1=CC=CC=C1 -100.9
+NC(N)=O -245.8
+NC(N)=S 22.9
+NC1=CC=CC=C1 87.5 615
+NC1CC1 77
+NC1CCCC1 -54.9
+NC1CCCCC1 -104.0 275
+NC=O -193.9
+NCC(=O)O -392.1
+NCC1=CC=CC=C1 94.4
+NCCN -18.0 385
+NCCNCCN  357
+NCCO  410
+NN 95.5 23
+NNC1=CC=CC=C1 202.9
+NO -43.5
+O=C(C(F)(F)F)C(F)(F)F -1433
+O=C(Cl)C(Cl)(Cl)Cl -239.8
+O=C(Cl)C(Cl)Cl -241
+O=C(Cl)C1=CC=CC=C1 -103.2
+O=C(Cl)CCl -244.8
+O=C(Cl)Cl -219
+O=C(F)F -606.6
+O=C(O)C(=O)O -721.4
+O=C(O)C(Cl)(Cl)Cl -433.7
+O=C(O)C(F)(F)F -1031.4
+O=C(O)C1=CC=CC=C1 -294.0 570
+O=C(O)C1=CC=CC=C1Cl -325
+O=C(O)C1=CC=CC=C1O -494.8
+O=C(O)C1=CC=CN=C1 -221.5
+O=C(O)C=CC(=O)O -679.4
+O=C(O)CCC(=O)O -817.8
+O=C(O)CCl -427.6
+O=C(O)CO -583
+O=C1C=CC(=O)C=C1 -122.9
+O=C1C=CC(=O)O1 -398.3
+O=C1CCC(=O)N1 -375.4
+O=C1CCC(=O)O1 -527.9
+O=C1CCCC(=O)O1 -532.4
+O=C1CCCC1 -192.1
+O=C1CCCCC1 -226.1 419
+O=C1CCCCCN1 -239.6
+O=C1CCCCCO1 -396
+O=C1CCCN1 -197.4
+O=C1CCO1 -282.9
+O=C1OCCO1 -508.4
+O=C=NC1=CC=CC=C1 -16.2
+O=C=O -393.5
+O=C=S -142.0 209
+O=CC(Cl)(Cl)Cl -196.6
+O=CC1=CC=CC=C1 -36.7 192
+O=CC1=CC=CO1 -151.0 316
+O=CC=O -212.4
+O=CO -378.7 525
+O=NCl 52.5
+O=NF -66.5
+O=NO -78.7
+O=O 0
+O=P(Cl)(Cl)Cl -558.5
+O=P(F)(Cl)Cl -765.7
+O=S(=O)(O)O -735.1
+O=S(=O)=O -395.7
+O=S=O -296.8
+OC(CCl)CCl -318.4
+OC1=CC=C(O)C=C1 -265.3
+OC1=CC=CC(O)=C1 -274.7
+OC1=CC=CC(O)=C1O -434.2
+OC1=CC=CC=C1 -96.4 595
+OC1=CC=CC=C1O -267.5
+OC1CCCCC1 -286.2 300
+OCC(CO)(CO)CO -776.7
+OCC(Cl)CCl -316.3
+OCC(O)CO -577.9
+OCC1=CC=CC=C1 -100.4
+OCC1=CC=CO1 -211.8 370
+OCC1CCCO1 -369.1 280
+OCCCCCCO -461.2
+OCCCCCO -450.8
+OCCCCO -428.7
+OCCCO -408
+OCCCl -266.8 425
+OCCN(CCO)CCO -558.3 316
+OCCNCCO -397.1 662
+OCCO -389.4
+OCCOCCO -571.2
+OCCOCCOCCO -725
+OCl -76.8
+ON=C1CCCCC1 -74.9
+OO -135.4
+OOC1CCCCC1 -214.9
+S=C1SSC2=C1CCCC2 156
+S=C=S 116.7 90
+SC1=CC=CC=C1 111.3
+SC1CCCCC1 -96.2
+SCC1=CC=CC=C1 91.7
+SCCS -9.7
+[SiH3]Cl -141.8
+[SiH3][SiH2][SiH3] 120.9
+[SiH3][SiH3] 80.3`;
 })(typeof window === 'undefined' ? module.exports : window);
