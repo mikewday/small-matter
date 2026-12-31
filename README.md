@@ -2,7 +2,7 @@
 
 An interactive look at atoms and molecules. Heat, freeze and seal a drop of water, follow the steam into the open space, push it back together, fill the space with any molecule you have built, dissolve salt, see why oil will not mix, zoom from the drop to a molecule to an atom, and build molecules from single atoms.
 
-Status: mockup 73 (December 2026). The main area is a playground for free play. The Classroom holds ten short guided experiments.
+Status: mockup 74 (December 2026). The main area is a playground for free play. The Classroom holds ten short guided experiments.
 
 ## Files
 
@@ -38,8 +38,11 @@ Open `index.html` in a browser to run it. There is nothing to install.
 
 ## What is simulated and what is guided
 
+Every place where the site is not simply following measured physics is marked in the code, with the reason. Search the files for `ASSUMPTION` (something taken to be true, or left out, to keep things simple) and `ALTERED` (real physics changed on purpose, usually so it can be seen in seconds or with about a hundred molecules). The general ones, including what the container is assumed to be, are at the top of `sim.js`.
+
 - Attraction between + and − parts, contact and heat motion are calculated in a flat slice.
 - The ice pattern, how fast salt spreads and oil floats, the temperature scale, and the lid blast are guided. For molecules other than water, measured melting and boiling points are given to the simulation, which tunes how tightly they stick to match.
+- Surface tension follows the real rule, with a strength set by trial.
 - The space and pressure figures shown are measured values for real water.
 
 Copyright (c) 2026 Michael Day. All rights reserved. Built with Claude (Anthropic). See `LICENSE`.

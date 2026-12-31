@@ -4,6 +4,7 @@
   'use strict';
   var node = typeof window === 'undefined', rq = function (f) { return node ? require('./' + f) : root; }, Mix = rq('mix.js').Mix, Fl = rq('fluid.js'), P = Mix.prototype, D = 2.76, HALF = 52.25 * Math.PI / 180, K0 = 273.15;
   // distance from a + to the next − in the real crystal, in angstroms. These all stack the way table salt does.
+  // ASSUMPTION: that is true of the first list. The second list (LAYER, two − for every +) really has several different patterns. They are all drawn as the same simple staggered rows, with their real spacing.
   var ROCK = { ClNa: 2.82, ClK: 3.15, FNa: 2.31, MgO: 2.11, CaO: 2.41, FK: 2.67, HNa: 2.44, MgS: 2.6, CaS: 2.85, FeO: 2.16 }, LAYER = { CaCl2: 2.74, Cl2Mg: 2.5, CaF2: 2.36, F2Mg: 1.99, Cl2Fe: 2.45, Cl2Cu: 2.3 };
   // give a salt its real spacing, so neighbors line up exactly
   var fluid0 = root.fluidOf || Fl.fluidOf; function fluid(m, B) { var F = fluid0(m, B), a = ROCK[F.k] || LAYER[F.k]; if (!a) return F; var met = function (q) { return q.ion > 0; }, L = F.atoms.slice().sort(function (p, q) { return met(q) - met(p); }), put = L.length === 2 ? [[-a / 2, 0], [a / 2, 0]] : L.length === 3 ? [[0, 0], [-a, 0], [a, 0]] : null; if (!put) return F;
@@ -13,6 +14,8 @@
   function lean(F) { if (F.lean !== undefined) return F.lean; var o, x = 0, y = 0; F.atoms.forEach(function (a) { if (a.el === 'O') o = a; else { x += a.x / 2; y += a.y / 2; } }); F.ox = o.x; F.oy = o.y; return F.lean = Math.atan2(y - o.y, x - o.x); }
   root.waterLean = lean;
   var grid0 = P.grid; P.grid = function (q, ox, oy) { var F = this.fl[q], S = this.sites, base = S.length, u, v, g = this, i, j, top = this.lid === 2 ? this.lidY + 1.6 : 1;
+    // Oxygens 2.76 angstroms apart, as measured. ASSUMPTION: this is one layer of ordinary ice laid flat, so each molecule has three neighbors. Real ones have four, the last one in the layer above or below.
+    // ALTERED: the pattern is given, and molecules are led to it. Letting ice find its own pattern takes far longer than anyone would wait, even on a large computer.
     if (F.k === 'H2O') { var a = D * Math.sqrt(3), L = lean(F), put = function (x, y, b) { if (x < 1.2 || y < top || x > g.w - 1.2 || y > g.h - 1.2) return; var an = (b ? Math.PI / 2 + HALF : Math.PI / 2) - L, c = Math.cos(an), s = Math.sin(an); S.push({ x: x - F.ox * c + F.oy * s, y: y - F.ox * s - F.oy * c, a: an, b: b, nb: [], who: -1, q: q, full: 3 }); };
       for (v = -40; v <= 40; v++) for (u = -40; u <= 40; u++) { var bx = ox + a * (u + (v & 1) / 2), by = oy + v * 1.5 * D; put(bx, by, 0); put(bx, by - D, 1); }
       for (i = base; i < S.length; i++) for (j = i + 1; j < S.length; j++) if (Math.hypot(S[i].x - S[j].x, S[i].y - S[j].y) < D * 1.12) { S[i].nb.push(j); S[j].nb.push(i); } return; }
@@ -24,14 +27,19 @@
       // against anything else, look atom by atom
       var cb = Math.cos(T ? T.a : this.a[j]), sb = Math.sin(T ? T.a : this.a[j]); for (p = 0; p < A.atoms.length; p++) for (z = 0; z < B.atoms.length; z++) { var U = A.atoms[p], V = B.atoms[z], ex = dx + V.x * cb - V.y * sb - U.x * c + U.y * s, ey = dy + V.x * sb + V.y * cb - U.x * s - U.y * c; if (Math.hypot(ex, ey) < (U.el === 'H' || V.el === 'H' ? 1.5 : 2.35)) return false; } } return true; };
   // growing ice has no room for ions, so it shoves them ahead of it into the water that is still liquid
+  // ALTERED: the ion and a water molecule trade places in one step. Really the ion drifts there.
   P.shove = function (q, X, Y) { var j, b = -1, bd = 3.4, i, t = -1, B = this.pocket(), S = this; for (j = 0; j < this.n; j++) if (this.salty(j) && this.site[j] < 0) { var d = Math.hypot(this.x[j] - X, this.y[j] - Y); if (d < bd) { bd = d; b = j; } } if (b < 0 || !B) return false; var far = function (k) { return Math.hypot(S.x[k] - B.x, S.y[k] - B.y); }, r0 = far(b), best = 1e9;
     for (i = 0; i < this.n; i++) if (this.sp[i] === q && this.site[i] < 0 && !this.free[i] && far(i) < r0 - 0.8) { var D1 = Math.hypot(this.x[i] - this.x[b], this.y[i] - this.y[b]); if (D1 < best) { best = D1; t = i; } } if (t < 0) return false; var x = this.x[b], y = this.y[b]; this.x[b] = this.x[t]; this.y[b] = this.y[t]; this.x[t] = x; this.y[t] = y; return true; };
   // the last salty pocket: everything the ice pushes out ends up in the lower corner nearest most of the salt
   P.salty = function (j) { var F = this.F(j); return !!F.ion || !!F.rock; };
+  // ALTERED: all of it goes to one corner so it can be seen. Real ice traps many tiny pockets between its grains.
   P.pocket = function () { if (this.pk !== undefined && this.pkT === this.steps) return this.pk; var c = 0, x = 0, w = this.water(); for (var j = 0; j < this.n; j++) if (this.salty(j) && this.home(j)) { c++; x += this.x[j]; } this.pkT = this.steps; if (!c || w < 0 || this.ts[w] > -0.3) { this.side = 0; return this.pk = null; } if (!this.side) this.side = x / c < this.w / 2 ? -1 : 1; return this.pk = { x: this.side < 0 ? 4 : this.w - 4, y: this.h - 4, r: Math.sqrt(c * 24 / 1.57) }; };
+  // ALTERED: how fast crystals grow and melt is set by eye. ASSUMPTION: freezing starts as soon as it is cold enough. Very clean, still water can really stay liquid well below 0.
+  // ALTERED: "brim" keeps ice from growing into a tall tower. It limits the height to about what this many molecules need, plus a little.
   P.phase = function () { this.surf = this.top(); this.settle(); if (this.T < -268) return; var i, j, q, S, self = this, n = this.n, lidded = this.lid === 2 ? this.lidY + 1.6 : -1e9, full = 0; for (i = 0; i < n; i++) if (this.home(i) && !this.free[i]) full += this.F(i).k === 'H2O' ? 9.9 : this.F(i).ion ? 7 : this.bulk(i); var brim = Math.max(lidded, this.h - full / this.w - 4.2); // anything that has been trying to reach its place for a while and can't gets to look for another
     var lost = this.lost || (this.lost = {}); for (i = 0; i < n; i++) if (this.site[i] >= 0) { var g0 = this.sites[this.site[i]], id0 = this.id[i]; if (Math.hypot(g0.x - this.x[i], g0.y - this.y[i]) > 1.3) { if ((lost[id0] = (lost[id0] || 0) + 1) > 25) { g0.who = -1; this.site[i] = -1; delete lost[id0]; } } else if (lost[id0]) delete lost[id0]; } this.prune(); this.slump();
     for (q = 0; q < this.fl.length; q++) { var F = this.fl[q], t = this.ts[q], ice = [], rest = []; if (F.ion) continue; for (i = 0; i < n; i++) if (this.sp[i] === q) (this.site[i] >= 0 ? ice : rest).push(i); S = this.sites; if (!ice.length && !rest.length) continue;
+      // chilled this fast and this far, real water also locks up with no pattern (amorphous ice). About -140 C is close to where that happens.
       if (F.k === 'H2O' && this.T < -140) continue;
       if (t < -0.5) { rest = rest.filter(function (k) { return self.home(k) && !self.free[k]; });
         // a tiny seed that nothing has joined lets go and tries another spot

@@ -19,6 +19,9 @@
   var CR = { H2: [-240, 12.8], O2: [-118.6, 49.8], N2: [-146.9, 33.5], CO2: [31, 72.8, -56.6, 5.11], CO: [-140.3, 34.5], NO: [-93, 64], Cl2: [143.8, 76], H2O2: [457, 214], H3N: [132.3, 111.3], H4N2: [380, 145], CH4: [-82.6, 45.4], C2H2: [35.2, 60.6, -80.7, 1.26], C2H4: [9.2, 49.7], C2H6: [32.2, 48.1], C3H8: [96.7, 41.9], CH4O: [239.4, 79.8], C2H6O: [240.8, 60.6], CH2O: [135, 65], C2H4O2: [319, 57], CHN: [183.5, 53], CCl3H: [263.2, 54], ClH: [51.5, 82] };
   // where a substance melts and boils under this much pressure: a straight line of log(pressure) against 1/temperature,
   // through the measured sea-level boiling point and the measured critical point
+  // ASSUMPTION: the heat it takes to boil something is the same at every temperature, which is what makes that line straight. It really drops a little as things get hotter, so the far ends are less exact.
+  // ASSUMPTION: if the critical point isn't listed, boiling is taken to need about 100 joules per mole for each kelvin (close to Trouton's rule).
+  // ASSUMPTION: pressure doesn't move melting points, which is nearly true for the places here. Salts and metals keep their sea-level values. Gravity is the same everywhere.
   function points(m, pl) {
     var r = function (v) { return pl.k === 'sea' ? v : Math.round(v); };
     if (!m || m.k === 'H2O') return { tm: pl.w <= 0 ? pl.w : 0, tb: pl.w, sub: pl.w <= 0, crit: !!pl.crit };

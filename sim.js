@@ -5,8 +5,22 @@
 // What is guided: the ice pattern (molecules are led to the real six-sided lattice), the rate at which salt comes
 // loose, and the temperature scale (lined up by hand so ice, water and steam appear at 0 and 100 C).
 (function (root) {
+// HOW TO READ THE NOTES IN THIS CODE. Two words mark every place where the site is not simply following measured physics. Search all files for them:
+//   ASSUMPTION: something taken to be true, or left out, to keep things simple.
+//   ALTERED: real physics that was changed on purpose, with the reason. Usually it is so that something can be seen in seconds, or with 100 molecules.
+// ASSUMPTION: the container. Some notes here call it "the glass", but on screen we never say what it is made of. It is perfect: stiff, smooth, never melts,
+//   never cracks (only the lid can blow off), never reacts with what is inside, and carries heat evenly. Real glass softens somewhere above 500 C, and hydrogen fluoride eats it.
+// ASSUMPTION: the world is a flat slice one molecule thick. Real molecules have neighbors in front and behind too, so counts of neighbors and room taken up are close, not exact.
+// ASSUMPTION: molecules are stiff. Their bonds don't stretch or bend while they move, and quantum effects are left out.
+// ASSUMPTION: the chamber holds only what was put in. Outside air counts as pressure on the lid and on boiling points, but no air molecules are in there.
+// ASSUMPTION: a hundred or so molecules stand in for a drop, which really holds more than a billion trillion, so results wobble far more from run to run than in real life.
   'use strict';
   var WATER = 0, NA = 1, CL = 2, OIL = 3, MAX = 540, OH = 0.96, HALF = 52.25 * Math.PI / 180, D = 2.8;
+  // ROOM: a gas gets 12 times more space each way, which is right for steam (12 x 12 x 12 is about 1,700 times the volume).
+  // ASSUMPTION: in this flat slice only two of those directions exist, so the area is 144 times bigger, not 1,700.
+  // ALTERED: FLY makes free molecules cover 14 times more ground each step. In real life, liquid and gas molecules at the same temperature have the same average speed;
+  //   the liquid ones just keep bumping. Here the liquid's own motion is slowed so it can be watched, and this keeps a gas from crawling.
+  // ALTERED: SLOPE tilts the floor of the room so cooled molecules have a natural way back down to the middle.
   var MASS = [18, 23, 35, 45], INERT = [5, 5, 5, 190], ROOM = 12, FLY = 14, SLOPE = 0.36, LIDK = 0.94, KC = 190, QH = 0.42, QO = -0.84, QI = 0.75, RC = 8, SOFT = 0.35;
   // contact distances and stickiness for each pair of kinds
   var SIG = [[3.0, 2.45, 3.25], [2.45, 3.4, 2.65], [3.25, 2.65, 4.0]], EPS = [[0.7, 0.4, 0.4], [0.4, 0.3, 0.3], [0.4, 0.3, 0.3]];
@@ -41,12 +55,15 @@
   // closed off: the lid is locked on, or the press has come down close to the top of the space
   Object.defineProperty(P, 'shut', { get: function () { var p = this.press; return this.lid === 2 || !!(p && p.go > 0 && p.y > -45 && (p.mode !== 'free' || p.dense)); } });
   // water somewhere other than sea level: below its boiling point it moves as usual, above that it is gas
+  // ALTERED: the last few degrees before boiling are stretched or squeezed to land on the boiling point for that pressure.
   P.thin = function (T) { var b = this.bp; return T >= b ? 106 + T - b : T <= 95 ? T : 95 + (T - 95) / (b - 95) * 2; };
   // change how hard the surroundings push: new melting and boiling points, and a new size for the space a gas spreads into
   P.setAir = function (q, gap) { if (this.mol) { this.mol.tm = q.tm; this.mol.tb = q.tb; this.mol.sub = q.sub; } else this.bp = q.sea ? undefined : q.tb; this.rt = ROOM; };
   P.resizeRoom = function (dt) { var was = this.rf, k = this.rf = Math.abs(this.rt - was) < 0.02 ? this.rt : was + (this.rt - was) * Math.min(1, dt * 0.09), g = k / was, m = this.w / 2, i, x, y; this.R = this.room();
     for (i = 0; i < this.n; i++) if (!this.home(i)) { x = m + (this.x[i] - m) * g; y = this.h + (this.y[i] - this.h) * g; x = Math.max(this.R.x0 + 1, Math.min(this.R.x1 - 1, x)); this.x[i] = x; this.y[i] = Math.max(this.R.y0 + 1, Math.min(y, this.floor(x) - 1.3)); } };
   P.toWater = function (T) { var m = this.mol; return T >= m.tb ? 100 + (T - m.tb) + 6 : T <= m.tm ? (T + 273.2) / (m.tm + 273.2) * 270 - 270 - 3 : 1 + (T - m.tm) / (m.tb - m.tm) * 95; };
+  // ALTERED: this table was set by hand so that this small flat drop freezes, flows and boils at the temperatures real water does.
+  //   A plain "motion rises evenly with temperature" rule gives the wrong melting and boiling points at this size. The jump after 95 is boiling.
   P.kT = function (T) { if (this.shut && T > 95) return 0.8 + (T - 95) * 0.0026;   // sealed: trapped steam presses down, so most of it stays liquid
     var A = [[-273, 0], [-40, 0.1], [0, 0.34], [25, 0.46], [60, 0.62], [95, 0.8], [105, 2.0], [140, 3.6], [300, 6]];
     for (var i = 1; i < A.length; i++) if (T <= A[i][0]) { var p = A[i - 1], q = A[i], f = (T - p[0]) / (q[0] - p[0]); return p[1] + (q[1] - p[1]) * Math.max(0, f); } return 6; };
@@ -73,6 +90,7 @@
   P.remove = function (i) { var L = --this.n, self = this; if (this.site[i] >= 0) this.sites[this.site[i]].who = -1; ['k', 'x', 'y', 'a', 'vx', 'vy', 'va', 'fx', 'fy', 'fa', 'fold', 'site', 'cr', 'nw', 'id', 'rel', 'free'].forEach(function (q) { self[q][i] = self[q][L]; }); if (i !== L && this.site[i] >= 0) this.sites[this.site[i]].who = i;
     this.springs = this.springs.filter(function (S) { return S[0] !== i && S[1] !== i; }); this.springs.forEach(function (S) { if (S[0] === L) S[0] = i; if (S[1] === L) S[1] = i; }); this.site[L] = -1; this.cr[L] = 0; this.rel[L] = 0; this.hb.length = 0; };
   // the lid is gone: a release wave runs down through the water and each layer flies out as the wave reaches it
+  // ALTERED: how fast the blast travels and how far things fly are set by eye from the measured pressure. A real burst is over in millionths of a second.
   P.burst = function (p) { this.lid = 0; this.front = this.lidY; this.force = Math.max(0.6, Math.min(2.2, 0.5 + Math.log(p) * 0.38)); this.rel.fill(0); };
   // The lid slides like a piston. Outside air pushes it down; molecules flying underneath push it up. It comes to rest where the two match.
   // modes: free (slides by itself), held (someone is dragging it), lock (can't move), up (going back to its parking place at the top)
@@ -85,6 +103,8 @@
   P.lifts = function (i) { return !this.k[i] && this.tv > 98 ? this.T + 273 : 0; };
   P.bulk = function (i) { return this.mol && !this.k[i] ? this.mol.hx * this.mol.hy * 1.1 : [10.2, 10, 10, 42][this.k[i]]; };
   P.boilK = function () { return (this.mol ? this.mol.tb : this.bp === undefined ? 100 : this.bp) + 273; }; P.kindAt = function () { return 0; };
+  // The push on the lid follows the gas law. ASSUMPTION: 150 molecules at 22 C and normal pressure are taken to fill 42% of the full space, which sets the scale.
+  // ALTERED: the lid has no weight and is slowed down so its slide can be followed.
   P.capStep = function (dt) { var p = this.press, i, R = this.R = this.R || this.room(), full = this.areaAt(R.y0), C = 0.42 * full / (150 * 295), gas = {}, tk = {}, liq = 0, all = 0, need = 0, sum = 0, q;
     if (p.go < 0) { p.y -= Math.min(30, 3 + (this.h - p.y) * 0.2) * dt; if (p.y < R.y0) this.press = null; return; }
     for (i = 0; i < this.n; i++) { var L = this.lifts(i), b = this.bulk(i); all += b; if (L) { q = this.kindAt(i); gas[q] = (gas[q] || 0) + L; tk[q] = this.boilK(i); sum += L; need += b; } else liq += b; }
@@ -118,6 +138,7 @@
   // molecules flying free in a gas: when two of these meet they bounce off each other at full speed, like billiard balls. Two alone can't stick:
   // with no third molecule there to carry energy away, they have too much speed to hold on.
   P.loose = function () { var hot = this.tv > 98 && !this.shut, F = this.free, i, w; for (i = 0; i < this.n; i++) { if (this.k[i] || this.site[i] >= 0) { F[i] = 0; continue; } if (!this.home(i)) { F[i] = 1; continue; } if (!hot) { F[i] = 0; continue; } w = this.nw[i]; if (F[i]) { if (w > 1) F[i] = 0; } else if (w === 0 || w === 1 && this.r() < 0.12) F[i] = 1; } };
+  // ASSUMPTION: free molecules bounce as round balls of one average size, whatever their shape.
   P.bounce = function (i, j, dx, dy, r2) { var d = this.mol ? Math.max(3, (this.mol.hx + this.mol.hy) / 2) : 3.1; if (r2 > d * d) return; var l = Math.sqrt(r2) || 0.1, nx = dx / l, ny = dy / l, v = (this.vx[j] - this.vx[i]) * nx + (this.vy[j] - this.vy[i]) * ny; if (v >= 0) return; this.vx[i] += v * nx; this.vy[i] += v * ny; this.vx[j] -= v * nx; this.vy[j] -= v * ny; this.va[i] = this.va[i] * 0.4 + this.g() * 0.12; this.va[j] = this.va[j] * 0.4 + this.g() * 0.12; };
   P.forces = function () {
     var n = this.n, k = this.k, x = this.x, y = this.y, a = this.a, fx = this.fx, fy = this.fy, fa = this.fa, i, j, p, q;
@@ -165,6 +186,7 @@
     }
   };
   // cooled steam falls, settles on the slope as dew, and runs downhill into the glass
+  // ALTERED: this path is led, not calculated. Left alone, so few molecules would take far too long to find their way back.
   P.lead = function (i, dt) { var f = (this.id[i] * 0.618) % 1, f2 = (this.id[i] * 0.755) % 1, x = this.x[i], y = this.y[i], left = x < this.w / 2, tx = this.w * (left ? 0.08 + 0.4 * f2 : 0.92 - 0.4 * f2), rest = this.floor(x) - 1.6 - 3.2 * Math.floor(f * 2.6), dx = 0, dy = 0, over = x > 1.5 && x < this.w - 1.5;
     if (y < rest - 0.5) { dy = Math.min(rest - y, (9 + 6 * f) * dt); if (!over) dx = 0.12 * dy * Math.sin(y * 0.05 + f * 6); }
     else if (Math.abs(x - tx) > 1 && !(over && f2 > 0.8)) { dx = Math.sign(tx - x) * (3.6 + 2.6 * f2) * dt; if (Math.abs(dx) > Math.abs(tx - x)) dx = tx - x; dy = this.floor(x + dx) - this.floor(x); if (over) dy += 0.12; }
@@ -189,6 +211,7 @@
       this.vx[i] = Math.max(-cap, Math.min(cap, this.vx[i])); this.vy[i] = Math.max(-cap, Math.min(cap, this.vy[i])); this.va[i] = Math.max(-3, Math.min(3, this.va[i]));
       var want = this.site[i] >= 0 && this.sites[this.site[i]].b ? 1 : 0; this.fold[i] += (want - this.fold[i]) * 0.03; }
     this.clock2 = (this.clock2 || 0) + dt;
+    // ALTERED: this nudge only changes direction, never speed, so the close view isn't empty for long stretches.
     // about one molecule at a time should be in the glass once steam fills the room: if none is, turn the nearest one towards it
     this.look = (this.look || 0) + dt; if (hot2 && this.look > 3) { this.look = 0; var inN = 0, bi = -1, bd = 1e9, mid = this.w / 2; for (i = 0; i < n; i++) { if (this.k[i]) continue; if (this.home(i)) { inN++; continue; } var ax = this.w * (0.15 + 0.7 * this.r()) - this.x[i], ay = 3 - this.y[i], dd = Math.hypot(ax, ay); if (this.y[i] < -5 && Math.abs(this.x[i] - mid) < -this.y[i] * 2 && dd < bd) { bd = dd; bi = i; } }
       if (inN < 1 && bi >= 0) { var sp2 = Math.hypot(this.vx[bi], this.vy[bi]), tx2 = this.w * (0.2 + 0.6 * this.r()) - this.x[bi], ty2 = 3 - this.y[bi], tl = Math.hypot(tx2, ty2); this.vx[bi] = sp2 * tx2 / tl; this.vy[bi] = sp2 * ty2 / tl; } }

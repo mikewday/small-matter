@@ -4,6 +4,8 @@
   'use strict';
   // r: outer shell size, need: empty seats in the outer shell (for a metal, how many electrons it gives away), val: electrons in it,
   // inn: inner shells [radius, count], en: how hard it pulls on electrons (Pauling), more: extra electrons iron can give when pushed
+  // ASSUMPTION: r is close to the real size in angstroms (O and H come out 0.96 apart, as in real water), but other bonds can be off by about a tenth or more.
+  // ASSUMPTION: electrons in rings are the classic school picture, used because it is easy to count. Real electrons don't travel in circles. cloud.js draws the truer picture.
   var EL = {
     H:  { name: 'Hydrogen',   p: 1,  n: 0,  r: 0.34, need: 1, val: 1, seats: 2, inn: [], col: '#ff9fb0', en: 2.2 },
     O:  { name: 'Oxygen',     p: 8,  n: 8,  r: 0.62, need: 2, val: 6, seats: 8, inn: [[0.3, 2]], col: '#45cfd0', en: 3.4 },
@@ -73,6 +75,7 @@
     this.at.forEach(function (a) { if (a.el !== 'Fe' || a.grown || a.ion !== 2 || a.need || a.drag) return; a.b.some(function (B) { var c = B.o; if (!B.ionic || c.need !== 1 || c.drag || !/^(O|F|Cl)$/.test(c.el) || self.t - B.t < 2.5) return false; a.grown = 1; a.ion++; c.ion--; c.need--; B.n++; B.t = self.t; c.b.forEach(function (q) { if (q.o === a) { q.n++; q.t = self.t; } }); if (self.on.bond) self.on.bond(self.group(a), a, c); return true; }); });
     this.at.forEach(function (a) { if (!a.need || a.ion) return; a.b.forEach(function (B) { var c = B.o; if (B.ionic || B.sea || !c.need || B.n >= cap(a.el, c.el) || a.id > c.id || !a.need || a.drag || c.drag) return; if (self.t - B.t < 2.5) return; B.n++; c.b.forEach(function (q) { if (q.o === a) { q.n++; q.t = self.t; } }); B.t = self.t; a.need--; c.need--; if (self.on.bond) self.on.bond(self.group(a), a, c); }); }); };
   // burning: loosen everything that can react, then sort the atoms into what they would really become
+  // ALTERED: in the build area a spark goes straight to the finished products. The chamber plays out the real steps in between.
   P.spark = function () { var self = this, gs = [], seen = [], keys = {}; this.at.forEach(function (a) { if (seen.indexOf(a) >= 0) return; var g = self.group(a); seen = seen.concat(g); var k = self.key(g); keys[k] = 1; gs.push([k, g]); });
     var fuel = /^(H2|CO|C\d*H\d+O?\d*|H3N|H4N2|CHN|CH4N2O)$/, burn = keys.O2 && gs.some(function (q) { return fuel.test(q[0]); }), chl = !burn && keys.H2 && keys.Cl2; if (!burn && !chl) return keys;
     // use only what comes out even: every atom has to end up in a finished molecule
@@ -89,6 +92,7 @@
     while (pool.H.length > 1 && pool.O.length) team([pool.O.pop(), pool.H.pop(), pool.H.pop()]); while (pool.H.length && pool.Cl.length) team([pool.H.pop(), pool.Cl.pop()]);
     ['N', 'O', 'H', 'Cl'].forEach(function (e) { while (pool[e].length > 1) team([pool[e].pop(), pool[e].pop()], 1); }); this.hot = 9; return true; };
   // the angle at a middle atom, in the flat view
+  // ALTERED: molecules are squashed flat, so angles differ from real ones. Methane shows about 90 degrees and is really 109.5; ammonia shows about 117 and is really 107. Water's 104.5 is right.
   P.angle = function (m) { var n = m.b.length, d = 0, t = false; if (n > 4) return n > 5 ? 59 : 71; if (n === 2 && m.el === 'S' && m.b[0].o.el === 'S' && m.b[1].o.el === 'S') return 133; m.b.forEach(function (q) { if (q.n === 2) d++; if (q.n === 3) t = true; }); if (n > 3) return 89; if (n === 3) return 117; if (m.el === 'C' && (t || d > 1)) return 178; if (m.b.some(function (q) { return q.ionic; })) return 140; return m.el === 'O' ? 104.5 : 116; };
   // a finished molecule, already in shape
   P.make = function (m, x, y, big) { if (m.lump && big) { var G = [], i0; for (i0 = 0; i0 < 7; i0++) { var g0 = i0 * TAU / 6, r0 = i0 < 6 ? EL[m.k].r * 1.92 : 0; G.push(this.add(m.k, x + r0 * Math.cos(g0), y + r0 * Math.sin(g0))); } for (i0 = 0; i0 < 7; i0++) for (var j0 = 0; j0 < i0; j0++) if (Math.hypot(G[i0].x - G[j0].x, G[i0].y - G[j0].y) < EL[m.k].r * 2.3) this.weld(G[i0], G[j0], true); return G; } var q = m.b.split(';'), els = q[0].split(' '), T = new Bench(60, 60), self = this, c = [30, 30], XY = m.xy || (m.cat || m.piece && els.length > 4 && (q[1] || '').split(',').length >= els.length) && root.CAT && root.CAT.lay(els, (q[1] || '').split(',').filter(Boolean).map(function (t) { return t.split(/[-=#]/).map(Number); })); els.forEach(function (e, i) { if (XY) { T.add(e, 30 + XY[i][0], 30 + XY[i][1]).need = 0; return; } if (m.chain) { var C = i < 6 ? i : i < 9 ? 0 : i > 16 ? 5 : 1 + ((i - 9) >> 1), up = C % 2 ? 1 : -1, cx = 30 + (C - 2.5) * 1.45, cy = 30 + up * 0.4; if (i < 6) T.add(e, cx, cy).need = 0; else { var end = i === 8 || i === 19, sd = i < 9 ? i - 6.5 : i > 16 ? i - 17.5 : (i - 9) % 2 - 0.5; T.add(e, cx + (end ? (C ? 1.5 : -1.5) : sd * 1.3), cy + (end ? -up * 0.5 : up * 1.35)).need = 0; } return; } if (m.ring) { var rr = i * TAU / els.length; T.add(e, 30 + 2.5 * Math.cos(rr), 30 + 2.5 * Math.sin(rr)).need = 0; return; } T.add(e, 30 + 1.1 * i * Math.cos(i * 2.4) * 0.6, 30 + 1.1 * i * Math.sin(i * 2.4) * 0.6).need = 0; });
@@ -97,6 +101,7 @@
   P.step = function (dt) {
     var A = this.at, n = A.length, i, j, k; this.t += dt; this.hot = Math.max(0, this.hot - dt); if (!this.hot) for (i = 0; i < n; i++) A[i].goal = 0; else if (!A.some(function (a) { return a.goal && a.need; })) this.hot = Math.min(this.hot, 0.6); this.settle();
     for (i = 0; i < n; i++) { A[i].fx = this.quiet ? 0 : (Math.random() - 0.5) * 9; A[i].fy = this.quiet ? 0 : (Math.random() - 0.5) * 9; }
+    // ALTERED: real atoms with empty seats join the moment they meet. Here they wait for you, so nothing happens that you didn't do.
     // atoms in the build area hold still and join only when someone brings them together
     for (i = 0; i < n; i++) if (A[i].drag) A[i].held = A[i].drag.fast ? 0 : this.t + 1.2;
     var touch = null;

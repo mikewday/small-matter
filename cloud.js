@@ -7,6 +7,7 @@
   var A0 = 0.529, EL = root.EL, N4 = 3.7;
   // Slater's rules: how much of the nucleus an outer electron feels, and which shell it is in. Electrons in its own shell block 0.35 each,
   // those one shell in block 0.85, and deeper ones block fully. (The fourth shell counts as 3.7, which is part of the rules.)
+  // ASSUMPTION: Slater's shortcut leaves out the ripples close to the nucleus and treats every outer electron in a shell alike. The overall size is what it gets right.
   function slater(el) { var E = EL[el], I = E.inn, n = I.length + 1, s = (n === 1 ? 0.3 : 0.35) * (E.val - 1); I.forEach(function (S, q) { s += S[1] * (q === I.length - 1 ? 0.85 : 1); }); return { n: n, z: (E.p - s) / (n > 3 ? N4 : n) / A0 }; }
   function core(el) { var E = EL[el], Z = E.p, I = E.inn; return I.map(function (S, q) { var s = (q ? 0.35 : 0.3) * (Math.min(S[1], 8) - 1); for (var k = 0; k < q; k++) s += I[k][1] * (k === q - 1 ? 0.85 : 1); return { n: q + 1, z: (Z - s) / (q + 1) / A0, c: S[1] }; }); }
   // the same picture every time: a small seeded random source
@@ -15,6 +16,7 @@
   function rad(R, n, z) { var p = 0; for (var i = 0; i < 2 * n + 1; i++) p -= Math.log(1 - R()); return p / (2 * z); }
   function flat(R, r) { var u = 2 * R() - 1, g = R() * 6.28318, q = r * Math.sqrt(1 - u * u); return [q * Math.cos(g), q * Math.sin(g)]; }
   // sodium's one outer electron is really spread over twice the width shown, so very wide clouds are drawn in
+  // ALTERED: at full width it would cover its neighbors. The shape is the same, only smaller.
   function fit(el, S) { return Math.min(1, EL[el].r * 1.3 / (S.n / S.z)); }
   // near: fine specks for a close view. far: fewer pixels, so soft light carries the shape instead.
   function sheet(w, h, far, pts, col, soft) { var px = far ? 40 : 105; var c = document.createElement('canvas'); c.width = Math.ceil(w * px); c.height = Math.ceil(h * px); var g = c.getContext('2d'), cx = c.width / 2, cy = c.height / 2; pts.forEach(function (p, i) { var x = cx + p[0] * px, y = cy + p[1] * px, k = p[2] || col; g.fillStyle = k; if (p[3] !== 0 && (far || i % 2 === 0)) { g.globalAlpha = far ? 0.075 : 0.05; g.beginPath(); g.arc(x, y, soft * (far ? 1.5 : 1) * px, 0, 6.2832); g.fill(); } g.globalAlpha = far ? 0.55 : 0.5; g.beginPath(); g.arc(x, y, far ? 0.9 : 1.5, 0, 6.2832); g.fill(); }); return { c: c, w: w, h: h }; }
@@ -30,6 +32,7 @@
     var S = sheet(2 * hx + 0.4, 2 * hy + 0.4, far, pts, GOLD, 0.11); S.d = d; return pair[k] = S; }
   function lay(c, S, x, y, z, ang, sx, al) { if (al < 0.01) return; c.save(); c.globalAlpha = al; c.translate(x, y); c.rotate(ang); c.scale(sx, 1); c.drawImage(S.c, -S.w * z / 2, -S.h * z / 2, S.w * z, S.h * z); c.restore(); }
   // two sheets fade in and out against each other, so the cloud shimmers instead of spinning
+  // ALTERED: the shimmer is only for looks. A real cloud in a resting atom doesn't change with time.
   function both(c, get, x, y, z, ang, sx, al, t) { var u = 0.5 + 0.5 * Math.sin(t * 1.3); lay(c, get(0), x, y, z, ang, sx, al * (0.35 + 0.65 * u)); lay(c, get(1), x, y, z, ang, sx, al * (1 - 0.65 * u)); }
   root.Cloud = { lean: lean, slater: slater,
     own: function (c, x, y, z, el, n, gold, t, al) { if (n <= 0 && !core(el).length) return; both(c, function (v) { return ownSheet(el, n, gold, v, z < 45); }, x, y, z, 0, 1, al, t + x * 0.01); },
