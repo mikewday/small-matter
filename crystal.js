@@ -32,6 +32,7 @@
   P.phase = function () { this.surf = this.top(); this.settle(); if (this.T < -268) return; var i, j, q, S, self = this, n = this.n, lidded = this.lid === 2 ? this.lidY + 1.6 : -1e9, full = 0; for (i = 0; i < n; i++) if (this.home(i) && !this.free[i]) full += this.F(i).k === 'H2O' ? 9.9 : this.F(i).ion ? 7 : this.bulk(i); var brim = Math.max(lidded, this.h - full / this.w - 4.2); // anything that has been trying to reach its place for a while and can't gets to look for another
     var lost = this.lost || (this.lost = {}); for (i = 0; i < n; i++) if (this.site[i] >= 0) { var g0 = this.sites[this.site[i]], id0 = this.id[i]; if (Math.hypot(g0.x - this.x[i], g0.y - this.y[i]) > 1.3) { if ((lost[id0] = (lost[id0] || 0) + 1) > 25) { g0.who = -1; this.site[i] = -1; delete lost[id0]; } } else if (lost[id0]) delete lost[id0]; } this.prune(); this.slump();
     for (q = 0; q < this.fl.length; q++) { var F = this.fl[q], t = this.ts[q], ice = [], rest = []; if (F.ion) continue; for (i = 0; i < n; i++) if (this.sp[i] === q) (this.site[i] >= 0 ? ice : rest).push(i); S = this.sites; if (!ice.length && !rest.length) continue;
+      if (F.k === 'H2O' && this.T < -140) continue;
       if (t < -0.5) { rest = rest.filter(function (k) { return self.home(k) && !self.free[k]; });
         // a tiny seed that nothing has joined lets go and tries another spot
         if (ice.length && ice.length < 3 && rest.length > 8 && this.r() < 0.03) { ice.forEach(function (k) { S[self.site[k]].who = -1; self.site[k] = -1; }); continue; }
