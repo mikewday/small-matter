@@ -37,7 +37,7 @@
     const old = made.get(key), way = R.spark ? 500 : R.T, was = old ? old.spark ? 500 : old.T : 1e9, easier = !old || way < was, main = O[0].b, H = m => kindOf(parseMol(m.lump ? m.k + ';' : m.b)).H, heat = [...I, ...O].reduce((t, m, i) => t + (i < I.length ? -1 : 1) * c[i] * H(m), 0), cold = heat > 15, rate = k => { const s = steps.get(k); return s ? (s.p.includes(main) ? 1000 : 0) + (cold ? (I.some(m => m.b === s.a || m.b === s.b) ? 1500 : 0) + s.dH : -s.dH) : -1e9; }, often = [...R.seen].sort((a, b) => b[1] - a[1]).map(z => z[0]), best = often.concat(old ? old.steps : []).sort((a, b) => rate(b) - rate(a))[0] || '', list = [...new Set([best, ...often, ...(old ? old.steps : [])])].filter(k => steps.has(k)).slice(0, 24);
     made.set(key, { k: key, from: easier ? R.from : old.from, c, i: R.from.map(q => q[0]), o: O.map(m => m.b), T: easier ? R.T : old.T, spark: easier ? !!R.spark : old.spark, heat: heat < -15 ? 1 : heat > 15 ? -1 : 0, steps: list, best }); later(); settle(R); }
   // tell people once, after it has stopped changing its mind
-  function settle(R) { if (R.told || !R.mine || performance.now() - R.since < 3500 || M.watch || $('col').open || $('toast').classList.contains('show') || window.TRY && TRY.state[1]) return; R.told = true; M.toast('New in your collection: ' + title(made.get(R.mine))); }
+  function settle(R) { if (R.told || !R.mine || performance.now() - R.since < 3500 || M.watch || $('col').open || $('toast').classList.contains('show') || M.asking()) return; R.told = true; M.toast('New in your collection: ' + title(made.get(R.mine))); }
   setInterval(() => { if (!document.hidden) look(); }, 900);
 
   // ---- words
