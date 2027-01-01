@@ -82,13 +82,21 @@
     Fe: { f: 'transition', name: 'Iron', p: 26, n: 30, r: 1.05, need: 2, val: 2, seats: 2, inn: [[0.26, 2], [0.48, 8], [0.74, 14]], col: '#e0805a', en: 1.8, more: 1, mass: 55.8, size: 2.4, ball: 0.95, gap: 2.48, free: 416.3, ions: [7.902, 16.199, 25, 30, 25], glow: '#fff0b0',
       fact: 'Nails, bridges, and the red in your blood.',
       tip: 'It gives away two electrons, and oxygen can sometimes pull a third from the shell below. Try oxygen to make rust, or bring in more iron.' },
+    Li: { f: 'alkali', name: 'Lithium', p: 3, n: 4, r: 0.9, inn: [[0.3, 2]], col: '#f2695c', en: 1, mass: 6.9, size: 2.2, ball: 0.88, gap: 3.03, free: 159.3, ions: [5.392, 75.64, 2, 1, 2], glow: '#ff3f5e',
+      fact: 'In the batteries of phones and electric cars. The lightest metal.',
+      tip: 'One outer electron, like sodium, but much closer to the center. So it is held a little tighter. Try chlorine, or bring in more lithium.' },
+    Zn: { f: 'transition', name: 'Zinc', p: 30, n: 34, r: 1.05, need: 2, val: 2, seats: 2, inn: [[0.26, 2], [0.48, 8], [0.74, 18]], col: '#8fafd6', en: 1.65, mass: 65.4, size: 2.4, ball: 0.96, gap: 2.66, free: 130.4, ions: [9.394, 17.964, 1, 2, 1], glow: '#9fdcff',
+      fact: 'A coat of it keeps steel from rusting. It fizzes in acid.',
+      tip: 'It always gives away two electrons, unlike most metals around it. Oxygen needs exactly two. Or bring in more zinc.' },
+    I: { f: 'halogen', name: 'Iodine', p: 53, n: 74, r: 1.33, inn: [[0.26, 2], [0.5, 8], [0.78, 18], [1.04, 18]], col: '#c25be8', en: 2.66, mass: 126.9, size: 3.9, ball: 1.75, free: 106.8, ions: [10.451, 19.131, 6, 9, 4], glow: '#c9a8ff',
+      fact: 'Your body needs a little, so it is added to table salt.',
+      tip: 'One open seat, like chlorine. But it is much bigger, so it pulls on electrons less. Try another iodine, or potassium.' },
     Cu: { f: 'transition', name: 'Copper', p: 29, n: 34, r: 1.05, need: 2, val: 1, seats: 1, inn: [[0.26, 2], [0.48, 8], [0.74, 18]], col: '#f0955a', en: 1.9, mass: 63.5, size: 2.4, ball: 0.98, gap: 2.56, free: 337.4, ions: [7.726, 20.292, 2, 1, 10], glow: '#45e0b0',
       fact: 'Wires, pipes and old coins.',
       tip: 'One outer electron, plus one more it can give from the shell below. Try oxygen, or bring in more copper.' } };
   // ---- the rest of the periodic table, to look at but not to use yet
   // symbol | name | protons | weight of an atom ([ ] means radioactive: the longest-lasting kind) | family | at room temperature: s solid, l liquid, g gas, u nobody has made enough to see | one fact
   var REST = [
-    'Li|Lithium|3|6.94|alkali|s|In the batteries of phones and electric cars. The lightest metal.',
     'Be|Beryllium|4|9.01|earth|s|Light and stiff. The mirrors of the James Webb Space Telescope are made of it.',
     'B|Boron|5|10.81|metalloid|s|Helps make glass that can go in the oven without cracking.',
     'Ar|Argon|18|39.95|noble|g|About 1 out of every 100 atoms or molecules in the air is this.',
@@ -99,7 +107,6 @@
     'Mn|Manganese|25|54.94|transition|s|Almost all steel has some. Many household batteries do too.',
     'Co|Cobalt|27|58.93|transition|s|Turns glass deep blue.',
     'Ni|Nickel|28|58.69|transition|s|In coins, guitar strings and stainless steel.',
-    'Zn|Zinc|30|65.38|transition|s|A coat of it keeps steel from rusting. It fizzes in acid.',
     'Ga|Gallium|31|69.72|metal|s|A metal that melts in your hand, at about 30 °C.',
     'Ge|Germanium|32|72.63|metalloid|s|The first transistor was made with it.',
     'As|Arsenic|33|74.92|metalloid|s|Famous as a poison. It is also used in some computer chips.',
@@ -122,7 +129,6 @@
     'Sn|Tin|50|118.71|metal|s|Coats steel food cans. Mixed with copper, it makes bronze.',
     'Sb|Antimony|51|121.76|metalloid|s|Added to plastics and cloth so they are harder to burn.',
     'Te|Tellurium|52|127.6|metalloid|s|In some solar panels. It is one of the rarest solids in Earth’s crust.',
-    'I|Iodine|53|126.9|halogen|s|Your body needs a little, so it is added to table salt.',
     'Xe|Xenon|54|131.29|noble|g|Pushes some spacecraft along. Fluorine pulls so hard that it can make even this one join.',
     'Cs|Cesium|55|132.91|alkali|s|Explodes in water. Atomic clocks use it to define the second.',
     'Ba|Barium|56|137.33|earth|s|Gives fireworks their green.',
@@ -193,6 +199,8 @@
   // the same for the bigger atoms and the metals. For a metal this is the pull between the + metal and the − atom that took its electrons.
   Object.assign(BOND, { 'H-S': 363, 'S-S': 226, 'S=S': 425, 'C-S': 272, 'C=S': 573, 'O-S': 265, 'O=S': 522, 'N-S': 200, 'Cl-S': 255, 'F-S': 327, 'H-P': 322, 'P-P': 200, 'P=P': 310, 'P#P': 490, 'O-P': 335, 'O=P': 544, 'C-P': 264, 'Cl-P': 326, 'F-P': 490, 'N-P': 290, 'P-S': 230, 'H-Si': 318, 'Si-Si': 222, 'O-Si': 452, 'O=Si': 640, 'C-Si': 318, 'Cl-Si': 390, 'F-Si': 595, 'N-Si': 355, 'S-Si': 293,
     'H-Na': 185, 'H-K': 175, 'H-Mg': 127, 'Ca-H': 168, 'Al-H': 285, 'Fe-H': 148, 'Cu-H': 255, 'Na-O': 256, 'K-O': 270, 'Mg-O': 350, 'Mg=O': 338, 'Ca-O': 400, 'Ca=O': 383, 'Al-O': 480, 'Al=O': 512, 'Fe-O': 320, 'Fe=O': 407, 'Cu-O': 250, 'Cu=O': 280, 'Cl-Na': 410, 'Cl-K': 425, 'Cl-Mg': 391, 'Ca-Cl': 446, 'Al-Cl': 425, 'Cl-Fe': 400, 'Cl-Cu': 300, 'F-Na': 477, 'F-K': 494, 'F-Mg': 516, 'Ca-F': 560, 'Al-F': 592, 'F-Fe': 460, 'Cu-F': 365, 'Na-S': 200, 'K-S': 200, 'Mg=S': 234, 'Ca=S': 335, 'Fe=S': 329, 'Cu=S': 274, 'Al-S': 250, 'Al=S': 370, 'Mg-S': 200, 'Ca-S': 250, 'Fe-S': 220, 'Cu-S': 200 });
+  Object.assign(BOND, { 'I-I': 151, 'H-I': 299, 'C-I': 228, 'I-O': 200, 'Cl-I': 211, 'F-I': 280, 'I-N': 169, 'I-P': 184, 'I-S': 180, 'I-Si': 234, 'I-Li': 345, 'I-Na': 304, 'I-K': 325, 'I-Mg': 285, 'Ca-I': 300, 'Al-I': 370, 'Fe-I': 240, 'Cu-I': 197, 'I-Zn': 205,
+    'H-Li': 238, 'Li-O': 334, 'Cl-Li': 469, 'F-Li': 577, 'Li-S': 312, 'H-Zn': 86, 'O-Zn': 230, 'O=Zn': 250, 'Cl-Zn': 320, 'F-Zn': 390, 'S-Zn': 180, 'S=Zn': 205 });
   // ---- put together
   var EL = {}, TABLE = [], k;
   for (k in WORKS) { var w = WORKS[k], F = FAMILY[w.f], e = {}, q; for (q in F) if (q !== 'kind' && q !== 'text') e[q] = F[q]; for (q in w) e[q] = w[q]; EL[k] = e; TABLE.push({ s: k, name: w.name, p: w.p, mass: w.mass, f: w.f, at: /^(H|He|N|O|F|Ne|Cl)$/.test(k) ? 'g' : 's', fact: w.fact, on: 1 }); }

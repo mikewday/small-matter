@@ -11,13 +11,13 @@
   // metals that melt together into an alloy
   var ALLOY = { AlCu: 1, AlMg: 1, AlFe: 1, KNa: 1, CuMg: 1, AlCa: 1, CaMg: 1 };
   // the most pairs two atoms will share. Atoms in the third row are too big to get close enough for a good double bond, apart from a few cases.
-  function cap(a, b) { var k = [a, b].sort().join(' '); if (/\b(Si|P|S|Cl|F)\b/.test(k)) return k === 'O S' || k === 'O P' || k === 'C S' ? 2 : 1; return 3; }
+  function cap(a, b) { var k = [a, b].sort().join(' '); if (/\b(Si|P|S|Cl|F|I)\b/.test(k)) return k === 'O S' || k === 'O P' || k === 'C S' ? 2 : 1; return 3; }
   function Bench(w, h) { this.w = w; this.h = h; this.at = []; this.id = 1; this.hot = 0; this.t = 0; this.flash = []; this.on = {}; }
   var P = Bench.prototype;
   P.add = function (el, x, y) { var a = { id: this.id++, el: el, x: x, y: y, vx: 0, vy: 0, need: EL[el].need, b: [], ion: 0, grown: 0, born: this.t }; this.at.push(a); return a; };
   P.can = function (a, b) { if (!a.need || !b.need) return false; if (a.not === b.id && b.not === a.id) { if (!a.drag && !b.drag || a.wait > this.t) return false; } for (var i = 0; i < a.b.length; i++) if (a.b[i].o === b) return false;
     if (this.hot > 0 && (a.goal || b.goal)) return a.goal === b.goal && (a.pure || a.el !== b.el);
-    var m = metal(a), q = metal(b); if (m && q) return false; if (m || q) { var M = m ? a.el : b.el, X = m ? b.el : a.el; return /^(O|Cl|F|S)$/.test(X) || X === 'N' && /^(Mg|Ca|Al)$/.test(M); } return true; };
+    var m = metal(a), q = metal(b); if (m && q) return false; if (m || q) { var M = m ? a.el : b.el, X = m ? b.el : a.el; return /^(O|Cl|F|S|I)$/.test(X) || X === 'N' && /^(Mg|Ca|Al)$/.test(M); } return true; };
   P.len = function (a, b) { var m = metal(a), q = metal(b); return m && q ? (EL[a.el].r + EL[b.el].r) * 0.96 : m ? core(a.el) + EL[b.el].r + 0.3 : q ? core(b.el) + EL[a.el].r + 0.3 : EL[a.el].r + EL[b.el].r; };
   // ---- metals: neighbors let their outer electrons go into one shared pool that belongs to the whole lump
   P.welds = function (a, b) { if (!metal(a) || !metal(b) || a.ion || b.ion || a.el !== b.el && !ALLOY[[a.el, b.el].sort().join('')]) return false; var i, n = 0; for (i = 0; i < a.b.length; i++) if (a.b[i].o === b) return false; return a.b.length < 6 && b.b.length < 6; };

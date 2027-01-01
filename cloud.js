@@ -6,9 +6,9 @@
   'use strict';
   var A0 = 0.529, EL = root.EL, N4 = 3.7;
   // Slater's rules: how much of the nucleus an outer electron feels, and which shell it is in. Electrons in its own shell block 0.35 each,
-  // those one shell in block 0.85, and deeper ones block fully. (The fourth shell counts as 3.7, which is part of the rules.)
+  // those one shell in block 0.85, and deeper ones block fully. (The fourth shell counts as 3.7 and the fifth as 4, which is part of the rules.)
   // ASSUMPTION: Slater's shortcut leaves out the ripples close to the nucleus and treats every outer electron in a shell alike. The overall size is what it gets right.
-  function slater(el) { var E = EL[el], I = E.inn, n = I.length + 1, s = (n === 1 ? 0.3 : 0.35) * (E.val - 1); I.forEach(function (S, q) { s += S[1] * (q === I.length - 1 ? 0.85 : 1); }); return { n: n, z: (E.p - s) / (n > 3 ? N4 : n) / A0 }; }
+  function slater(el) { var E = EL[el], I = E.inn, n = I.length + 1, s = (n === 1 ? 0.3 : 0.35) * (E.val - 1); I.forEach(function (S, q) { s += S[1] * (q === I.length - 1 ? 0.85 : 1); }); return { n: n, z: (E.p - s) / (n > 4 ? 4 : n > 3 ? N4 : n) / A0 }; }
   function core(el) { var E = EL[el], Z = E.p, I = E.inn; return I.map(function (S, q) { var s = (q ? 0.35 : 0.3) * (Math.min(S[1], 8) - 1); for (var k = 0; k < q; k++) s += I[k][1] * (k === q - 1 ? 0.85 : 1); return { n: q + 1, z: (Z - s) / (q + 1) / A0, c: S[1] }; }); }
   // the same picture every time: a small seeded random source
   function rnd(s) { return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
