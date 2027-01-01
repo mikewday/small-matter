@@ -6,14 +6,16 @@
   const $ = i => document.getElementById(i), M = window.SM, CAT = window.CAT, n = k => M.countOf(k), S = () => M.sim;
   // a molecule by its key, or by name for the thousands that only the catalog knows
   const key = k => k[0] === '=' ? CAT.full(CAT.search(k.slice(1)).list[0]).k : k;
-  const load = (list, o) => { o = o || {}; M.goPlace('sea', true); M.fillChamber(list.map(q => ({ k: key(q[0]), parts: q[1] })), { T: 22 }); M.setT(o.T === undefined ? 22 : o.T); M.setMode('drop'); if (o.close) M.goLevel(1); };
+  const load = (list, o) => { o = o || {}; M.goPlace('sea', true); M.fillChamber(list.map(q => q[2] ? { k: key(q[0]), parts: 1, n: q[2] } : { k: key(q[0]), parts: q[1] }), { T: 22 }); M.setT(o.T === undefined ? 22 : o.T); M.setMode('drop'); if (o.close) M.goLevel(1); };
   // put the spark on the fuel molecule nearest the middle, so it never lands on empty space
   const light = () => { const s = S(), R = s.room(), cx = s.w / 2, cy = (R.y0 + R.y1) / 2; let b = -1, d0 = 1e9; for (let i = 0; i < s.n; i++) { const e = s.kd[s.sp[i]].g.e; if (!s.free[i] || !e.includes('C') && !e.includes('H') || n('H2O') && s.fl[s.sp[i]].k === 'H2O') continue; const d = Math.hypot(s.x[i] - cx, s.y[i] - cy); if (d < d0) { d0 = d; b = i; } } if (b >= 0) M.fireAt(s.x[b], s.y[b]); };
   const ice = () => { const c = S().count(); return c.ice / Math.max(1, c.water); }, wet = () => Math.round(S().wetT()), deg = v => String(v).replace('-', '−') + ' °C';
   // carbon atoms that have clumped into pieces of more than six: the first specks of soot
   const soot = () => { const s = S(); let c = 0; for (let i = 0; i < s.n; i++) { const e = s.kd[s.sp[i]].g.e.filter(x => x === 'C').length; if (e > 6) c += e; } return c; };
+  // load something and join it to the battery. o.close shows it from the group view.
+  const wired = (L, o) => { load(L, o); M.setBatt(true); }, flow = () => S().flow || { s: 0 }, amount = v => Math.round(v / 59.6e4);
   const count = (c, f) => c + ' ' + f;
-  // t: title. Each step: b = the button that leads to it, d = what to watch, go = what happens, ok = when there is something to say (s = seconds so far), a = what just happened and why
+  // t: title. more: 1 puts it under Going further. Each step: b = the button that leads to it, d = what to watch, go = what happens, ok = when there is something to say (s = seconds so far), a = what just happened and why
   const LESSONS = [
     { k: 'g-burn', t: 'Burn butane with plenty of oxygen', steps: [
       { go: () => load([['=butane', 2], ['O2', 17]]), d: 'This is butane (C₄H₁₀), the fuel in a lighter, mixed with oxygen (O₂). At room temperature they only bounce, because their hits are too gentle to break a bond.' },
@@ -55,7 +57,24 @@
       { go: () => load([['H2O', 1]], { close: 1 }), d: 'Very clean water, sitting still at 22 °C.' },
       { b: 'Cool it to −6 °C', go: () => M.setT(-6), d: 'Water freezes at 0 °C. Watch what happens when it gets there.', ok: s => s > 5, a: () => ice() > 0.1 ? 'Ice has already started on its own this time. A few molecules happened to line up, and the rest are copying them.' : 'It is below freezing and still liquid. Ice needs a few molecules to line up first, and in still water they haven’t yet.' },
       { b: 'Stir it', go: () => { if (ice() < 0.1) $('stirB').click(); }, d: 'One jolt is enough. Watch the ice spread.', ok: s => ice() > 0.95 || s > 15, a: 'A few lined up and the rest copied the pattern. Locking together gives off heat, so the water jumped back up toward 0 °C as it froze.' },
-      { b: 'Warm it up', go: () => M.setT(20), d: 'Back to room temperature.', ok: s => ice() < 0.05 || s > 20, a: 'Above 0 °C the molecules shake too hard to stay in the pattern, so the ice melts. Nothing was used up. You can do this again and again.' }] }];
+      { b: 'Warm it up', go: () => M.setT(20), d: 'Back to room temperature.', ok: s => ice() < 0.05 || s > 20, a: 'Above 0 °C the molecules shake too hard to stay in the pattern, so the ice melts. Nothing was used up. You can do this again and again.' }] },
+    { k: 'g-current', more: 1, t: 'What lets electricity through?', steps: [
+      { go: () => wired([['Cu', 1]], { close: 1 }), d: 'Copper, the metal in wires, joined to a battery and a light. The bright dots are loose electrons. Each copper atom shares one, and no atom owns it.', ok: s => s > 7, a: 'The battery pulls the loose electrons along, and that flow is electricity. They bump into atoms the whole way, which warms the wire. In a real wire they drift slower than a snail.' },
+      { b: 'Heat the copper to 500 °C', go: () => M.setT(500), d: 'Watch the light as the atoms shake harder.', ok: s => s > 8, a: () => `Dimmer. Shaking atoms get in the way more, so the electrons bump more often. Hot copper carries only about ${amount(flow().s)}% as much as it does in a room.` },
+      { b: 'Try pure water', go: () => wired([['H2O', 1]], { close: 1 }), d: 'The battery is still on. This is water with nothing mixed in.', ok: s => s > 7, a: 'The light stays off. Water holds on to its electrons, so nothing with a charge is free to move. The molecules can only turn to face the battery.' },
+      { b: 'Add salt', go: () => wired([['H2O', 9], ['ClNa', 1]], { close: 1 }), d: 'Salt breaks into sodium ions (+) and chloride ions (−). Watch which way each kind goes.', ok: s => S().passed > 2 && s > 9 || s > 30, a: 'Now it carries electricity, but with ions and not loose electrons. It carries millions of times less than copper. Tap water has salts in it too, and so do you. Keep electricity away from water.' },
+      { b: 'Try air', go: () => wired([['N2', 4], ['O2', 1]]), d: 'The air you breathe, between the same two plates.', ok: s => s > 6, a: 'Nothing gets through. The molecules are far apart and keep their electrons. That is why bare power lines can hang side by side with only air between them.' },
+      { b: 'Make lightning', go: () => S().bolt(), d: 'This pushes millions of times harder than a battery.', ok: s => s > 7, a: () => 'A hard enough push tears electrons off the air. Now it has loose electrons, so it carries electricity. That is lightning.' + (n('NO') ? ' It also made some nitric oxide (NO), as real lightning does.' : '') }] },
+    { k: 'g-split', more: 1, t: 'Split water, then put it back', steps: [
+      { go: () => load([['H2O', 9], ['HNaO', 1]], { close: 1 }), d: 'Water with a little lye (NaOH) in it. The lye breaks into ions, so electricity can get through.' },
+      { b: 'Turn on the battery', go: () => M.setBatt(true), d: 'Watch both plates. Different gases come off each one.', ok: s => S().passed > 7 && s > 10 || s > 45, a: () => `Hydrogen (H₂) at one plate, oxygen (O₂) at the other. So far: ${n('H2')} H₂ and ${n('O2')} O₂. Water is H₂O, so there is twice as much hydrogen.` },
+      { b: 'Collect a lot of that gas', go: () => load([['H2', 2], ['O2', 1]]), d: 'The same two gases, two to one, with the water gone. At room temperature they only bounce.' },
+      { b: 'Add a spark', go: light, d: 'Watch what they turn into.', ok: s => s > 8 && S().hottest() < 2600 || s > 18, a: () => `Water again (${n('H2O')} H₂O), and a lot of heat. That heat is the energy the battery put in to split it. This is how hydrogen can store electricity for later.` }] },
+    { k: 'g-soap', more: 1, t: 'How soap works', steps: [
+      { go: () => load([['H2O', 1, 180], ['C6H14', 1, 6]], { close: 1 }), d: 'Oil on water. Water molecules pull hard on each other and hardly at all on the oil, so they squeeze it out.' },
+      { b: 'Stir it', go: () => $('stirB').click(), d: 'Will shaking mix them?', ok: s => s > 11, a: 'Only for a moment. Once it settles, the oil ends up together again. Rinsing a greasy plate with plain water fails for the same reason.' },
+      { b: 'Add soap', go: () => load([['H2O', 1, 215], ['C6H14', 1, 6], ['C8H15NaO2', 1, 16]], { close: 1 }), d: 'The long yellow molecules are soap. Each has a charged head (−), shown in blue, and a long oily tail.', ok: s => s > 7, a: 'Water holds on to the heads. The tails are like oil, so they poke up into it. Soap is the go-between for two things that won’t mix.' },
+      { b: 'Stir it again', go: () => $('stirB').click(), d: 'Watch what the soap does as the oil breaks up.', ok: s => s > 9, a: 'Each bit of oil now has a coat of soap, tails in and heads out. The heads all have the same charge, so they push each other away and the oil can’t join up. Rinse, and it washes off.' }] }];
   let at = -1, st = 0, t0 = 0, told = false, mine = null, light0 = 0;
   const btn = (t, fn, c) => { const b = document.createElement('button'); b.textContent = t; b.onclick = fn; if (c) b.className = c; return b; }, say = v => typeof v === 'function' ? v() : v;
   function draw() { const L = LESSONS[at], q = L.steps[st], last = st === L.steps.length - 1, wait = q.ok && !told; $('qBox').className = 'guide'; $('qX').textContent = 'Leave'; $('qN').textContent = L.t + ' ·\u00a0' + (st + 1) + '\u00a0of\u00a0' + L.steps.length; $('qT').textContent = ''; $('qP').hidden = false; $('qP').textContent = say(told && q.a ? q.a : q.d); $('qA').className = '';
@@ -67,6 +86,6 @@
   setInterval(() => { if (at < 0 || document.hidden) return; if (S() !== mine || M.mode !== 'drop') return stop(); $('qBox').hidden = !!M.watch; // the close-up needs the room; the text comes back when it is closed
     const q = LESSONS[at].steps[st]; if (told || !q.ok) return; const s = (performance.now() - t0) / 1000; if (s > 4.5 && q.ok(s)) { // long enough to read what to watch for before the answer replaces it
       told = true; if (M.watch) { M.closeGlass(); $('qBox').hidden = false; } draw(); } }, 250);
-  function list(done) { $('gL').replaceChildren(...LESSONS.map((L, i) => { const b = btn('', () => { $('qD').close(); start(i); }), m = document.createElement('i'), ok = done.has(L.k); m.textContent = ok ? '✓' : i + 1; if (ok) b.className = 'ok'; b.append(m, L.t); return b; })); }
+  function list(done) { const row = (L, i) => { const b = btn('', () => { $('qD').close(); start(i); }), m = document.createElement('i'), ok = done.has(L.k); m.textContent = ok ? '✓' : i + 1; if (ok) b.className = 'ok'; b.append(m, L.t); return b; }, all = LESSONS.map((L, i) => [L, row(L, i)]), put = (id, f) => $(id).replaceChildren(...all.filter(q => f(q[0])).map(q => q[1])); put('gL', L => !L.more); put('gM', L => L.more); }
   window.GUIDE = { list, start, stop, next: () => step(st + 1), get on() { return at >= 0; }, get state() { return [at, st, told]; }, keys: LESSONS.map(L => L.k), LESSONS };
 })();

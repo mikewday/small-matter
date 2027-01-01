@@ -2,7 +2,7 @@
 
 An interactive look at atoms and molecules. Heat, freeze and seal a drop of water, follow the steam into the open space, push it back together, fill the space with any molecule you have built, dissolve salt, see why oil will not mix, zoom from the drop to a molecule to an atom, and build molecules from single atoms.
 
-Status: mockup 82 (January 2027). The main area is a playground for free play. The Classroom holds the periodic table, guided reactions and short experiments.
+Status: mockup 83 (January 2027). The main area is a playground for free play. The Classroom holds the periodic table, guided reactions and short experiments.
 
 ## Files
 
@@ -25,6 +25,8 @@ Status: mockup 82 (January 2027). The main area is a playground for free play. T
 - `crystal.js`: how solids stack: six-sided ice, checkerboard salts, packed metals
 - `one.js`: the locked lid, taking things out, and metals that react with water
 - `guide.js`: guided reactions in the Classroom (add a lesson by adding an entry to LESSONS)
+- `volt.js`: the battery, what carries electricity, splitting water, and lightning
+- `soap.js`: how soap takes hold of oil
 - `vapor.js`: evaporation
 - `names.js`: names, structures and measured melting and boiling points for about 11,700 real molecules. The data comes from PubChem and other public tables, by way of the open-source [chemicals](https://github.com/CalebBell/chemicals) library (MIT license, Caleb Bell and contributors)
 - `catalog.js`: names a molecule by how its atoms are joined, plus search and flat drawings
