@@ -5,13 +5,12 @@
   'use strict';
   var node = typeof window === 'undefined', rq = function (f) { return node ? require('./' + f) : root; }, Mix = rq('mix.js').Mix, Bench = rq('build.js').Bench, EL = rq('build.js').EL, MOLS = rq('molecules.js').MOLS, fluidOf = rq('fluid.js').fluidOf, tuneFluid = rq('mix.js').tuneFluid;
   if (node) root.CAT = require('./catalog.js').CAT;
-  var VAL = { H: 1, O: 2, C: 4, N: 3, Cl: 1, F: 1, He: 0, Ne: 0, S: 2, P: 3, Si: 4, Na: 1, K: 1, Mg: 2, Ca: 2, Al: 3, Fe: 2, Cu: 2 }, R = 0.008314, K0 = 273.15, HOT = 5200;
+  // the numbers for each element, and how strongly pairs of them hold together, are in elements.js
+  var each = function (f) { var o = {}; for (var k in EL) o[k] = f(EL[k]); return o; };
+  var VAL = each(function (e) { return e.need; }), R = 0.008314, K0 = 273.15, HOT = 5200;
   // ---- molecules as atoms and bonds
-  var known = {}, ATOM = { H: 218, O: 249.2, C: 716.7, N: 472.7, Cl: 121.3, F: 79.4, He: 0, Ne: 0, S: 277.2, P: 316.5, Si: 450, Na: 107.5, K: 89, Mg: 147.1, Ca: 177.8, Al: 330, Fe: 416.3, Cu: 337.4 };
-  var BOND = { 'H-H': 436, 'C-H': 413, 'C-C': 347, 'C=C': 614, 'C#C': 839, 'C-O': 358, 'C=O': 745, 'H-O': 463, 'O-O': 146, 'O=O': 498, 'H-N': 391, 'N-N': 163, 'N=N': 418, 'N#N': 945, 'C-N': 305, 'C=N': 615, 'C#N': 891, 'N-O': 201, 'N=O': 607, 'Cl-Cl': 243, 'Cl-H': 432, 'C-Cl': 339, 'Cl-O': 218, 'Cl-N': 200, 'F-F': 158, 'F-H': 567, 'C-F': 485, 'F-O': 190, 'F-N': 283, 'Cl-F': 253 };
-  // the same for the bigger atoms and the metals. For a metal this is the pull between the + metal and the − atom that took its electrons.
-  Object.assign(BOND, { 'H-S': 363, 'S-S': 226, 'S=S': 425, 'C-S': 272, 'C=S': 573, 'O-S': 265, 'O=S': 522, 'N-S': 200, 'Cl-S': 255, 'F-S': 327, 'H-P': 322, 'P-P': 200, 'P=P': 310, 'P#P': 490, 'O-P': 335, 'O=P': 544, 'C-P': 264, 'Cl-P': 326, 'F-P': 490, 'N-P': 290, 'P-S': 230, 'H-Si': 318, 'Si-Si': 222, 'O-Si': 452, 'O=Si': 640, 'C-Si': 318, 'Cl-Si': 390, 'F-Si': 595, 'N-Si': 355, 'S-Si': 293,
-    'H-Na': 185, 'H-K': 175, 'H-Mg': 127, 'Ca-H': 168, 'Al-H': 285, 'Fe-H': 148, 'Cu-H': 255, 'Na-O': 256, 'K-O': 270, 'Mg-O': 350, 'Mg=O': 338, 'Ca-O': 400, 'Ca=O': 383, 'Al-O': 480, 'Al=O': 512, 'Fe-O': 320, 'Fe=O': 407, 'Cu-O': 250, 'Cu=O': 280, 'Cl-Na': 410, 'Cl-K': 425, 'Cl-Mg': 391, 'Ca-Cl': 446, 'Al-Cl': 425, 'Cl-Fe': 400, 'Cl-Cu': 300, 'F-Na': 477, 'F-K': 494, 'F-Mg': 516, 'Ca-F': 560, 'Al-F': 592, 'F-Fe': 460, 'Cu-F': 365, 'Na-S': 200, 'K-S': 200, 'Mg=S': 234, 'Ca=S': 335, 'Fe=S': 329, 'Cu=S': 274, 'Al-S': 250, 'Al=S': 370, 'Mg-S': 200, 'Ca-S': 250, 'Fe-S': 220, 'Cu-S': 200 });
+  var known = {}, ATOM = each(function (e) { return e.free; });
+  var BOND = rq('elements.js').BONDS;
   var isM = function (e) { return !!EL[e].metal; };
   // pairs not in the tables: two nonmetals get a weak ordinary bond. A metal with anything else barely holds, so it never sticks.
   function bv(a, b, n) { return BOND[[a, b].sort().join(' -=#'[n])] || (isM(a) || isM(b) ? 40 : 150); }
@@ -210,7 +209,7 @@
   // ---------- plasma: heat knocks electrons right off the atoms ----------
   // for each element, the energy in electron volts to pull off the first electron and the second, and how many ways the atom, the ion and the double ion can sit
   // ASSUMPTION: at most two electrons come off each atom, and only an atom's lowest energy level is counted. Both are close enough up to the 20,000 C the slider allows.
-  var EV = { H: [13.598, 0, 2, 1], He: [24.587, 54.418, 1, 2, 1], C: [11.26, 24.383, 9, 6, 1], N: [14.534, 29.601, 4, 9, 6], O: [13.618, 35.121, 9, 4, 9], F: [17.423, 34.971, 6, 9, 4], Ne: [21.565, 40.963, 1, 6, 9], Na: [5.139, 47.286, 2, 1, 6], Mg: [7.646, 15.035, 1, 2, 1], Al: [5.986, 18.829, 6, 1, 2], Si: [8.152, 16.346, 9, 6, 1], P: [10.487, 19.769, 4, 9, 6], S: [10.36, 23.338, 9, 4, 9], Cl: [12.968, 23.814, 6, 9, 4], K: [4.341, 31.625, 2, 1, 6], Ca: [6.113, 11.872, 1, 2, 1], Fe: [7.902, 16.199, 25, 30, 25], Cu: [7.726, 20.292, 2, 1, 10] };
+  var EV = each(function (e) { return e.ions; });
   // the Saha equation: the balance between electrons knocked off and electrons caught again, at normal pressure
   function saha(e, z, t) { var v = EV[e], I = v && v[z]; if (!I) return 0; return 2 * v[3 + z] / v[2 + z] * 2.4147e21 * Math.pow(t, 1.5) * Math.exp(-I / (8.617333e-5 * t)) * 1.380649e-23 * t / 101325; }
   // the share of atoms missing an electron when an element is alone in the chamber

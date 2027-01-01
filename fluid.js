@@ -2,9 +2,9 @@
 // Copyright (c) 2026 Michael Day. All rights reserved. Built with Claude (Anthropic).
 (function (root) {
   'use strict';
-  var SG = { H: 2.3, C: 3.3, O: 3.0, N: 3.15, Cl: 3.5, Na: 2.5, He: 2.6, Ne: 2.75, F: 2.9, S: 3.6, P: 3.7, Si: 3.8, Mg: 2.3, Al: 2.3, K: 2.9, Ca: 2.7, Fe: 2.4, Cu: 2.4 }, BALL = { H: 0.66, C: 1.14, O: 1.12, N: 1.12, Cl: 1.5, Na: 1.02, He: 0.8, Ne: 1.0, F: 1.06, S: 1.5, P: 1.5, Si: 1.5, Mg: 0.95, Al: 0.9, K: 1.35, Ca: 1.15, Fe: 0.95, Cu: 0.98 }, WT = { H: 1, C: 12, O: 16, N: 14, Cl: 35.5, Na: 23, He: 4, Ne: 20.2, F: 19, S: 32.1, P: 31, Si: 28.1, Mg: 24.3, Al: 27, K: 39.1, Ca: 40.1, Fe: 55.8, Cu: 63.5 };
+  var EL = (typeof window === 'undefined' ? require('./elements.js') : root).EL, of = function (p) { var o = {}; for (var k in EL) if (EL[k][p] !== undefined) o[k] = EL[k][p]; return o; }, SG = of('size'), BALL = of('ball'), WT = of('mass');
   // how far apart metal atoms sit, center to center, in the solid (measured)
-  var GAP = { Na: 3.72, Mg: 3.2, Al: 2.86, K: 4.54, Ca: 3.95, Fe: 2.48, Cu: 2.56 };
+  var GAP = of('gap');
   // atoms in their finished shape, longest side along x, with how much + or - each one carries
   // ASSUMPTION: the + and - on each atom are estimated from how hard each element pulls on electrons (Pauling), times a factor that suits water. They are not from a quantum calculation.
   // ALTERED: salts are drawn half again as wide as the build area shows them, since ions sit farther apart in a solid. crystal.js then gives the common ones their measured spacing.

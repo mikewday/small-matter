@@ -2,11 +2,13 @@
 
 An interactive look at atoms and molecules. Heat, freeze and seal a drop of water, follow the steam into the open space, push it back together, fill the space with any molecule you have built, dissolve salt, see why oil will not mix, zoom from the drop to a molecule to an atom, and build molecules from single atoms.
 
-Status: mockup 80 (December 2026). The main area is a playground for free play. The Classroom holds ten short guided experiments.
+Status: mockup 81 (January 2027). The main area is a playground for free play. The Classroom holds the periodic table, guided reactions and short experiments.
 
 ## Files
 
 - `index.html`: the page and its styles
+- `elements.js`: every element, the families they belong to, and how strongly each pair of atoms holds together. Start here to add an element
+- `table.js`: the periodic table
 - `sim.js`: the drop. Water, ions, ice, salt, oil, the lid, pressure, steam and the sliding lid
 - `fluid.js`: turns any built molecule into something the space can be filled with
 - `mix.js`: several kinds of molecule sharing the chamber, each melting and boiling at its own temperature

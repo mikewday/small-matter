@@ -2,29 +2,11 @@
 // Copyright (c) 2026 Michael Day. All rights reserved. Built with Claude (Anthropic).
 (function (root) {
   'use strict';
-  // r: outer shell size, need: empty seats in the outer shell (for a metal, how many electrons it gives away), val: electrons in it,
+  // The elements themselves are in elements.js. r: outer shell size, need: empty seats in the outer shell (for a metal, how many electrons it gives away), val: electrons in it,
   // inn: inner shells [radius, count], en: how hard it pulls on electrons (Pauling), more: extra electrons iron can give when pushed
   // ASSUMPTION: r is close to the real size in angstroms (O and H come out 0.96 apart, as in real water), but other bonds can be off by about a tenth or more.
   // ASSUMPTION: electrons in rings are the classic school picture, used because it is easy to count. Real electrons don't travel in circles. cloud.js draws the truer picture.
-  var EL = {
-    H:  { name: 'Hydrogen',   p: 1,  n: 0,  r: 0.34, need: 1, val: 1, seats: 2, inn: [], col: '#ff9fb0', en: 2.2 },
-    O:  { name: 'Oxygen',     p: 8,  n: 8,  r: 0.62, need: 2, val: 6, seats: 8, inn: [[0.3, 2]], col: '#45cfd0', en: 3.4 },
-    C:  { name: 'Carbon',     p: 6,  n: 6,  r: 0.75, need: 4, val: 4, seats: 8, inn: [[0.3, 2]], col: '#b4dc6c', en: 2.5 },
-    N:  { name: 'Nitrogen',   p: 7,  n: 7,  r: 0.68, need: 3, val: 5, seats: 8, inn: [[0.3, 2]], col: '#6b93ff', en: 3.0 },
-    Na: { name: 'Sodium',     p: 11, n: 12, r: 1.0,  need: 1, val: 1, seats: 1, inn: [[0.3, 2], [0.62, 8]], col: '#ffae5c', en: 0.9, metal: 1 },
-    Cl: { name: 'Chlorine',   p: 17, n: 18, r: 0.95, need: 1, val: 7, seats: 8, inn: [[0.3, 2], [0.6, 8]], col: '#b08cff', en: 3.2 },
-    He: { name: 'Helium',     p: 2,  n: 2,  r: 0.36, need: 0, val: 2, seats: 2, inn: [], col: '#ffe9a8', en: 0, noble: 1 },
-    Ne: { name: 'Neon',       p: 10, n: 10, r: 0.6,  need: 0, val: 8, seats: 8, inn: [[0.3, 2]], col: '#ff7f6b', en: 0, noble: 1 },
-    F:  { name: 'Fluorine',   p: 9,  n: 10, r: 0.6,  need: 1, val: 7, seats: 8, inn: [[0.3, 2]], col: '#e3f07a', en: 4.0 },
-    S:  { name: 'Sulfur',     p: 16, n: 16, r: 0.96, need: 2, val: 6, seats: 8, inn: [[0.3, 2], [0.6, 8]], col: '#f5cf3d', en: 2.6 },
-    P:  { name: 'Phosphorus', p: 15, n: 16, r: 0.97, need: 3, val: 5, seats: 8, inn: [[0.3, 2], [0.6, 8]], col: '#ff8fd0', en: 2.2 },
-    Si: { name: 'Silicon',    p: 14, n: 14, r: 0.99, need: 4, val: 4, seats: 8, inn: [[0.3, 2], [0.6, 8]], col: '#d9b48c', en: 1.9 },
-    Mg: { name: 'Magnesium',  p: 12, n: 12, r: 1.0,  need: 2, val: 2, seats: 2, inn: [[0.3, 2], [0.62, 8]], col: '#c9f2dc', en: 1.3, metal: 1 },
-    Al: { name: 'Aluminum',   p: 13, n: 14, r: 1.0,  need: 3, val: 3, seats: 3, inn: [[0.3, 2], [0.6, 8]], col: '#b9c9dc', en: 1.6, metal: 1 },
-    K:  { name: 'Potassium',  p: 19, n: 20, r: 1.18, need: 1, val: 1, seats: 1, inn: [[0.28, 2], [0.52, 8], [0.8, 8]], col: '#d59bff', en: 0.8, metal: 1 },
-    Ca: { name: 'Calcium',    p: 20, n: 20, r: 1.14, need: 2, val: 2, seats: 2, inn: [[0.28, 2], [0.52, 8], [0.78, 8]], col: '#f3ead2', en: 1.0, metal: 1 },
-    Fe: { name: 'Iron',       p: 26, n: 30, r: 1.05, need: 2, val: 2, seats: 2, inn: [[0.26, 2], [0.48, 8], [0.74, 14]], col: '#e0805a', en: 1.8, metal: 1, more: 1 },
-    Cu: { name: 'Copper',     p: 29, n: 34, r: 1.05, need: 2, val: 1, seats: 1, inn: [[0.26, 2], [0.48, 8], [0.74, 18]], col: '#f0955a', en: 1.9, metal: 1 } };
+  var EL = (typeof window === 'undefined' ? require('./elements.js') : root).EL;
   var metal = function (a) { return !!EL[a.el].metal; }, core = function (el) { var I = EL[el].inn; return I.length ? I[I.length - 1][0] : EL[el].r * 0.4; };
   // metals that melt together into an alloy
   var ALLOY = { AlCu: 1, AlMg: 1, AlFe: 1, KNa: 1, CuMg: 1, AlCa: 1, CaMg: 1 };
