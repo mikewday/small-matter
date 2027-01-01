@@ -41,6 +41,7 @@
     for (q = 0; q < this.fl.length; q++) { var F = this.fl[q], t = this.ts[q], ice = [], rest = []; if (F.ion) continue; for (i = 0; i < n; i++) if (this.sp[i] === q) (this.site[i] >= 0 ? ice : rest).push(i); S = this.sites; if (!ice.length && !rest.length) continue;
       // chilled this fast and this far, real water also locks up with no pattern (amorphous ice). About -140 C is close to where that happens.
       if (F.k === 'H2O' && this.T < -140) continue;
+      if ((this.brew > 0 && this.stir > 0 || this.drift > (this.clock2 || 0)) && this.dissolves(F.k)) continue; // grains being stirred, or still sinking, can't lock into a crystal yet
       if (t < -0.5) { rest = rest.filter(function (k) { return self.home(k) && !self.free[k]; });
         // a tiny seed that nothing has joined lets go and tries another spot
         if (ice.length && ice.length < 3 && rest.length > 8 && this.r() < 0.03) { ice.forEach(function (k) { S[self.site[k]].who = -1; self.site[k] = -1; }); continue; }
