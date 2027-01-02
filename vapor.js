@@ -17,6 +17,7 @@
   // MOST: the water never gets more than about this many degrees cooler than the slider.
   // ALTERED: hot water in an open cup can cool further than that. Holding it here keeps the slider meaning what it says. Coming back gives heat too, but never enough to pass the slider.
   var MOST = 10;
+  // ALTERED: when cozy is set (the salt lesson), water that evaporates takes no heat with it. Really it would, but then the warming from the salt would be gone before you could read about it.
   P.isVapor = function (i) { var V = this.vap; return !!V && V[this.id[i]] !== undefined; };
   P.aloft = function () { var c = 0, k; if (this.vap) for (k in this.vap) c++; return c; };
   // one that has evaporated flies like a gas, even though the water it left is nowhere near boiling
@@ -40,7 +41,7 @@
     if (this.r() > dt * BASE * Math.min(1.5, c / 150) * Math.exp(HEAT / R * (1 / 295 - 1 / t))) return;
     // who goes: of the molecules at the very top with nothing over them, the one moving up fastest. That is why the water left behind is cooler: it has lost its quickest.
     var b = -1, bv = 0.02; L.forEach(function (i) { if (this.y[i] > edge || this.x[i] < 3 || this.x[i] > this.w - 3 || -this.vy[i] < bv) return; for (var j = 0; j < n; j++) if (j !== i && !this.free[j] && this.y[j] < this.y[i] - 1 && Math.abs(this.x[j] - this.x[i]) < 2.6) return; bv = -this.vy[i]; b = i; }, this); if (b < 0) return;
-    var Q = HEAT * SHARE * Math.min(1, c / 150) * Math.max(0, Math.min(1, 1 - (this.T + K0 - t) / MOST)); this.free[b] = 1; this.nw[b] = 0; this.vx[b] = (this.r() - 0.5) * 0.25; this.vy[b] = -this.speed(b); this.y[b] -= 0.6; if (!this.vap) this.vap = {}; this.vap[this.id[b]] = { age: 0, stay: STAY * (0.5 + this.r()), q: Q };
+    var Q = this.cozy ? 0 : HEAT * SHARE * Math.min(1, c / 150) * Math.max(0, Math.min(1, 1 - (this.T + K0 - t) / MOST)); this.free[b] = 1; this.nw[b] = 0; this.vx[b] = (this.r() - 0.5) * 0.25; this.vy[b] = -this.speed(b); this.y[b] -= 0.6; if (!this.vap) this.vap = {}; this.vap[this.id[b]] = { age: 0, stay: STAY * (0.5 + this.r()), q: Q };
     this.warmBy(this.x[b], this.y[b], -Q, this.airK()); this.left = (this.left || 0) + 1; if (this.on.leave) this.on.leave(this.id[b], this.left); };
   // ---- a solid that goes straight to gas while it is still far from boiling. Iodine is the famous one.
   // p: how hard its vapor pushes where it melts, in kPa. at: that temperature, in kelvin. heat: kJ to pull a mole of it off the crystal. (CRC Handbook)

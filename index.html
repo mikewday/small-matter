@@ -34,7 +34,7 @@ header h1{font-size:16px;line-height:1.15;margin:0;font-weight:650}header h1 sma
 .tabs{display:flex;gap:6px;margin-left:auto}
 </style>
 <header>
-  <h1>Small Matter<small>Mockup 91</small></h1>
+  <h1>Small Matter<small>Mockup 92</small></h1>
   <div class="tabs"><button id="colB">Collection</button><button id="tryB">Classroom</button><button id="keepB">Save</button></div>
 </header>
 <style>
@@ -197,12 +197,15 @@ body.asking #pressB.main,body.asking #pressB.on{background:none;border-color:var
 #spB.on{background:#4a3510}#moreB{border-color:var(--gold);color:var(--gold)}#fillB{border-color:var(--line)!important;color:var(--ink)!important}
 @media(max-width:430px){#levels button{padding:0 7px!important;font-size:14.5px}#levels{left:8px!important;gap:0!important}}
 @media(max-height:479px) and (min-width:621px){#hand #hdC{height:112px}#hand #hdP{margin:6px 12px 0;min-height:54px;font-size:13.5px;line-height:1.32}#hand div{gap:5px;padding:6px 8px 8px}#hand button{min-width:0;flex:1;min-height:38px;padding:0 4px;font-size:13.5px}#qBox.guide #qP{font-size:13.5px;line-height:1.32;margin-bottom:6px}#qBox.guide #gKey{font-size:12px;gap:1px 8px;margin:0 0 6px}#qBox.guide #gKey canvas{width:28px;height:18px}#qBox.guide #gKey .whyB{min-height:26px;font-size:12px}#qBox.guide #qA button{min-height:38px;padding:0 8px;font-size:13.5px}}@media(max-width:380px){#qBox.guide #gKey{font-size:12px;gap:2px 7px}#qBox.guide #gKey canvas{width:28px;height:18px}#qBox.guide #gKey .whyB{min-height:28px;font-size:12px;padding:0 9px}#qBox.guide #qP{font-size:14.5px;line-height:1.35}#qBox.guide #qA button{padding-inline:8px;font-size:14px}}
+.tf{font-style:normal;font-size:.8em;opacity:.72;white-space:nowrap}#inn b i{display:block;font-style:normal;font-weight:400;font-size:12.5px;color:#9fbcb8;line-height:1.15}@media(max-height:479px){#inn b i{display:inline;margin-left:7px}}
+@media(max-height:479px) and (max-width:740px){#inn b i{display:none}}
 </style>
 <dialog id="fill" aria-label="Add more"><h2>Add more</h2><p id="fiP"></p><div id="fiM" role="group" aria-label="How to set amounts"><button id="fiMr">Ratio</button><button id="fiMn">Exact numbers</button></div><div id="fiG"></div><button id="fiN">Find another molecule</button><p id="fiW" role="status"></p><h3 id="fiAt">Also add something you have found</h3><div class="chips" id="fiA"></div><div id="fiS"><h3>Or start with something ready-made</h3><div class="chips" id="fiR"><button data-r="water">Water</button><button data-r="ice">Ice</button><button data-r="salt">Salt in water</button><button data-r="oil">Oil and water</button><button data-r="fire">Fire</button></div></div><div class="tr"><button id="fiX">Close</button><button id="fiGo" class="main">Add them</button></div></dialog>
 <dialog id="hold" aria-label="What could hold this pressure"><h2 id="hoT"></h2><div id="hoL"></div><p id="hoP"></p><small>The white line is the pressure right now. Bars show about how much each container can take, and each step to the right multiplies the pressure. This compares pressure alone: great heat weakens most of these too. Never try it at home.</small><div class="tr"><span></span><button id="hoX" class="main">Close</button></div></dialog>
 <dialog id="how" aria-label="How it was made"><canvas id="hmV" role="img" aria-label="Replay of the reaction"></canvas><h2 id="hmT"></h2><div id="hmE"></div><p id="hmP"></p><div id="hmB"></div><div class="tr"><button id="hmBk" hidden>Back</button><button id="hmY">Why?</button><span></span><button id="hmX" class="main">Close</button></div></dialog>
 <dialog id="why" aria-label="Why molecules move"><canvas id="whV"></canvas><h2 id="whT"></h2><p id="whP"></p><div class="tr"><span id="whC"></span><button id="whX">Close</button><button id="whB">Back</button><button id="whN" class="main">Next</button></div></dialog>
 <dialog id="trade" aria-label="How sodium and chlorine trade an electron"><canvas id="trV"></canvas><h2 id="trT"></h2><p id="trP"></p><div class="count"><div id="trNa"></div><div id="trCl"></div></div><div class="tr"><span id="trC"></span><button id="trX">Close</button><button id="trB">Back</button><button id="trN" class="main">Next</button></div></dialog>
+<script src="temps.js"></script>
 <script src="sim.js"></script>
 <script src="elements.js"></script><script src="build.js"></script>
 <script src="cloud.js"></script>
