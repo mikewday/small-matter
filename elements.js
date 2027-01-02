@@ -178,7 +178,7 @@
     'Fm|Fermium|100|[257]|actinide|u|Found in the same bomb dust as einsteinium. It is named for Enrico Fermi.',
     'Md|Mendelevium|101|[258]|actinide|u|Named for Dmitri Mendeleev, who drew one of the first periodic tables.',
     'No|Nobelium|102|[259]|actinide|u|Named for Alfred Nobel, who started the Nobel Prizes.',
-    'Lr|Lawrencium|103|[262]|actinide|u|Named for Ernest Lawrence, who built early atom smashers.',
+    'Lr|Lawrencium|103|[266]|actinide|u|Named for Ernest Lawrence, who built early atom smashers.',
     'Rf|Rutherfordium|104|[267]|transition|u|Named for Ernest Rutherford, who discovered the nucleus.',
     'Db|Dubnium|105|[268]|transition|u|Named for Dubna, the Russian town where it was studied.',
     'Sg|Seaborgium|106|[269]|transition|u|Named for Glenn Seaborg, while he was still alive.',
