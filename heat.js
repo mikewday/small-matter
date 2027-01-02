@@ -78,4 +78,6 @@ const D = [
   (g, w, h, dt, t) => { const u = t % 11, S = 3.4, cx = w * 0.22, cy = h * 0.4, fade = 1 - sm(10.3, 11, u), front = (u - S) * w * 0.2, on = (x, y) => fade * sm(-20, 40, front - Math.hypot(x - cx, (y - cy) * 0.7)); crowd(g, w, h, t, on, (x, y) => on(x, y) > 0.55); const f = u - S; if (f > -0.05 && f < 0.7) { glow(g, cx, cy, 70, '#fff3c8', 1 - f / 0.7); g.strokeStyle = '#fff6d8'; g.lineWidth = 2.5; g.globalAlpha = Math.max(0, 1 - f / 0.7); g.beginPath(); for (let i = 0; i < 9; i++) { const a = i * 0.698; g.moveTo(cx + 9 * Math.cos(a), cy + 9 * Math.sin(a)); g.lineTo(cx + (22 + 14 * (i % 2)) * Math.cos(a), cy + (22 + 14 * (i % 2)) * Math.sin(a)); } g.stroke(); g.globalAlpha = 1; } say(g, u < S ? 'too gentle: nothing happens' : u < S + 1 ? 'spark!' : u < 7.5 ? 'each one sets off its neighbors' : 'all of it is hydrogen chloride now', w, h, u < S ? COOL : WARM); }];
 window.HEAT = { say, bounce, trail, blocks, magnet };
 window.DECKS.heat = [T, D, 'Where does the heat come from?'];
+// short sets for the Why? buttons in Classroom: bonds (or a pull) breaking and forming, and the same plus how a fire adds up and spreads
+[['warm', [0, 1, 2]], ['metal', [0, 1, 2, 3]], ['fire', [0, 1, 2, 3, 5]]].forEach(q => { window.DECKS[q[0]] = [q[1].map(i => T[i]), q[1].map(i => D[i]), 'Where does the heat come from?']; });
 }

@@ -58,3 +58,5 @@ Copyright (c) 2026 Michael Day. All rights reserved. Built with Claude (Anthropi
 ## Where the numbers come from
 
 Heats of formation, entropies, melting and boiling points and critical points were compared in December 2026 with NASA's thermodynamic database (through Cantera), the CRC Handbook and Argonne's ATcT tables. How much of a gas comes apart at each temperature was compared with calculated equilibrium at normal pressure. Ignition temperatures vary by a few tens of degrees between sources.
+
+Tests: `tests/play_quizzes.py` plays all the "Guess first" quizzes with real taps and drags (needs Python, Playwright and Chrome). If a quiz gets a new kind of action, add it to `MOVE` there.
