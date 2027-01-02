@@ -15,7 +15,7 @@
 // ASSUMPTION: the chamber holds only what was put in. Outside air counts as pressure on the lid and on boiling points, but no air molecules are in there.
 // ASSUMPTION: a hundred or so molecules stand in for a drop, which really holds more than a billion trillion, so results wobble far more from run to run than in real life.
   'use strict';
-  var WATER = 0, NA = 1, CL = 2, OIL = 3, MAX = 540, OH = 0.96, HALF = 52.25 * Math.PI / 180, D = 2.8;
+  var WATER = 0, NA = 1, CL = 2, OIL = 3, MAX = 1500, OH = 0.96, HALF = 52.25 * Math.PI / 180, D = 2.8;
   // ROOM: a gas gets 12 times more space each way, which is right for steam (12 x 12 x 12 is about 1,700 times the volume).
   // ASSUMPTION: in this flat slice only two of those directions exist, so the area is 144 times bigger, not 1,700.
   // ALTERED: FLY makes free molecules cover 14 times more ground each step. In real life, liquid and gas molecules at the same temperature have the same average speed;
@@ -130,7 +130,7 @@
     if (touch) { this.nw[i]++; this.nw[j]++; } };
   // fill an empty glass with some other molecule. Sticking strength is tuned so it holds together about as well as water does at the matching point.
   P.pour = function (mol, seedT) { this.mol = mol; this.n = 0; this.sites = []; this.hb = []; this.mx = new Float64Array(MAX * mol.sites.length); this.my = new Float64Array(MAX * mol.sites.length); mol.f = 1; this.U = 0;
-    var N = Math.min(170, Math.round(0.55 * this.w * this.h / (mol.hx * mol.hy))), sp = mol.sites.length === 1 ? 1.1 : 1.04, cols = Math.max(1, Math.floor((this.w - 2) / (mol.hx * sp))), i; for (i = 0; i < N; i++) { var rw = Math.floor(i / cols); this.add(WATER, 1 + mol.hx * (0.5 + (i % cols) * sp), this.h - 1 - mol.hy * (0.55 + rw * (sp > 1.05 ? 1.27 : 1.06)), 0); }
+    var N = Math.min(this.w * this.h > 4000 ? 300 : 170, Math.round(0.55 * this.w * this.h / (mol.hx * mol.hy))), sp = mol.sites.length === 1 ? 1.1 : 1.04, cols = Math.max(1, Math.floor((this.w - 2) / (mol.hx * sp))), i; for (i = 0; i < N; i++) { var rw = Math.floor(i / cols); this.add(WATER, 1 + mol.hx * (0.5 + (i % cols) * sp), this.h - 1 - mol.hy * (0.55 + rw * (sp > 1.05 ? 1.27 : 1.06)), 0); }
     this.steps = 0; this.T = mol.tm - 20; this.T = mol.tm + (mol.tb - mol.tm) * 0.1; for (var k = 0; k < 3; k++) { for (i = 0; i < 90; i++) this.step(0.08); this.U = 0; this.forces(); var e = -this.U / N; mol.f = Math.max(0.05, Math.min(N > 1 && mol.sites.length === 1 ? 20 : 12, mol.stick / Math.max(0.1, e))); }
     this.T = seedT; if (this.tv < 0) this.freezeAll(); for (i = 0; i < 350; i++) this.step(); };
   // start as a finished crystal: rows from the bottom up
@@ -276,5 +276,5 @@
     for (j = 0; j < rows; j++) for (i = 0; i < cols; i++) { var q = this.add((i + j) & 1 ? CL : NA, x0 + i * a, y0 + j * a, 0); this.cr[q] = c; this.vx[q] = 0; this.vy[q] = 0.9; idx.push(q); }
     for (i = 0; i < idx.length; i++) for (j = i + 1; j < idx.length; j++) { var L = Math.hypot(this.x[idx[i]] - this.x[idx[j]], this.y[idx[i]] - this.y[idx[j]]); if (L < a * 1.5) self.springs.push([idx[i], idx[j], L]); }
     return true; };
-  root.Sim = Sim; root.SMC = { OH: OH, HALF: HALF, WATER: WATER, NA: NA, CL: CL, OIL: OIL, CH: CH, ROOM: ROOM, SLOPE: SLOPE };
+  root.Sim = Sim; root.SMC = { MAX: MAX, FULL: 440, OH: OH, HALF: HALF, WATER: WATER, NA: NA, CL: CL, OIL: OIL, CH: CH, ROOM: ROOM, SLOPE: SLOPE };
 })(typeof window === 'undefined' ? module.exports : window);
