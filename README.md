@@ -27,6 +27,7 @@ Status: mockup 89 (January 2027). The main area is a playground for free play. T
 - `guide.js`: guided reactions in the Classroom (add a lesson by adding an entry to LESSONS)
 - `volt.js`: the battery, what carries electricity, splitting water, and lightning
 - `hand.js`: the close-up of electrons changing hands
+- `films.js`: short drawn close-ups for the lessons (salt coming apart, ice starting, soap, electrons in copper and more)
 - `soap.js`: how soap takes hold of oil
 - `vapor.js`: evaporation
 - `names.js`: names, structures and measured melting and boiling points for about 11,700 real molecules. The data comes from PubChem and other public tables, by way of the open-source [chemicals](https://github.com/CalebBell/chemicals) library (MIT license, Caleb Bell and contributors)
@@ -39,7 +40,7 @@ Status: mockup 89 (January 2027). The main area is a playground for free play. T
 - `molecules.js`: the 74 substances in the collection
 - `why.js`: the "Why do they move?" walkthrough
 - `quests.js`: the Classroom, and the tools and live panel on large screens
-- `app.js`: camera, magnifying glass, info cards, tour and dialogs
+- `app.js`: camera, dragging and zooming, info cards, tour and dialogs
 
 Open `index.html` in a browser to run it. There is nothing to install.
 
