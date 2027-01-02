@@ -34,7 +34,7 @@ header h1{font-size:16px;line-height:1.15;margin:0;font-weight:650}header h1 sma
 .tabs{display:flex;gap:6px;margin-left:auto}
 </style>
 <header>
-  <h1>Small Matter<small>Mockup 87</small></h1>
+  <h1>Small Matter<small>Mockup 88</small></h1>
   <div class="tabs"><button id="colB">Collection</button><button id="tryB">Classroom</button><button id="keepB">Save</button></div>
 </header>
 <style>
@@ -54,7 +54,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 #card{max-height:calc(100% - 76px);overflow-y:auto}#card details p{padding-bottom:4px}
 #toast{position:absolute;left:50%;top:114px;transform:translateX(-50%);background:var(--panel);border:1px solid var(--gold);border-radius:20px;padding:7px 16px;font-size:14px;opacity:0;transition:opacity .4s;pointer-events:none;width:max-content;max-width:90%;text-align:center}
 #toast.show{opacity:1}
-#wt{position:absolute;left:0;top:0;display:flex;gap:9px;align-items:center;z-index:3}#wt[hidden]{display:none}#wt button{min-height:40px;border-radius:20px;padding:0 16px;background:#0d2227;border-color:var(--acc);color:var(--acc)}#wt span{border-radius:20px;padding:8px 15px;font-weight:650;font-size:15.5px;line-height:1.4;white-space:nowrap}#wt span:empty{display:none}#wt .warm{background:#4a2a10;color:#ffb56b}#wt .cool{background:#14305c;color:#a9cbff}#wt .even{background:#18323a;color:#cfe6e2}#wb{position:absolute;left:0;top:0;display:flex;gap:7px;z-index:3}#wb[hidden]{display:none}body.watching #ctl{display:none!important}#wb button[hidden]{display:none}#wb button{width:78px;padding:0;background:#0d2227}#wb button:disabled{opacity:.4}#wHold{border-color:var(--gold)!important;color:var(--gold)}
+#hand{position:absolute;bottom:6px;z-index:4;background:#07161c;border:2.5px solid #ffd27a;border-radius:18px;overflow:hidden;box-sizing:border-box}#hand[hidden]{display:none}#hand #hdC{position:relative;inset:auto;display:block;touch-action:auto;width:100%;height:200px}#hand #hdP{position:static;margin:10px 14px 0;min-height:66px;font-size:15.5px;line-height:1.4;color:#f3fbfa}#hand div{display:flex;gap:9px;justify-content:center;padding:8px 0 12px}#hand button{min-width:96px;min-height:42px}body.handing #card,body.handing #here{display:none}@media(max-height:479px){#hand #hdC{height:130px}#hdP{min-height:44px}}#wt{position:absolute;left:0;top:0;display:flex;gap:9px;align-items:center;z-index:3}#wt[hidden]{display:none}#wt button{min-height:40px;border-radius:20px;padding:0 16px;background:#0d2227;border-color:var(--acc);color:var(--acc)}#wt span{border-radius:20px;padding:8px 15px;font-weight:650;font-size:15.5px;line-height:1.4;white-space:nowrap}#wt span:empty{display:none}#wt .warm{background:#4a2a10;color:#ffb56b}#wt .cool{background:#14305c;color:#a9cbff}#wt .even{background:#18323a;color:#cfe6e2}#wb{position:absolute;left:0;top:0;display:flex;gap:7px;z-index:3}#wb[hidden]{display:none}body.watching #ctl{display:none!important}#wb button[hidden]{display:none}#wb button{width:78px;padding:0;background:#0d2227}#wb button:disabled{opacity:.4}#wHold{border-color:var(--gold)!important;color:var(--gold)}
 #tourBox{position:absolute;right:12px;bottom:12px;width:min(350px,calc(100% - 24px));background:#0d2227;border:1px solid var(--acc);border-radius:13px;padding:13px 16px;z-index:3}
 #tourBox h3{margin:0 0 4px;font-size:16px}#tourBox p{margin:0 0 11px}#tourBox div{display:flex;gap:8px;align-items:center}#tourBox div span{color:var(--dim);font-size:13px;margin-right:auto}
 @media(min-width:1001px){#ev{left:362px;top:12px}#seeB{left:566px;top:12px}#key{left:24px;top:118px;transform:none}#ruler{left:24px;right:auto;top:72px;text-align:left}#ruler b{margin-left:0}}
@@ -76,6 +76,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
   <button id="upB" hidden>See a reaction up close</button>
   <div id="fresh" hidden><h2>Drag the H onto the O</h2></div>
   <div id="toast" role="status"></div>
+  <div id="hand" hidden role="group" aria-label="Close-up of electrons moving"><canvas id="hdC" role="img" aria-label="Electrons crossing from one side to the other, and hydrogen gas forming"></canvas><p id="hdP" role="status"></p><div><button id="hdH">Pause</button><button id="hdX">Close</button></div></div>
   <div id="wt" hidden><span id="wTag" role="status"></span><button id="wWhy">Why?</button></div>
   <div id="wb" hidden role="group" aria-label="Close-up window"><button id="wBack">‹ Back</button><button id="wHold">Pause</button><button id="wNext">Next</button><button id="wX">Close</button></div>
   <div id="qBox" hidden role="group" aria-label="Question"><div><span id="qN"></span><button id="qX">Skip</button></div><h3 id="qT"></h3><p id="qP" role="status"></p><div id="qA"></div></div>
@@ -218,6 +219,7 @@ body.asking #pressB.main,body.asking #pressB.on{background:none;border-color:var
 <script src="plasma.js"></script>
 <script src="log.js"></script><script src="here.js"></script><script src="pick.js"></script>
 <script src="keep.js"></script><script src="stash.js"></script>
-<script src="quests.js"></script><script src="guide.js"></script><script src="table.js"></script>
+<script src="quests.js"></script><script src="hand.js"></script>
+<script src="guide.js"></script><script src="table.js"></script>
 </body>
 </html>
